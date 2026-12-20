@@ -11,7 +11,6 @@ import { skip, take } from 'rxjs/operators';
 @Component({
     selector: 'app-job',
     templateUrl: './job.component.html',
-    styleUrls: ['./job.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

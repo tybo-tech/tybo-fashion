@@ -135,7 +135,7 @@ class Company
 
             if ($stmt->rowCount()) {
                 $company =  $stmt->fetch(PDO::FETCH_ASSOC);
-                $company['Metadata'] = json_decode($company['Metadata']);
+                $company['Metadata'] = json_decode($company['Metadata'] ?? '');
                 //   $company['Promotions'] = $promotion->GetByCompanyId($company['CompanyId'], 1);
                 return $company;
             }
@@ -157,7 +157,7 @@ class Company
 
             if ($stmt->rowCount()) {
                 $data =  $stmt->fetch(PDO::FETCH_ASSOC);
-                $data['Metadata'] = json_decode($data['Metadata']); 
+                $data['Metadata'] = json_decode($data['Metadata'] ?? ''); 
                 return $data;
             }
         } catch (Exception $e) {
@@ -204,7 +204,7 @@ class Company
 
             if ($stmt->rowCount()) {
                 $data =  $stmt->fetch(PDO::FETCH_ASSOC);
-                $data['Metadata'] = json_decode($data['Metadata']);
+                $data['Metadata'] = json_decode($data['Metadata'] ?? '');
                 return $data;
             }
         } catch (Exception $e) {

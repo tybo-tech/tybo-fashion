@@ -144,8 +144,8 @@ class JobItem
 
         if ($stmt->rowCount()) {
             $item = $stmt->fetch(PDO::FETCH_ASSOC);
-            $item["Measurements"] = json_decode($item["Measurements"]);
-            $item["Metadata"] = json_decode($item["Metadata"]);
+            $item["Measurements"] = json_decode($item["Measurements"] ?? '');
+            $item["Metadata"] = json_decode($item["Metadata"] ?? '');
             if($details){
                 $job = new Job($this->conn);
                 $item["Job"] = $job->GetJobById($item["JobId"]);
@@ -174,8 +174,8 @@ class JobItem
 
         if ($stmt->rowCount()) {
             $item = $stmt->fetch(PDO::FETCH_ASSOC);
-            $item["Measurements"] = json_decode($item["Measurements"]);
-            $item["Metadata"] = json_decode($item["Metadata"]);
+            $item["Measurements"] = json_decode($item["Measurements"] ?? '');
+            $item["Metadata"] = json_decode($item["Metadata"] ?? '');
             return $item;
         }
         return null;
@@ -211,8 +211,8 @@ class JobItem
         if ($stmt->rowCount()) {
             $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
             foreach ($items as $item) {
-                $item["Measurements"] = json_decode($item["Measurements"]);
-                $item["Metadata"] = json_decode($item["Metadata"]);
+                $item["Measurements"] = json_decode($item["Measurements"] ?? '');
+                $item["Metadata"] = json_decode($item["Metadata"] ?? '');
                 array_push($results, $item);
             }
         }
@@ -260,8 +260,8 @@ ORDER BY
         if ($stmt->rowCount()) {
             $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
             foreach ($items as $item) {
-                $item["Measurements"] = json_decode($item["Measurements"]);
-                $item["Metadata"] = json_decode($item["Metadata"]);
+                $item["Measurements"] = json_decode($item["Measurements"] ?? '');
+                $item["Metadata"] = json_decode($item["Metadata"] ?? '');
                 array_push($results, $item);
             }
         }
@@ -279,8 +279,8 @@ ORDER BY
         if ($stmt->rowCount()) {
             $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
             foreach ($items as $item) {
-                $item["Measurements"] = json_decode($item["Measurements"]);
-                $item["Metadata"] = json_decode($item["Metadata"]);
+                $item["Measurements"] = json_decode($item["Measurements"] ?? '');
+                $item["Metadata"] = json_decode($item["Metadata"] ?? '');
                 array_push($results, $item);
             }
         }
@@ -314,8 +314,8 @@ ORDER BY
         if ($stmt->rowCount()) {
             $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
             foreach ($items as $item) {
-                $item["Measurements"] = json_decode($item["Measurements"]);
-                $item["Metadata"] = json_decode($item["Metadata"]);
+                $item["Measurements"] = json_decode($item["Measurements"] ?? '');
+                $item["Metadata"] = json_decode($item["Metadata"] ?? '');
                 array_push($results, $item);
             }
         }

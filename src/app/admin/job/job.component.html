@@ -1,119 +1,128 @@
 @if (job && user) {
-  <div class="job-page container-fluid p-0">
+  <div class="mx-auto max-w-[720px] pb-16">
     <app-list-bread [currentPage]="job.JobNo" prevPage="Jobs" [prevLink]="'/store/admin/' + backTo"></app-list-bread>
+
     <!-- Identity row: static job number + total -->
-    <div class="d-flex align-items-baseline justify-content-between flex-wrap gap-2 mb-4">
-      <h1 class="h4 fw-semibold mb-0">{{ job.JobNo }}</h1>
-      <div class="text-end">
-        <div class="section-label mb-0">Total</div>
-        <div class="fw-semibold">{{ job.TotalCost | currency:'ZAR':'symbol':'1.2-2' }}</div>
+    <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+      <h1 class="m-0 text-xl font-semibold text-ink">{{ job.JobNo }}</h1>
+      <div class="text-right">
+        <div class="m-0 text-[11px] font-semibold uppercase tracking-wider text-subtle">Total</div>
+        <div class="font-semibold text-ink">{{ job.TotalCost | currency:'ZAR':'symbol':'1.2-2' }}</div>
       </div>
     </div>
+
     <!-- Customer -->
-    <section class="job-section">
-      <h2 class="section-label">Customer</h2>
-      <div class="d-flex align-items-center justify-content-between">
-        <span class="fw-medium">{{ job.Customer?.Name || job.CustomerName || "No Customer" }}</span>
-        <a class="section-action" [routerLink]="['/store/admin/jobs', job.JobId, 'edit']">Edit <i class="bi bi-chevron-right small"></i></a>
+    <section class="mt-10">
+      <h2 class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-subtle">Customer</h2>
+      <div class="flex items-center justify-between gap-3">
+        <span class="font-medium text-ink">{{ job.Customer?.Name || job.CustomerName || "No Customer" }}</span>
+        <a class="whitespace-nowrap text-sm font-medium text-ink no-underline hover:text-accent-hover" [routerLink]="['/store/admin/jobs', job.JobId, 'edit']">Edit <i class="bi bi-chevron-right text-xs"></i></a>
       </div>
     </section>
+
     <!-- Status & dates -->
-    <section class="job-section">
-      <h2 class="section-label">Status &amp; dates</h2>
-      <div class="row g-3">
-        <div class="col-6">
-          <label for="status" class="form-label small text-muted">Status</label>
-          <select id="status" [(ngModel)]="job.Status" (change)="updateJob()" class="form-select">
+    <section class="mt-10">
+      <h2 class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-subtle">Status &amp; dates</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="status" class="mb-1 block text-xs text-subtle">Status</label>
+          <select id="status" [(ngModel)]="job.Status" (change)="updateJob()" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent">
             @for (item of statuses; track item) {
               <option [value]="item">{{ item }}</option>
             }
           </select>
         </div>
-        <div class="col-6">
-          <label for="due-date" class="form-label small text-muted">Due date</label>
-          <input id="due-date" type="date" class="form-select" [ngModel]="job.DueDate | date:'yyyy-MM-dd'" (ngModelChange)="job.DueDate = $event; updateJob()">
+        <div>
+          <label for="due-date" class="mb-1 block text-xs text-subtle">Due date</label>
+          <input id="due-date" type="date" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" [ngModel]="job.DueDate | date:'yyyy-MM-dd'" (ngModelChange)="job.DueDate = $event; updateJob()">
           @if (getDaysUntilDue() !== null) {
-            <div class="small mt-1" [class.text-danger]="isOverdue()" [class.text-muted]="!isOverdue()">
+            <div class="mt-1 text-xs" [class.text-status-danger]="isOverdue()" [class.text-subtle]="!isOverdue()">
               {{ getDaysUntilDue()! > 0 ? (getDaysUntilDue() + ' days left') : (Math.abs(getDaysUntilDue()!) + ' days overdue') }}
             </div>
           }
         </div>
       </div>
     </section>
+
     <!-- Payments -->
-    <section class="job-section">
-      <h2 class="section-label">Payments</h2>
-      <div class="d-flex justify-content-between small">
-        <span class="text-muted">Amount paid</span>
-        <span class="fw-semibold text-success">{{ getPaidAmount() | currency:'ZAR':'symbol':'1.2-2' }}</span>
+    <section class="mt-10">
+      <h2 class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-subtle">Payments</h2>
+      <div class="flex justify-between text-sm">
+        <span class="text-subtle">Amount paid</span>
+        <span class="font-semibold text-status-success">{{ getPaidAmount() | currency:'ZAR':'symbol':'1.2-2' }}</span>
       </div>
-      <div class="d-flex justify-content-between small">
-        <span class="text-muted">Amount due</span>
-        <span class="fw-semibold" [class.text-danger]="hasUnpaidAmount()">{{ getDueAmount() | currency:'ZAR':'symbol':'1.2-2' }}</span>
+      <div class="flex justify-between text-sm">
+        <span class="text-subtle">Amount due</span>
+        <span class="font-semibold" [class.text-status-danger]="hasUnpaidAmount()">{{ getDueAmount() | currency:'ZAR':'symbol':'1.2-2' }}</span>
       </div>
-      <div class="d-flex flex-wrap gap-2 mt-3">
-        <button class="btn btn-outline-secondary btn-sm" (click)="show_capture_payment = true"><i class="bi bi-credit-card me-1"></i> Manage payments</button>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button class="inline-flex items-center gap-1 rounded-md border border-border-strong px-3 py-1.5 text-sm font-medium text-foreground hover:bg-background" (click)="show_capture_payment = true"><i class="bi bi-credit-card"></i> Manage payments</button>
         @if (getInvoiceNo() !== 'No Invoice') {
-          <a [href]="invoice" target="_blank" class="btn btn-outline-primary btn-sm"><i class="bi bi-download me-1"></i> {{ getInvoiceNo() }}</a>
+          <a [href]="invoice" target="_blank" class="inline-flex items-center gap-1 rounded-md border border-brand/40 px-3 py-1.5 text-sm font-medium text-brand hover:bg-brand/5"><i class="bi bi-download"></i> {{ getInvoiceNo() }}</a>
         }
         @if (hasPaymentProof()) {
-          <a [href]="getPaymentProof()" target="_blank" class="btn btn-outline-success btn-sm"><i class="bi bi-file-earmark-check me-1"></i> View proof</a>
+          <a [href]="getPaymentProof()" target="_blank" class="inline-flex items-center gap-1 rounded-md border border-status-success/40 px-3 py-1.5 text-sm font-medium text-status-success hover:bg-status-success/5"><i class="bi bi-file-earmark-check"></i> View proof</a>
         }
       </div>
     </section>
+
     <!-- Items -->
-    <section class="job-section">
-      <h2 class="section-label">Items</h2>
+    <section class="mt-10">
+      <h2 class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-subtle">Items</h2>
       <app-job-items [job]="job" [user]="user"></app-job-items>
     </section>
-    <!-- Special instructions — read-only here, edited via Edit job -->
+
+    <!-- Special instructions - read-only here, edited via Edit job -->
     @if (hasSpecialInstructions()) {
-      <section class="job-section">
-        <h2 class="section-label">Special instructions</h2>
+      <section class="mt-10">
+        <h2 class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-subtle">Special instructions</h2>
         @for (comment of getSpecialInstructions(); track comment) {
-          <div class="border rounded-2 mb-2">
+          <div class="mb-2 rounded-lg border border-border">
             <div class="p-2">
-              <div class="d-flex align-items-center gap-2 mb-1">
+              <div class="mb-1 flex items-center gap-2">
                 @if (comment.userImage) {
-                  <img [src]="comment.userImage" [alt]="comment.userDisplayName" class="rounded-circle icon-28 object-fit-cover">
+                  <img [src]="comment.userImage" [alt]="comment.userDisplayName" class="h-7 w-7 rounded-full border object-cover">
                 }
-                <span class="small fw-semibold">{{ comment.userDisplayName }}</span>
-                <span class="small text-muted ms-auto">{{ comment.date }}</span>
+                <span class="text-xs font-semibold text-ink">{{ comment.userDisplayName }}</span>
+                <span class="ml-auto text-xs text-subtle">{{ comment.date }}</span>
               </div>
-              <div class="small">{{ comment.comment }}</div>
+              <div class="text-sm text-foreground">{{ comment.comment }}</div>
               @if (comment.attachment) {
-                <img [src]="comment.attachment" alt="attachment" class="img-fluid rounded-2 border mt-2 attachment-preview">
+                <img [src]="comment.attachment" alt="attachment" class="mt-2 max-h-60 w-auto rounded-lg border" />
               }
             </div>
           </div>
         }
       </section>
     }
+
     <!-- Totals -->
-    <section class="job-section">
-      <h2 class="section-label">Totals</h2>
+    <section class="mt-10">
+      <h2 class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-subtle">Totals</h2>
       <app-admin-job-total [job]="job" (showShipping)="showShipping = true"></app-admin-job-total>
     </section>
+
     <!-- Danger zone -->
-    <section class="job-section">
-      <h2 class="section-label">Danger zone</h2>
-      <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap border border-danger-subtle rounded-2 p-3">
-        <div class="small text-muted">Deleting this job removes all its garments, work and orders.</div>
-        <button class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1" [disabled]="deleting" (click)="deleteJob()">
+    <section class="mt-10">
+      <h2 class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-subtle">Danger zone</h2>
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-status-danger/30 p-3">
+        <div class="text-xs text-subtle">Deleting this job removes all its garments, work and orders.</div>
+        <button class="inline-flex items-center gap-1 rounded-md border border-status-danger/50 px-3 py-1.5 text-sm font-medium text-status-danger hover:bg-status-danger/5 disabled:opacity-50" [disabled]="deleting" (click)="deleteJob()">
           @if (deleting) {
-            <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+            <span class="h-4 w-4 animate-spin rounded-full border-2 border-status-danger/30 border-t-status-danger" aria-hidden="true"></span>
           }
           @if (!deleting) {
             <i class="bi bi-trash"></i>
-            } Delete Job
-          </button>
-        </div>
-      </section>
-      @if (showShipping) {
-        <app-select-job-shipping [job]="job" (jobUpdated)="job = $event; showShipping = false; updateJob()" (onClose)="showShipping = false"></app-select-job-shipping>
-      }
-      @if (show_capture_payment) {
-        <app-job-payments [job]="job" (jobUpdated)="job = $event; show_capture_payment = false; updateJob()" (onClose)="show_capture_payment = false"></app-job-payments>
-      }
-    </div>
-  }
+          } Delete Job
+        </button>
+      </div>
+    </section>
+
+    @if (showShipping) {
+      <app-select-job-shipping [job]="job" (jobUpdated)="job = $event; showShipping = false; updateJob()" (onClose)="showShipping = false"></app-select-job-shipping>
+    }
+    @if (show_capture_payment) {
+      <app-job-payments [job]="job" (jobUpdated)="job = $event; show_capture_payment = false; updateJob()" (onClose)="show_capture_payment = false"></app-job-payments>
+    }
+  </div>
+}

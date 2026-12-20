@@ -10,7 +10,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-customer',
     templateUrl: './customer.component.html',
-    styleUrls: ['./customer.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
