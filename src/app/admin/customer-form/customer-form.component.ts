@@ -15,7 +15,6 @@ import { UploadService } from 'src/services/upload.service';
 @Component({
     selector: 'app-customer-form',
     templateUrl: './customer-form.component.html',
-    styleUrls: ['./customer-form.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -39,7 +39,6 @@ const DRAFT_KEY = 'tybo_new_customer_draft';
 @Component({
     selector: 'app-new-customer',
     templateUrl: './new-customer.component.html',
-    styleUrls: ['./new-customer.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
