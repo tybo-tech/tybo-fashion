@@ -1,28 +1,28 @@
-<!-- Sprint 5 §4 — plain item row. The whole row is one clickable,
+<!-- Sprint 5 §4 - plain item row. The whole row is one clickable,
 keyboard-focusable target (native anchor). No qty stepper, no inline
 delete: editing and removal live on the item details page. -->
 @if (jobItem && job) {
-  <a class="item-row text-decoration-none" [routerLink]="itemLink">
-    <span class="item-thumb flex-shrink-0">
+  <a class="flex items-center gap-3 border-b border-border py-3 no-underline transition-colors hover:bg-background" [routerLink]="itemLink">
+    <span class="h-14 w-14 shrink-0">
       @if (featuredImageUrl) {
-        <img [src]="featuredImageUrl" [alt]="itemName" class="w-100 h-100 object-fit-cover rounded-2 border">
+        <img [src]="featuredImageUrl" [alt]="itemName" class="h-full w-full rounded-md border object-cover">
       }
       @if (!featuredImageUrl) {
-        <span class="w-100 h-100 d-flex align-items-center justify-content-center rounded-2 border bg-light"><i class="bi bi-image text-muted"></i></span>
+        <span class="flex h-full w-full items-center justify-center rounded-md border bg-background text-subtle"><i class="bi bi-image"></i></span>
       }
     </span>
-    <span class="flex-grow-1 min-w-0 d-flex flex-column gap-1">
-      <span class="fw-semibold text-dark text-truncate">{{ itemName }}</span>
-      <span class="small text-muted text-truncate">{{ itemSize }}@if (itemColour) {
+    <span class="flex min-w-0 flex-1 flex-col gap-1">
+      <span class="truncate font-semibold text-ink">{{ itemName }}</span>
+      <span class="truncate text-xs text-subtle">{{ itemSize }}@if (itemColour) {
         · {{ itemColour }}
       } · Qty {{ itemQuantity }}</span>
       @if (assignedTo) {
-        <span class="small text-muted d-flex align-items-center gap-1"><i class="bi bi-person-circle"></i> {{ assignedTo | userPipe }}</span>
+        <span class="flex items-center gap-1 text-xs text-subtle"><i class="bi bi-person-circle"></i> {{ assignedTo | userPipe }}</span>
       }
     </span>
-    <span class="flex-shrink-0 d-flex align-items-center gap-2">
-      <span class="fw-semibold small text-success">{{ itemTotal | currency:'ZAR':'symbol':'1.2-2' }}</span>
-      <i class="bi bi-chevron-right text-muted small" aria-hidden="true"></i>
+    <span class="flex shrink-0 items-center gap-2">
+      <span class="text-sm font-semibold text-status-success">{{ itemTotal | currency:'ZAR':'symbol':'1.2-2' }}</span>
+      <i class="bi bi-chevron-right text-xs text-subtle" aria-hidden="true"></i>
     </span>
   </a>
 }

@@ -13,7 +13,6 @@ import { User } from 'src/models/user.model';
 @Component({
     selector: 'app-job-item',
     templateUrl: './job-item.component.html',
-    styleUrls: ['./job-item.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

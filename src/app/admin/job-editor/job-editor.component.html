@@ -1,54 +1,57 @@
 @if (job) {
   <!-- Breadcrumb / back -->
   <nav aria-label="breadcrumb" class="mb-2">
-    <ol class="breadcrumb small mb-2">
-      <li class="breadcrumb-item"><a routerLink="/store/admin/jobs">Jobs</a></li>
-      <li class="breadcrumb-item">
-        <a [routerLink]="overviewLink">{{ job.JobNo }}</a>
-      </li>
-      <li class="breadcrumb-item active" aria-current="page">Edit job</li>
+    <ol class="mb-2 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-subtle">
+      <li><a class="text-foreground no-underline hover:text-accent-hover" routerLink="/store/admin/jobs">Jobs</a></li>
+      <li class="text-border-strong">/</li>
+      <li><a class="text-foreground no-underline hover:text-accent-hover" [routerLink]="overviewLink">{{ job.JobNo }}</a></li>
+      <li class="text-border-strong">/</li>
+      <li class="text-subtle" aria-current="page">Edit job</li>
     </ol>
   </nav>
-  <div class="d-flex align-items-center gap-2 mb-3">
-    <a class="btn btn-sm btn-light border" [routerLink]="overviewLink" aria-label="Back to job"><i class="bi bi-arrow-left"></i></a>
+
+  <div class="mb-3 flex items-center gap-2">
+    <a class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background text-ink hover:bg-surface" [routerLink]="overviewLink" aria-label="Back to job"><i class="bi bi-arrow-left"></i></a>
     <div class="min-w-0">
-      <span class="fw-semibold small d-block text-truncate">Edit job</span>
+      <span class="block truncate text-sm font-semibold text-ink">Edit job</span>
       @if (job.JobNo) {
-        <span class="small text-muted d-block text-truncate">{{ job.JobNo }}</span>
+        <span class="block truncate text-xs text-subtle">{{ job.JobNo }}</span>
       }
     </div>
   </div>
+
   <!-- Due date -->
-  <div class="card border shadow-sm mb-3">
-    <div class="card-body p-3">
-      <h2 class="h6 mb-3"><i class="bi bi-calendar-event text-primary me-2"></i>Due date</h2>
-      <label for="editor-due-date" class="form-label small text-muted">Due date</label>
-      <input type="date" id="editor-due-date" [(ngModel)]="dueDate" (ngModelChange)="onDueDateChange()" class="form-control">
+  <div class="mb-3 rounded-card border border-border bg-surface shadow-card">
+    <div class="p-3">
+      <h2 class="mb-3 flex items-center gap-2 text-sm font-semibold text-ink"><i class="bi bi-calendar-event text-accent"></i>Due date</h2>
+      <label for="editor-due-date" class="mb-1 block text-xs text-subtle">Due date</label>
+      <input type="date" id="editor-due-date" [(ngModel)]="dueDate" (ngModelChange)="onDueDateChange()" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent">
     </div>
   </div>
-  <!-- Customer — controlled draft (Sprint 5 §3). The picker updates the
+
+  <!-- Customer - controlled draft (Sprint 5 §3). The picker updates the
   job's association only; the entity is edited on the customer detail
   page. Persisted through this editor's single Save. -->
   @if (job) {
-    <div class="card border shadow-sm mb-3">
-      <div class="card-body p-3">
-        <h2 class="h6 mb-3"><i class="bi bi-person text-primary me-2"></i>Customer</h2>
-        <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+    <div class="mb-3 rounded-card border border-border bg-surface shadow-card">
+      <div class="p-3">
+        <h2 class="mb-3 flex items-center gap-2 text-sm font-semibold text-ink"><i class="bi bi-person text-accent"></i>Customer</h2>
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="min-w-0">
-            <span class="fw-medium small d-block text-truncate">{{ job.CustomerName || job.Customer?.Name || 'No Customer' }}</span>
+            <span class="block truncate text-sm font-medium text-ink">{{ job.CustomerName || job.Customer?.Name || 'No Customer' }}</span>
             @if (customerDetailLink) {
-              <a class="small" [routerLink]="customerDetailLink">View customer details <i class="bi bi-box-arrow-up-right ms-1 small"></i></a>
+              <a class="text-xs text-foreground no-underline hover:text-accent-hover" [routerLink]="customerDetailLink">View customer details <i class="bi bi-box-arrow-up-right ml-1 text-xs"></i></a>
             }
           </div>
-          <button type="button" class="btn btn-outline-primary btn-sm" (click)="openCustomerPicker()">
-            <i class="bi bi-arrow-repeat me-1"></i> Change customer
+          <button type="button" class="inline-flex items-center gap-1 rounded-md border border-brand/40 px-3 py-1.5 text-sm font-medium text-brand hover:bg-brand/5" (click)="openCustomerPicker()">
+            <i class="bi bi-arrow-repeat"></i> Change customer
           </button>
         </div>
         @if (customerPickerOpen) {
-          <div class="border rounded-2 mt-3 p-2 bg-light">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-              <span class="small fw-semibold">Choose a customer</span>
-              <button type="button" class="btn btn-sm btn-light border" (click)="closeCustomerPicker()" aria-label="Close customer picker"><i class="bi bi-x-lg"></i></button>
+          <div class="mt-3 rounded-lg border border-border bg-background p-2">
+            <div class="mb-2 flex items-center justify-between">
+              <span class="text-xs font-semibold text-ink">Choose a customer</span>
+              <button type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-surface text-ink hover:bg-background" (click)="closeCustomerPicker()" aria-label="Close customer picker"><i class="bi bi-x-lg"></i></button>
             </div>
             <app-customer-list-view [allowAdd]="false" (onSelect)="onCustomerPicked($event)"></app-customer-list-view>
           </div>
@@ -56,10 +59,11 @@
       </div>
     </div>
   }
+
   <!-- Special instructions -->
-  <div class="card border shadow-sm mb-3">
-    <div class="card-body p-3">
-      <h2 class="h6 mb-3"><i class="bi bi-chat-left-text text-primary me-2"></i>Special instructions</h2>
+  <div class="mb-3 rounded-card border border-border bg-surface shadow-card">
+    <div class="p-3">
+      <h2 class="mb-3 flex items-center gap-2 text-sm font-semibold text-ink"><i class="bi bi-chat-left-text text-accent"></i>Special instructions</h2>
       <app-admin-comment
         [title]="'Special Instructions'"
         [comments]="instructions"
@@ -67,38 +71,38 @@
       </app-admin-comment>
     </div>
   </div>
-  <!-- Actions — inline save error with Retry (Sprint 5 acceptance) -->
+
+  <!-- Actions - inline save error with Retry (Sprint 5 acceptance) -->
   @if (saveError) {
-    <div class="alert alert-danger">
-      <div class="fw-semibold small mb-1">{{ saveError }}</div>
-      <button type="button" class="btn btn-sm btn-outline-danger" [disabled]="saving" (click)="save()"><i class="bi bi-arrow-clockwise me-1"></i> Retry</button>
+    <div class="mb-3 rounded-md border border-status-danger/30 bg-status-danger/5 p-3 text-sm text-status-danger">
+      <div class="mb-1 font-semibold">{{ saveError }}</div>
+      <button type="button" class="rounded-md border border-status-danger/50 px-3 py-1.5 text-sm font-medium text-status-danger hover:bg-status-danger/10 disabled:opacity-50" [disabled]="saving" (click)="save()"><i class="bi bi-arrow-clockwise mr-1"></i> Retry</button>
     </div>
   }
-  <div class="d-flex gap-2 pb-4">
-    <button type="button" class="btn btn-primary" [disabled]="saving" (click)="save()">
+  <div class="flex gap-2 pb-4">
+    <button type="button" class="inline-flex items-center rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-50" [disabled]="saving" (click)="save()">
       @if (saving) {
-        <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+        <span class="mr-1 h-4 w-4 animate-spin rounded-full border-2 border-on-accent/30 border-t-on-accent" aria-hidden="true"></span>
       }
       {{ saving ? 'Saving…' : 'Save' }}
     </button>
-    <button type="button" class="btn btn-outline-secondary" [disabled]="saving" (click)="cancel()">Cancel</button>
+    <button type="button" class="rounded-md border border-border-strong px-4 py-2 text-sm font-medium text-foreground hover:bg-background disabled:opacity-50" [disabled]="saving" (click)="cancel()">Cancel</button>
   </div>
 } @else {
   <!-- Loading -->
   @if (loading) {
-    <div class="text-center py-5">
-      <div class="spinner-border spinner-border-sm"></div>
-      <div class="small text-muted mt-2">Loading…</div>
+    <div class="py-10 text-center">
+      <div class="mx-auto h-5 w-5 animate-spin rounded-full border-2 border-border border-t-foreground"></div>
+      <div class="mt-2 text-xs text-subtle">Loading…</div>
     </div>
   }
   <!-- Error + Retry -->
   @if (!loading && loadError) {
-    <div class="alert alert-danger">
-      <div class="fw-semibold small mb-1">{{ loadError }}</div>
-      <div class="small text-muted mb-3">Nothing was changed.</div>
-      <button type="button" class="btn btn-sm btn-outline-danger" (click)="retry()"><i class="bi bi-arrow-clockwise me-1"></i> Retry</button>
-      <a class="btn btn-sm btn-outline-secondary ms-2" routerLink="/store/admin/jobs"><i class="bi bi-arrow-left me-1"></i> Back to jobs</a>
+    <div class="rounded-md border border-status-danger/30 bg-status-danger/5 p-3 text-sm text-status-danger">
+      <div class="mb-1 font-semibold">{{ loadError }}</div>
+      <div class="mb-3 text-xs text-subtle">Nothing was changed.</div>
+      <button type="button" class="rounded-md border border-status-danger/50 px-3 py-1.5 text-sm font-medium text-status-danger hover:bg-status-danger/10" (click)="retry()"><i class="bi bi-arrow-clockwise mr-1"></i> Retry</button>
+      <a class="ml-2 rounded-md border border-border-strong px-3 py-1.5 text-sm font-medium text-foreground hover:bg-background" routerLink="/store/admin/jobs"><i class="bi bi-arrow-left mr-1"></i> Back to jobs</a>
     </div>
   }
 }
-

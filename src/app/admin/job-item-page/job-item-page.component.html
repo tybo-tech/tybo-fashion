@@ -1,41 +1,42 @@
-<div class="container-fluid p-0">
+<div>
   <!-- Breadcrumb / back -->
   <nav aria-label="breadcrumb" class="mb-2">
-    <ol class="breadcrumb small mb-2">
-      <li class="breadcrumb-item"><a routerLink="/store/admin">Dashboard</a></li>
-      <li class="breadcrumb-item">
-        <a [routerLink]="jobDetailsLink">{{ jobNo || 'Job' }}</a>
-      </li>
-      <li class="breadcrumb-item active" aria-current="page">{{ contextLabel }}</li>
+    <ol class="mb-2 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-subtle">
+      <li><a class="text-foreground no-underline hover:text-accent-hover" routerLink="/store/admin">Dashboard</a></li>
+      <li class="text-border-strong">/</li>
+      <li><a class="text-foreground no-underline hover:text-accent-hover" [routerLink]="jobDetailsLink">{{ jobNo || 'Job' }}</a></li>
+      <li class="text-border-strong">/</li>
+      <li class="text-subtle" aria-current="page">{{ contextLabel }}</li>
     </ol>
   </nav>
-  <div class="d-flex align-items-center gap-2 mb-3">
-    <a class="btn btn-sm btn-light border" [routerLink]="jobDetailsLink" aria-label="Back to job"><i class="bi bi-arrow-left"></i></a>
+
+  <div class="mb-3 flex items-center gap-2">
+    <a class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background text-ink hover:bg-surface" [routerLink]="jobDetailsLink" aria-label="Back to job"><i class="bi bi-arrow-left"></i></a>
     <div class="min-w-0">
       <!-- Sprint 5 §5: "Item details" is the context label; the item
       name is the final page heading below. -->
-      <span class="small text-muted d-block text-truncate">{{ contextLabel }}</span>
+      <span class="block truncate text-xs text-subtle">{{ contextLabel }}</span>
       @if (!loading && mode === 'edit') {
-        <h1 class="h6 fw-semibold mb-0 text-truncate">{{ itemName }}</h1>
+        <h1 class="mb-0 truncate text-sm font-semibold text-ink">{{ itemName }}</h1>
       }
     </div>
   </div>
 
   <!-- Loading -->
   @if (loading) {
-    <div class="text-center py-5">
-      <div class="spinner-border spinner-border-sm"></div>
-      <div class="small text-muted mt-2">Loading…</div>
+    <div class="py-10 text-center">
+      <div class="mx-auto h-5 w-5 animate-spin rounded-full border-2 border-border border-t-foreground"></div>
+      <div class="mt-2 text-xs text-subtle">Loading…</div>
     </div>
   }
 
   <!-- Inline error state -->
   @if (!loading && error) {
-    <div class="alert alert-danger">
-      <div class="fw-semibold small mb-1">{{ error }}</div>
-      <div class="small text-muted mb-3">You can safely go back to the job details.</div>
-      <button type="button" class="btn btn-sm btn-outline-danger" (click)="retry()"><i class="bi bi-arrow-clockwise me-1"></i> Retry</button>
-      <a class="btn btn-sm btn-outline-secondary ms-2" [routerLink]="jobDetailsLink"><i class="bi bi-arrow-left me-1"></i> Back to job</a>
+    <div class="rounded-md border border-status-danger/30 bg-status-danger/5 p-3 text-sm text-status-danger">
+      <div class="mb-1 font-semibold">{{ error }}</div>
+      <div class="mb-3 text-xs text-subtle">You can safely go back to the job details.</div>
+      <button type="button" class="rounded-md border border-status-danger/50 px-3 py-1.5 text-sm font-medium text-status-danger hover:bg-status-danger/10" (click)="retry()"><i class="bi bi-arrow-clockwise mr-1"></i> Retry</button>
+      <a class="ml-2 rounded-md border border-border-strong px-3 py-1.5 text-sm font-medium text-foreground hover:bg-background" [routerLink]="jobDetailsLink"><i class="bi bi-arrow-left mr-1"></i> Back to job</a>
     </div>
   }
 
@@ -49,13 +50,14 @@
         (save)="save($event)"
         (cancel)="cancel()">
       </app-job-item-form>
-      <!-- Sprint 5 §5 — quiet danger action, bottom of the only editing
+
+      <!-- Sprint 5 §5 - quiet danger action, bottom of the only editing
       surface. Never present in the parent list. -->
       @if (mode === 'edit') {
-        <div class="text-center py-4">
-          <button type="button" class="btn btn-link btn-sm text-danger text-decoration-none" [disabled]="removing || saving" (click)="removeFromJob()">
+        <div class="py-6 text-center">
+          <button type="button" class="text-sm font-medium text-status-danger underline-offset-2 hover:underline disabled:opacity-50" [disabled]="removing || saving" (click)="removeFromJob()">
             @if (removing) {
-              <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+              <span class="mr-1 inline-block h-4 w-4 animate-spin rounded-full border-2 border-status-danger/30 border-t-status-danger" aria-hidden="true"></span>
             }
             {{ removing ? 'Removing…' : 'Remove from job' }}
           </button>

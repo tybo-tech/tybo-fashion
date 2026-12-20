@@ -24,7 +24,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-job-editor',
     templateUrl: './job-editor.component.html',
-    styleUrls: ['./job-editor.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

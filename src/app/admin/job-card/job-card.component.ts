@@ -13,7 +13,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-job-card',
     templateUrl: './job-card.component.html',
-    styleUrls: ['./job-card.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

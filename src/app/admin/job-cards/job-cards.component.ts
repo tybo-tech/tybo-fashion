@@ -8,7 +8,6 @@ import { UserService } from 'src/services/user.service';
 @Component({
     selector: 'app-job-cards',
     templateUrl: './job-cards.component.html',
-    styleUrls: ['./job-cards.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

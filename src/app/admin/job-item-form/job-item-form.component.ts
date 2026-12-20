@@ -13,7 +13,6 @@ import { UserService } from 'src/services/user.service';
 @Component({
     selector: 'app-job-item-form',
     templateUrl: './job-item-form.component.html',
-    styleUrls: ['./job-item-form.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

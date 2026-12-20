@@ -1,147 +1,92 @@
-<p>job-card works!</p>
 @if (jobItem && jobCard && user) {
-  <div class="app-overlay">
-    <div class="my-modal cloud full-height">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
       <app-admin-modal-header
         (onClose)="onClose.emit()"
         [title]="'Job Card:' + jobCard.JobNo"
         />
-      <div class="actions">
-        <div class="p-2">
-          <div class="row">
-            <div class="col-12">
-              <app-image-widget
-                [image_url]="jobItem.FeaturedImageUrl"
-                (imageChangedEvent)="jobItem.FeaturedImageUrl = $event"
+      <div class="p-2">
+        <div class="grid grid-cols-12 gap-3">
+          <div class="col-span-12">
+            <app-image-widget
+              [image_url]="jobItem.FeaturedImageUrl"
+              (imageChangedEvent)="jobItem.FeaturedImageUrl = $event"
+              />
+          </div>
+          <div class="col-span-12">
+            <div class="mb-3">
+              <label for="jc-name" class="mb-1 block text-xs text-subtle">Name</label>
+              <input type="search" id="jc-name" [(ngModel)]="jobItem.ItemName" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" />
+            </div>
+          </div>
+          <div class="col-span-6">
+            <div class="mb-3">
+              <label class="mb-1 block text-xs text-subtle">Size</label>
+              <app-admin-select-size
+                [user]="user"
+                [measurements]="jobItem.Metadata.Measurements || []"
+                [size]="jobItem.Size"
+                (selectSize)="jobItem.Size = $event; sizeChanged($event)"
+                (on_measurements_captured)="jobItem.Metadata.Measurements = $event"
+                [jobItem]="jobItem"
                 />
             </div>
-            <div class="col-12">
+          </div>
+          <div class="col-span-6">
+            <div class="mb-3">
+              <label for="jc-colour" class="mb-1 block text-xs text-subtle">Color</label>
+              <input type="search" id="jc-colour" [(ngModel)]="jobItem.Colour" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" />
+            </div>
+          </div>
+          @if (isMeasurements && jobItem.Metadata && jobItem.Metadata.Measurements) {
+            <div class="col-span-12">
+              <label class="mb-1 block text-xs text-subtle">Measurements</label>
+              <app-admin-measurements
+                [measurements]="jobItem.Metadata.Measurements"
+                (onCaptured)="jobItem.Metadata.Measurements = $event"
+                />
+            </div>
+          }
+          <div class="col-span-6">
+            <div class="mb-3">
+              <label for="jc-qty" class="mb-1 block text-xs text-subtle">Quantity</label>
+              <input type="number" id="jc-qty" [(ngModel)]="jobItem.Quantity" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" />
+            </div>
+          </div>
+          <div class="col-span-6">
+            <div class="mb-3">
+              <label for="jc-price" class="mb-1 block text-xs text-subtle">Price</label>
+              <input type="number" id="jc-price" [(ngModel)]="jobItem.UnitPrice" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" />
+            </div>
+          </div>
+          <div class="col-span-12">
+            <div class="mb-3">
+              <label for="jc-notes" class="mb-1 block text-xs text-subtle">Notes</label>
+              <textarea id="jc-notes" [(ngModel)]="jobItem.Metadata.Notes" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent"></textarea>
+            </div>
+          </div>
+          @if (users.length) {
+            <div class="col-span-12">
               <div class="mb-3">
-                <label for="RegularPrice" class="form-label">Name</label>
-                <input
-                  type="search"
-                  id="RegularPrice"
-                  [(ngModel)]="jobItem.ItemName"
-                  class="form-control"
-                  />
+                <label for="jc-assigned" class="mb-1 block text-xs text-subtle">Assigned to</label>
+                <select (change)="onUserChange(users)" id="jc-assigned" [(ngModel)]="jobItem.Metadata.AssignedTo" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent">
+                  @for (u of users; track u) {
+                    <option [value]="u.UserId">{{ u.Name }}</option>
+                  }
+                </select>
               </div>
             </div>
-            <div class="col-6">
-              <div class="mb-3">
-                <label for="TotalStock" class="form-label">Size</label>
-                <app-admin-select-size
-                  [user]="user"
-                  [measurements]="jobItem.Metadata.Measurements || []"
-                  [size]="jobItem.Size"
-                  (selectSize)="jobItem.Size = $event; sizeChanged($event)"
-                (on_measurements_captured)="
-                  jobItem.Metadata.Measurements = $event
-                "
-                  [jobItem]="jobItem"
-                  />
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="mb-3">
-                <label for="TotalStock" class="form-label">Color</label>
-                <input
-                  type="search"
-                  id="TotalStock"
-                  [(ngModel)]="jobItem.Colour"
-                  class="form-control"
-                  />
-              </div>
-            </div>
-            @if (
-              isMeasurements &&
-              jobItem.Metadata &&
-              jobItem.Metadata.Measurements
-              ) {
-              <div
-                class="col-12"
-                >
-                <label for="RegularPrice" class="form-label">Measurements</label>
-                <app-admin-measurements
-                  [measurements]="jobItem.Metadata.Measurements"
-                  (onCaptured)="jobItem.Metadata.Measurements = $event"
-                  />
-              </div>
-            }
-            <div class="col-6">
-              <div class="mb-3">
-                <label for="TotalStock" class="form-label">Quantity</label>
-                <input
-                  type="number"
-                  id="TotalStock"
-                  [(ngModel)]="jobItem.Quantity"
-                  class="form-control"
-                  />
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="mb-3">
-                <label for="TotalStock" class="form-label">Price</label>
-                <input
-                  type="number"
-                  id="TotalStock"
-                  [(ngModel)]="jobItem.UnitPrice"
-                  class="form-control"
-                  />
-              </div>
-            </div>
-            <div class="col-12">
-              <div class="mb-3">
-                <label for="TotalStock" class="form-label">Notes</label>
-                <textarea
-                  type="text"
-                  id="TotalStock"
-                  [(ngModel)]="jobItem.Metadata.Notes"
-                  class="form-control"
-                ></textarea>
-              </div>
-            </div>
-            @if (users.length) {
-              <div class="col-12">
-                <div class="mb-3">
-                  <label for="TotalStock" class="form-label">Assigned to</label>
-                  <select
-                    type="text"
-                    (change)="onUserChange(users)"
-                    id="TotalStock"
-                    [(ngModel)]="jobItem.Metadata.AssignedTo"
-                    class="form-select"
-                    >
-                    @for (u of users; track u) {
-                      <option [value]="u.UserId">
-                        {{ u.Name }}
-                      </option>
-                    }
-                  </select>
-                </div>
-              </div>
-            }
-            <div class="p-3">
-              <button
-                class="btn btn-primary border w-100 mb-2 col-12"
-                (click)="updateJobItem()"
-                [disabled]="saving || !jobItem || !jobItem.JobId"
-                >
-                {{ saving ? 'Saving...' : 'Save changes' }}
-              </button>
-              <a
-                class="btn btn-light border w-100 mb-2 col-12"
-                [routerLink]="['/store/admin/job', jobCard.JobId, 'job-cards']"
-                >
-                Go to job
-              </a>
-              <a
-                class="btn btn-light border w-100 mb-2 col-12"
-                [href]="jobCardPrint"
-                target="_blank"
-                >
-                <i class="bi bi-printer"></i> Job card
-              </a>
-            </div>
+          }
+          <div class="col-span-12 p-2">
+            <button class="mb-2 w-full rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-50" (click)="updateJobItem()" [disabled]="saving || !jobItem || !jobItem.JobId">
+              {{ saving ? 'Saving...' : 'Save changes' }}
+            </button>
+            <a class="mb-2 flex w-full items-center justify-center rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-surface" [routerLink]="['/store/admin/job', jobCard.JobId, 'job-cards']">
+              Go to job
+            </a>
+            <a class="mb-2 flex w-full items-center justify-center gap-1 rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-surface" [href]="jobCardPrint" target="_blank">
+              <i class="bi bi-printer"></i> Job card
+            </a>
           </div>
         </div>
       </div>

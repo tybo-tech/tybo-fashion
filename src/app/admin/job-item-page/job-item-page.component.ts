@@ -29,7 +29,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-job-item-page',
     templateUrl: './job-item-page.component.html',
-    styleUrls: ['./job-item-page.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
