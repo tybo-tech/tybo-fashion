@@ -1,9 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-qty',
-  templateUrl: './qty.component.html',
-  styleUrls: ['./qty.component.scss'],
+    selector: 'app-qty',
+    templateUrl: './qty.component.html',
+    styleUrls: ['./qty.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class QtyComponent {
   @Input() qty: number = 1;

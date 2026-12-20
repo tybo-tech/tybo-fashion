@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
 import { SIZES } from 'src/constants/sizes';
 import {
   OTHER_TYPES,
@@ -10,9 +10,11 @@ import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-system-sizes',
-  templateUrl: './system-sizes.component.html',
-  styleUrls: ['./system-sizes.component.scss'],
+    selector: 'app-system-sizes',
+    templateUrl: './system-sizes.component.html',
+    styleUrls: ['./system-sizes.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SystemSizesComponent {
   @Output() closed = new EventEmitter<any>();

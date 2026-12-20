@@ -1,10 +1,13 @@
-<div class="p-4 categories" *ngIf="top4">
-  <a
-    class="category"
-    *ngFor="let item of top4"
-    [routerLink]="'/home/collections'"
-  >
-    <img [src]="item.ImageUrl" alt="" />
-    <p>{{ item.Name }}</p>
-  </a>
-</div>
+@if (top4) {
+  <div class="p-4 categories">
+    @for (item of top4; track item) {
+      <a
+        class="category"
+        [routerLink]="'/home/collections'"
+        >
+        <img [src]="item.ImageUrl" alt="" />
+        <p>{{ item.Name }}</p>
+      </a>
+    }
+  </div>
+}

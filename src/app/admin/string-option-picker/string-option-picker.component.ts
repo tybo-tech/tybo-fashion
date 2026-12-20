@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { OtherInfoService } from 'src/services/other-info.service';
 import { UxService } from 'src/services/ux.service';
 interface Setting {
@@ -6,9 +6,11 @@ interface Setting {
   selected: boolean;
 }
 @Component({
-  selector: 'app-string-option-picker',
-  templateUrl: './string-option-picker.component.html',
-  styleUrls: ['./string-option-picker.component.scss'],
+    selector: 'app-string-option-picker',
+    templateUrl: './string-option-picker.component.html',
+    styleUrls: ['./string-option-picker.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class StringOptionPickerComponent implements OnInit {
   @Input() availableSettings: string[] = [];

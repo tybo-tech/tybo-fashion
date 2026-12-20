@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { tap } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { User } from 'src/models/user.model';
 import { Constants, getId } from 'src/constants/Constants';
@@ -57,6 +58,22 @@ export class UserService {
       Password,
     });
   }
+  updatePassword(data: {
+    Email: string;
+    OldPassword: string;
+    NewPassword: string;
+  }) {
+    return this.http.post<{ isSuccess: boolean; message: string }>(
+      `${this.url}/user/update-password.php`,
+      data
+    );
+  }
+  requestPasswordReset(Email: string) {
+    return this.http.post<{ success: boolean; message: string }>(
+      `${this.url}/v2/auth/request-password-reset.php`,
+      { Email }
+    );
+  }
   public get getUser() {
     return this.userBehaviorSubject?.value;
   }
@@ -98,7 +115,15 @@ export class UserService {
   }
 
   login(data: { Email: string; Password: string }): Observable<User> {
-    return this.http.post<User>(`${this.url}/user/login.php`, data);
+    return this.http
+      .post<User>(`${this.url}/user/login.php`, data)
+      .pipe(
+        tap((user) => {
+          if (user && user.AuthToken) {
+            localStorage.setItem(Constants.LocalAuthToken, user.AuthToken);
+          }
+        })
+      );
   }
   verifyEmail(Email: string): Observable<User> {
     return this.http.get<User>(
@@ -108,6 +133,7 @@ export class UserService {
   logout(e: any) {
     if (this.userBehaviorSubject) this.userBehaviorSubject.next(e);
     localStorage.removeItem(Constants.LocalUser);
+    localStorage.removeItem(Constants.LocalAuthToken);
     this.router.navigate(['/home/sign-in']);
   }
   updateUserMeasurements(measurement: IMeasurement, user: User) {

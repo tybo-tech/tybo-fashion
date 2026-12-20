@@ -1,25 +1,31 @@
-<div class="contact-us" *ngIf="company">
-  <h5>
-    {{ "Connect with " + company.Name }}
-    <span *ngIf="company.Phone">
-      <i class="bi bi-telephone"></i>
-      {{ company.Phone }}
-    </span>
-    <!-- Email -->
-    <span *ngIf="company.Email">
-      <i class="bi bi-envelope"></i>
-      {{ company.Email }}
-    </span>
-  </h5>
-  <div class="socials d-flex gap-1">
-    <a [href]="company.Metadata?.Facebook" target="_blank">
-      <i class="bi bi-facebook"></i>
-    </a>
-    <a [href]="company.Metadata?.Twitter" target="_blank">
-      <i class="bi bi-tiktok"></i>
-    </a>
-    <a [href]="company.Metadata?.Instagram" target="_blank">
-      <i class="bi bi-instagram"></i>
-    </a>
+@if (company) {
+  <div class="contact-us">
+    <h5>
+      {{ "Connect with " + company.Name }}
+      @if (company.Phone) {
+        <span>
+          <i class="bi bi-telephone"></i>
+          {{ company.Phone }}
+        </span>
+      }
+      <!-- Email -->
+      @if (company.Email) {
+        <span>
+          <i class="bi bi-envelope"></i>
+          {{ company.Email }}
+        </span>
+      }
+    </h5>
+    <div class="socials d-flex gap-1">
+      <a [href]="$safeNavigationMigration(company.Metadata?.Facebook)" target="_blank">
+        <i class="bi bi-facebook"></i>
+      </a>
+      <a [href]="$safeNavigationMigration(company.Metadata?.Twitter)" target="_blank">
+        <i class="bi bi-tiktok"></i>
+      </a>
+      <a [href]="$safeNavigationMigration(company.Metadata?.Instagram)" target="_blank">
+        <i class="bi bi-instagram"></i>
+      </a>
+    </div>
   </div>
-</div>
+}

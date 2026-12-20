@@ -1,10 +1,12 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
 
 @Component({
-  selector: 'app-type-fashion-nav',
-  templateUrl: './type-fashion-nav.component.html',
-  styleUrls: ['./type-fashion-nav.component.scss'],
+    selector: 'app-type-fashion-nav',
+    templateUrl: './type-fashion-nav.component.html',
+    styleUrls: ['./type-fashion-nav.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TypeFashionNavComponent {
   @Input() user: any = null;

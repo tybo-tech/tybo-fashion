@@ -1,4 +1,4 @@
-import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Job } from 'src/models/job.model';
 import { JobItem } from 'src/models/job-item.model';
@@ -27,9 +27,11 @@ import { UxService } from 'src/services/ux.service';
  *   confirmation naming the item; duplicate submissions are blocked.
  */
 @Component({
-  selector: 'app-job-item-page',
-  templateUrl: './job-item-page.component.html',
-  styleUrls: ['./job-item-page.component.scss'],
+    selector: 'app-job-item-page',
+    templateUrl: './job-item-page.component.html',
+    styleUrls: ['./job-item-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class JobItemPageComponent implements OnInit, OnDestroy {
   mode: 'new' | 'edit' = 'new';

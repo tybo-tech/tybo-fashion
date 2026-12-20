@@ -5,46 +5,51 @@
     (change)="onFileChange(file.files)"
     accept="image/*"
     style="display: none"
-  />
+    />
 
-  <button
-    *ngIf="!imageKey || !parentItem[imageKey]"
-    (click)="file.click()"
-    class="btn btn-light mt-3 "
-  >
-    {{label || 'Click here to upload'}}
-  </button>
-  <img
-    *ngIf="imageKey && parentItem[imageKey]"
-    [src]="parentItem[imageKey]"
-    [style.width.rem]="size"
-    alt="Uploaded Image"
-    class="uploaded-image pointer"
-    title="Click to upload"
-    (click)="file.click()"
-  />
-  <div *ngIf="hasFile" class="image-actions" style="width: 100%; display: flex">
-    <a (click)="view = !view"><i class="bi bi-eye"></i> View</a>
-  </div>
-  <div
-    (click)="closeModal($event)"
-    *ngIf="view && imageKey && parentItem[imageKey]"
-    class="image-view"
-  >
-   <div class="form">
+  @if (!imageKey || !parentItem[imageKey]) {
+    <button
+      (click)="file.click()"
+      class="btn btn-light mt-3 "
+      >
+      {{label || 'Click here to upload'}}
+    </button>
+  }
+  @if (imageKey && parentItem[imageKey]) {
     <img
-    [src]="parentItem[imageKey]"
-    id="image-view"
-    alt="Uploaded Image"
-    class="uploaded-image pointer"
-    title="Click to upload"
-    (click)="file.click()"
-  />
-  <!-- <input
-    type="text"
-    class="form-control"
-    [(ngModel)]="parentItem[imageKey]"
-  /> -->
-</div>
-   </div>
+      [src]="parentItem[imageKey]"
+      [style.width.rem]="size"
+      alt="Uploaded Image"
+      class="uploaded-image pointer"
+      title="Click to upload"
+      (click)="file.click()"
+      />
+  }
+  @if (hasFile) {
+    <div class="image-actions" style="width: 100%; display: flex">
+      <a (click)="view = !view"><i class="bi bi-eye"></i> View</a>
+    </div>
+  }
+  @if (view && imageKey && parentItem[imageKey]) {
+    <div
+      (click)="closeModal($event)"
+      class="image-view"
+      >
+      <div class="form">
+        <img
+          [src]="parentItem[imageKey]"
+          id="image-view"
+          alt="Uploaded Image"
+          class="uploaded-image pointer"
+          title="Click to upload"
+          (click)="file.click()"
+          />
+        <!-- <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="parentItem[imageKey]"
+        /> -->
+      </div>
+    </div>
+  }
 </div>

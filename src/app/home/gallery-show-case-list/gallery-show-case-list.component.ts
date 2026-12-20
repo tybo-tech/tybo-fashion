@@ -1,12 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Company } from 'src/models/Company';
 import { ShopService } from 'src/services/shop.service';
 
 @Component({
-  selector: 'app-gallery-show-case-list',
-  templateUrl: './gallery-show-case-list.component.html',
-  styleUrls: ['./gallery-show-case-list.component.scss'],
+    selector: 'app-gallery-show-case-list',
+    templateUrl: './gallery-show-case-list.component.html',
+    styleUrls: ['./gallery-show-case-list.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class GalleryShowCaseListComponent {
   companyId = '';

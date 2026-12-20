@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { JobCard, JobItem } from 'src/models/job-item.model';
 import { Job } from 'src/models/job.model';
@@ -6,9 +6,11 @@ import { JobService } from 'src/services/job.service';
 import { UserService } from 'src/services/user.service';
 
 @Component({
-  selector: 'app-job-cards',
-  templateUrl: './job-cards.component.html',
-  styleUrls: ['./job-cards.component.scss'],
+    selector: 'app-job-cards',
+    templateUrl: './job-cards.component.html',
+    styleUrls: ['./job-cards.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class JobCardsComponent {
   show_add = false;

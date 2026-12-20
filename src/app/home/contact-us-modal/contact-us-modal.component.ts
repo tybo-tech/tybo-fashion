@@ -1,12 +1,14 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Constants } from 'src/constants/Constants';
 import { EmailService, initEmail } from 'src/services/email.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-contact-us-modal',
-  templateUrl: './contact-us-modal.component.html',
-  styleUrls: ['./contact-us-modal.component.scss'],
+    selector: 'app-contact-us-modal',
+    templateUrl: './contact-us-modal.component.html',
+    styleUrls: ['./contact-us-modal.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ContactUsModalComponent {
 

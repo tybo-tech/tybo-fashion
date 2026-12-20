@@ -1,4 +1,4 @@
-import { Component, HostBinding, HostListener, Input } from '@angular/core';
+import { Component, HostBinding, HostListener, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
@@ -12,11 +12,11 @@ import { Router } from '@angular/router';
  * owns an unrelated app-job-card component.
  */
 @Component({
-  selector: 'app-job-list-card',
-  templateUrl: './job-list-card.component.html',
-  styleUrls: ['./job-list-card.component.scss'],
-  standalone: true,
-  imports: [CommonModule],
+    selector: 'app-job-list-card',
+    templateUrl: './job-list-card.component.html',
+    styleUrls: ['./job-list-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [CommonModule]
 })
 export class JobListCardComponent {
   @Input() jobNo = 'JOB1042';

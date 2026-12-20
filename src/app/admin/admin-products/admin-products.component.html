@@ -1,20 +1,23 @@
-<app-list-bread
-  *ngIf="category"
-  [currentPage]="category.Name.substring(0, 18) + '...'"
-  prevPage="Categories"
-  [prevLink]="'/store/admin/categories'"
-/>
+@if (category) {
+  <app-list-bread
+    [currentPage]="category.Name.substring(0, 18) + '...'"
+    prevPage="Categories"
+    [prevLink]="'/store/admin/categories'"
+    />
+}
 
-<app-list-bread
-  *ngIf="!category && products && products.length"
-  currentPage="Products"
-  [prevLink]="'/store/admin'"
-/>
+@if (!category && products && products.length) {
+  <app-list-bread
+    currentPage="Products"
+    [prevLink]="'/store/admin'"
+    />
+}
 
-<app-hero-header
-  *ngIf="heroHeaderData && heroHeaderData.image"
-  [data]="heroHeaderData"
-></app-hero-header>
+@if (heroHeaderData && heroHeaderData.image) {
+  <app-hero-header
+    [data]="heroHeaderData"
+  ></app-hero-header>
+}
 
 <section class="modern-admin-container">
   <!-- Header Section -->
@@ -53,171 +56,177 @@
           </h5>
           <span class="items-count">{{ pageSize }} items per page</span>
         </div>
-        <div class="header-status" *ngIf="isLoading">
-          <div class="loading-spinner"></div>
-          <span class="loading-text">Loading...</span>
-        </div>
+        @if (isLoading) {
+          <div class="header-status">
+            <div class="loading-spinner"></div>
+            <span class="loading-text">Loading...</span>
+          </div>
+        }
       </div>
     </div>
 
     <!-- Card Body -->
     <div class="card-body-modern">
       <!-- Loading State -->
-      <div *ngIf="isLoading" class="loading-state">
-        <div class="loading-animation">
-          <div class="loading-spinner-large"></div>
-          <h6 class="loading-title">Loading Products...</h6>
-          <p class="loading-description">Please wait while we fetch your products</p>
+      @if (isLoading) {
+        <div class="loading-state">
+          <div class="loading-animation">
+            <div class="loading-spinner-large"></div>
+            <h6 class="loading-title">Loading Products...</h6>
+            <p class="loading-description">Please wait while we fetch your products</p>
+          </div>
         </div>
-      </div>
+      }
 
       <!-- Products List -->
-      <div *ngIf="!isLoading && products && products.length" class="products-list">
-        <div
-          *ngFor="let product of products; let i = index"
-          class="product-item"
-          (click)="navigateToProduct(product.ProductId)"
-        >
-          <div class="product-content">
-            <!-- Product Image -->
-            <div class="product-image-container">
-              <img
-                [src]="product.FeaturedImageUrl || 'assets/images/placeholder.svg'"
-                [alt]="product.Name"
-                (error)="onImageError($event)"
-                class="product-image"
-              />
-              <div class="image-overlay">
-                <i class="bi bi-eye-fill"></i>
+      @if (!isLoading && products && products.length) {
+        <div class="products-list">
+          @for (product of products; track product; let i = $index) {
+            <div
+              class="product-item"
+              (click)="navigateToProduct(product.ProductId)"
+              >
+              <div class="product-content">
+                <!-- Product Image -->
+                <div class="product-image-container">
+                  <img
+                    [src]="product.FeaturedImageUrl || 'assets/images/placeholder.svg'"
+                    [alt]="product.Name"
+                    (error)="onImageError($event)"
+                    class="product-image"
+                    />
+                    <div class="image-overlay">
+                      <i class="bi bi-eye-fill"></i>
+                    </div>
+                  </div>
+                  <!-- Product Details -->
+                  <div class="product-details">
+                    <div class="product-main-info">
+                      <h6 class="product-name">{{ product.Name }}</h6>
+                      <p class="product-slug">{{ product.Slug }}</p>
+                      <div class="product-badges">
+                        <span class="status-badge" [class.online]="product.ShowOnline === '1'" [class.offline]="product.ShowOnline !== '1'">
+                          <i class="bi" [class.bi-globe]="product.ShowOnline === '1'" [class.bi-eye-slash]="product.ShowOnline !== '1'"></i>
+                          {{ product.ShowOnline === '1' ? 'Online' : 'Offline' }}
+                        </span>
+                        <span class="featured-badge" [class.featured]="product.IsFeatured === 'Yes'">
+                          <i class="bi" [class.bi-star-fill]="product.IsFeatured === 'Yes'" [class.bi-star]="product.IsFeatured !== 'Yes'"></i>
+                          {{ product.IsFeatured === 'Yes' ? 'Featured' : 'Regular' }}
+                        </span>
+                      </div>
+                    </div>
+                    <!-- Product Stats -->
+                    <div class="product-stats">
+                      <div class="price-container">
+                        <span class="price-label">Price</span>
+                        <span class="price-value">{{ product.RegularPrice | currency:'ZAR':'symbol':'1.2-2' }}</span>
+                      </div>
+                      <div class="date-container">
+                        <span class="date-label">Created</span>
+                        <span class="date-value">{{ product.CreateDate | date:'MMM dd, yyyy' }}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Quick Actions -->
+                  <div class="product-actions" (click)="$event.stopPropagation()">
+                    <div class="actions-dropdown">
+                      <button
+                        class="actions-trigger"
+                        [id]="'dropdown-' + product.Id"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        >
+                        <i class="bi bi-three-dots-vertical"></i>
+                      </button>
+                      <ul class="dropdown-menu modern-dropdown" [attr.aria-labelledby]="'dropdown-' + product.Id">
+                        <li>
+                          <a class="dropdown-item" [routerLink]="'/store/admin/product/' + product.ProductId">
+                            <i class="bi bi-pencil"></i>
+                            <span>Edit Product</span>
+                          </a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" [href]="'/store/product/' + product.Slug" target="_blank">
+                            <i class="bi bi-eye"></i>
+                            <span>View Live</span>
+                          </a>
+                        </li>
+                        <li>
+                          <button class="dropdown-item" (click)="duplicateProduct(product)">
+                            <i class="bi bi-files"></i>
+                            <span>Duplicate</span>
+                          </button>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                          <button class="dropdown-item delete-item" (click)="deleteProduct(product)">
+                            <i class="bi bi-trash"></i>
+                            <span>Delete</span>
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
               </div>
+            }
+          </div>
+        }
+
+        <!-- Empty State -->
+        @if (!isLoading && (!products || products.length === 0)) {
+          <div class="empty-state">
+            <div class="empty-content">
+              <div class="empty-icon">
+                <i class="bi bi-box-seam"></i>
+              </div>
+              <h5 class="empty-title">No Products Found</h5>
+              <p class="empty-description">
+                Your product catalog is empty. Start building your inventory by adding your first product.
+              </p>
+              <a routerLink="/store/admin/product/add" class="btn btn-add-first">
+                <i class="bi bi-plus-lg me-2"></i>
+                Add Your First Product
+              </a>
             </div>
+          </div>
+        }
+      </div>
 
-            <!-- Product Details -->
-            <div class="product-details">
-              <div class="product-main-info">
-                <h6 class="product-name">{{ product.Name }}</h6>
-                <p class="product-slug">{{ product.Slug }}</p>
-                <div class="product-badges">
-                  <span class="status-badge" [class.online]="product.ShowOnline === '1'" [class.offline]="product.ShowOnline !== '1'">
-                    <i class="bi" [class.bi-globe]="product.ShowOnline === '1'" [class.bi-eye-slash]="product.ShowOnline !== '1'"></i>
-                    {{ product.ShowOnline === '1' ? 'Online' : 'Offline' }}
-                  </span>
-                  <span class="featured-badge" [class.featured]="product.IsFeatured === 'Yes'">
-                    <i class="bi" [class.bi-star-fill]="product.IsFeatured === 'Yes'" [class.bi-star]="product.IsFeatured !== 'Yes'"></i>
-                    {{ product.IsFeatured === 'Yes' ? 'Featured' : 'Regular' }}
-                  </span>
-                </div>
-              </div>
-
-              <!-- Product Stats -->
-              <div class="product-stats">
-                <div class="price-container">
-                  <span class="price-label">Price</span>
-                  <span class="price-value">{{ product.RegularPrice | currency:'ZAR':'symbol':'1.2-2' }}</span>
-                </div>
-                <div class="date-container">
-                  <span class="date-label">Created</span>
-                  <span class="date-value">{{ product.CreateDate | date:'MMM dd, yyyy' }}</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Quick Actions -->
-            <div class="product-actions" (click)="$event.stopPropagation()">
-              <div class="actions-dropdown">
-                <button
-                  class="actions-trigger"
-                  [id]="'dropdown-' + product.Id"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <i class="bi bi-three-dots-vertical"></i>
+      <!-- Modern Pagination -->
+      @if (!isLoading && products && products.length) {
+        <div class="pagination-container">
+          <div class="pagination-info">
+            <span class="pagination-text">
+              Showing <strong>{{ (currentPage - 1) * pageSize + 1 }}</strong> to
+              <strong>{{ (currentPage - 1) * pageSize + products.length }}</strong> of products
+            </span>
+          </div>
+          <nav class="pagination-nav" aria-label="Products pagination">
+            <ul class="pagination-modern">
+              <li class="page-item-modern" [class.disabled]="!hasPreviousPage">
+                <button class="page-link-modern" (click)="loadPreviousPage()" [disabled]="!hasPreviousPage">
+                  <i class="bi bi-chevron-left"></i>
+                  <span>Previous</span>
                 </button>
-                <ul class="dropdown-menu modern-dropdown" [attr.aria-labelledby]="'dropdown-' + product.Id">
-                  <li>
-                    <a class="dropdown-item" [routerLink]="'/store/admin/product/' + product.ProductId">
-                      <i class="bi bi-pencil"></i>
-                      <span>Edit Product</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a class="dropdown-item" [href]="'/store/product/' + product.Slug" target="_blank">
-                      <i class="bi bi-eye"></i>
-                      <span>View Live</span>
-                    </a>
-                  </li>
-                  <li>
-                    <button class="dropdown-item" (click)="duplicateProduct(product)">
-                      <i class="bi bi-files"></i>
-                      <span>Duplicate</span>
-                    </button>
-                  </li>
-                  <li><hr class="dropdown-divider"></li>
-                  <li>
-                    <button class="dropdown-item delete-item" (click)="deleteProduct(product)">
-                      <i class="bi bi-trash"></i>
-                      <span>Delete</span>
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
+              </li>
+              @for (page of getPageNumbers(); track page) {
+                <li
+                  class="page-item-modern"
+                  [class.active]="page === currentPage"
+                  >
+                  <button class="page-link-modern" (click)="goToPage(page)">{{ page }}</button>
+                </li>
+              }
+              <li class="page-item-modern" [class.disabled]="!hasNextPage">
+                <button class="page-link-modern" (click)="loadNextPage()" [disabled]="!hasNextPage">
+                  <span>Next</span>
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+              </li>
+            </ul>
+          </nav>
         </div>
-      </div>
-
-      <!-- Empty State -->
-      <div *ngIf="!isLoading && (!products || products.length === 0)" class="empty-state">
-        <div class="empty-content">
-          <div class="empty-icon">
-            <i class="bi bi-box-seam"></i>
-          </div>
-          <h5 class="empty-title">No Products Found</h5>
-          <p class="empty-description">
-            Your product catalog is empty. Start building your inventory by adding your first product.
-          </p>
-          <a routerLink="/store/admin/product/add" class="btn btn-add-first">
-            <i class="bi bi-plus-lg me-2"></i>
-            Add Your First Product
-          </a>
-        </div>
-      </div>
+      }
     </div>
-
-    <!-- Modern Pagination -->
-    <div class="pagination-container" *ngIf="!isLoading && products && products.length">
-      <div class="pagination-info">
-        <span class="pagination-text">
-          Showing <strong>{{ (currentPage - 1) * pageSize + 1 }}</strong> to
-          <strong>{{ (currentPage - 1) * pageSize + products.length }}</strong> of products
-        </span>
-      </div>
-
-      <nav class="pagination-nav" aria-label="Products pagination">
-        <ul class="pagination-modern">
-          <li class="page-item-modern" [class.disabled]="!hasPreviousPage">
-            <button class="page-link-modern" (click)="loadPreviousPage()" [disabled]="!hasPreviousPage">
-              <i class="bi bi-chevron-left"></i>
-              <span>Previous</span>
-            </button>
-          </li>
-
-          <li
-            *ngFor="let page of getPageNumbers()"
-            class="page-item-modern"
-            [class.active]="page === currentPage"
-          >
-            <button class="page-link-modern" (click)="goToPage(page)">{{ page }}</button>
-          </li>
-
-          <li class="page-item-modern" [class.disabled]="!hasNextPage">
-            <button class="page-link-modern" (click)="loadNextPage()" [disabled]="!hasNextPage">
-              <span>Next</span>
-              <i class="bi bi-chevron-right"></i>
-            </button>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-</section>
+  </section>

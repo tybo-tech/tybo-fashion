@@ -1,242 +1,247 @@
-<div *ngIf="customer" class="modern-customer-form">
-  <!-- Contact Details Section -->
-  <div class="form-section">
-    <div class="section-header">
-      <div class="section-icon">
-        <i class="bi bi-person-circle"></i>
+@if (customer) {
+  <div class="modern-customer-form">
+    <!-- Contact Details Section -->
+    <div class="form-section">
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="bi bi-person-circle"></i>
+        </div>
+        <h5 class="section-title">Contact Details</h5>
+        <!-- Contact Picker — progressive enhancement: only on supported browsers (Chrome/Edge Android) + secure context + user gesture -->
+        @if (isContactPickerSupported) {
+          <button
+            type="button"
+            class="btn btn-outline-primary btn-sm contact-import-btn"
+            (click)="importFromContacts()"
+            [disabled]="isContactPickerLoading"
+            [attr.aria-busy]="isContactPickerLoading"
+            title="Import name, phone, email & photo from device contacts"
+            >
+            @if (isContactPickerLoading) {
+              <span
+                class="spinner-border spinner-border-sm me-1"
+                role="status"
+                aria-hidden="true"
+              ></span>
+            }
+            @if (!isContactPickerLoading) {
+              <i class="bi bi-person-lines-fill"></i>
+            }
+            {{ isContactPickerLoading ? 'Opening…' : 'Import from contacts' }}
+          </button>
+        }
       </div>
-      <h5 class="section-title">Contact Details</h5>
-      <!-- Contact Picker — progressive enhancement: only on supported browsers (Chrome/Edge Android) + secure context + user gesture -->
-      <button
-        *ngIf="isContactPickerSupported"
-        type="button"
-        class="btn btn-outline-primary btn-sm contact-import-btn"
-        (click)="importFromContacts()"
-        [disabled]="isContactPickerLoading"
-        [attr.aria-busy]="isContactPickerLoading"
-        title="Import name, phone, email & photo from device contacts"
-      >
-        <span
-          *ngIf="isContactPickerLoading"
-          class="spinner-border spinner-border-sm me-1"
-          role="status"
-          aria-hidden="true"
-        ></span>
-        <i *ngIf="!isContactPickerLoading" class="bi bi-person-lines-fill"></i>
-        {{ isContactPickerLoading ? 'Opening…' : 'Import from contacts' }}
-      </button>
-    </div>
-
-    <!-- Avatar preview when Dp is set via contact icon or existing customer -->
-    <div *ngIf="customer.Dp" class="contact-avatar-preview">
-      <img [src]="customer.Dp" alt="Contact photo" class="avatar-preview-img" />
-      <div class="avatar-preview-meta">
-        <span class="avatar-preview-label">Photo from contacts</span>
-        <button type="button" class="btn btn-link btn-sm p-0 text-danger" (click)="customer.Dp = ''">
-          <i class="bi bi-x-circle"></i> Remove
-        </button>
-      </div>
-    </div>
-
-    <!-- Helper hint — only shown when picker is available, nudges first-time users -->
-    <div *ngIf="isContactPickerSupported && isNew" class="contact-picker-hint">
-      <i class="bi bi-lightning-charge"></i>
-      <span>Save time — pull name, phone, email & photo directly from your phone contacts. Works on Android Chrome/Edge (HTTPS).</span>
-    </div>
-
-    <div class="form-grid">
-      <!-- Full Name -->
-      <div class="form-group full-width">
-        <label for="customerName" class="form-label">
-          <i class="bi bi-person"></i>
-          Full Name
-        </label>
-        <input
-          [ngModelOptions]="{ standalone: true }"
-          type="text"
-          class="form-control"
-          id="customerName"
-          placeholder="Enter customer's full name"
-          [(ngModel)]="customer.Name"
-          required
-        />
-      </div>
-
-      <!-- Email -->
-      <div class="form-group">
-        <label for="customerEmail" class="form-label">
-          <i class="bi bi-envelope"></i>
-          Email Address
-        </label>
-        <input
-          [ngModelOptions]="{ standalone: true }"
-          type="email"
-          class="form-control"
-          id="customerEmail"
-          placeholder="customer@example.com"
-          [(ngModel)]="customer.Email"
-          required
-        />
-      </div>
-
-      <!-- Phone -->
-      <div class="form-group">
-        <label for="customerPhone" class="form-label">
-          <i class="bi bi-telephone"></i>
-          Phone Number
-        </label>
-        <input
-          [ngModelOptions]="{ standalone: true }"
-          type="tel"
-          class="form-control"
-          id="customerPhone"
-          placeholder="+27 12 345 6789"
-          [(ngModel)]="customer.PhoneNumber"
-          required
-        />
-      </div>
-    </div>
-  </div>
-
-  <!-- Address Information Section -->
-  <div class="form-section">
-    <div class="section-header">
-      <div class="section-icon">
-        <i class="bi bi-geo-alt"></i>
-      </div>
-      <h5 class="section-title">Address Information</h5>
-    </div>
-
-    <div class="form-grid">
-      <!-- Address Line 1 -->
-      <div class="form-group full-width">
-        <label for="addressLine1" class="form-label">Address Line 1</label>
-        <input
-          [ngModelOptions]="{ standalone: true }"
-          type="text"
-          class="form-control"
-          id="addressLine1"
-          placeholder="Street number and name"
-          [(ngModel)]="customer.AddressLineHome"
-        />
-      </div>
-
-      <!-- Address Line 2 -->
-      <div class="form-group full-width">
-        <label for="addressLine2" class="form-label">Address Line 2 <span class="optional">(Optional)</span></label>
-        <input
-          [ngModelOptions]="{ standalone: true }"
-          type="text"
-          class="form-control"
-          id="addressLine2"
-          placeholder="Apartment, suite, building, etc."
-          [(ngModel)]="customer.AddressLine2"
-        />
-      </div>
-
-      <!-- City -->
-      <div class="form-group">
-        <label for="customerCity" class="form-label">City</label>
-        <input
-          [ngModelOptions]="{ standalone: true }"
-          type="text"
-          class="form-control"
-          id="customerCity"
-          placeholder="Enter city"
-          [(ngModel)]="customer.City"
-        />
-      </div>
-
-      <!-- Postal Code -->
-      <div class="form-group">
-        <label for="postalCode" class="form-label">Postal Code</label>
-        <input
-          [ngModelOptions]="{ standalone: true }"
-          type="text"
-          class="form-control"
-          id="postalCode"
-          placeholder="Enter postal code"
-          [(ngModel)]="customer.PostalCode"
-        />
-      </div>
-    </div>
-  </div>
-
-  <!-- Measurements Section -->
-  <div class="form-section">
-    <div class="section-header">
-      <div class="section-icon">
-        <i class="bi bi-rulers"></i>
-      </div>
-      <h5 class="section-title">Customer Measurements</h5>
-      <button type="button" class="btn btn-outline-primary btn-sm" (click)="add_measurement()">
-        <i class="bi bi-plus"></i>
-        Add Measurement
-      </button>
-    </div>
-
-    <div class="measurements-container" *ngIf="customer.Measurements && customer.Measurements.length > 0">
-      <div class="measurements-grid">
-        <div class="measurement-item" *ngFor="let item of customer.Measurements; let i = index">
-          <div class="measurement-inputs">
-            <div class="measurement-name">
-              <label class="form-label">Measurement Name</label>
-              <input
-                [ngModelOptions]="{ standalone: true }"
-                type="text"
-                class="form-control"
-                placeholder="e.g., Waist, Chest, Hip"
-                [(ngModel)]="item.Name"
-                required
+      <!-- Avatar preview when Dp is set via contact icon or existing customer -->
+      @if (customer.Dp) {
+        <div class="contact-avatar-preview">
+          <img [src]="customer.Dp" alt="Contact photo" class="avatar-preview-img" />
+          <div class="avatar-preview-meta">
+            <span class="avatar-preview-label">Photo from contacts</span>
+            <button type="button" class="btn btn-link btn-sm p-0 text-danger" (click)="customer.Dp = ''">
+              <i class="bi bi-x-circle"></i> Remove
+            </button>
+          </div>
+        </div>
+      }
+      <!-- Helper hint — only shown when picker is available, nudges first-time users -->
+      @if (isContactPickerSupported && isNew) {
+        <div class="contact-picker-hint">
+          <i class="bi bi-lightning-charge"></i>
+          <span>Save time — pull name, phone, email & photo directly from your phone contacts. Works on Android Chrome/Edge (HTTPS).</span>
+        </div>
+      }
+      <div class="form-grid">
+        <!-- Full Name -->
+        <div class="form-group full-width">
+          <label for="customerName" class="form-label">
+            <i class="bi bi-person"></i>
+            Full Name
+          </label>
+          <input
+            [ngModelOptions]="{ standalone: true }"
+            type="text"
+            class="form-control"
+            id="customerName"
+            placeholder="Enter customer's full name"
+            [(ngModel)]="customer.Name"
+            required
+            />
+          </div>
+          <!-- Email -->
+          <div class="form-group">
+            <label for="customerEmail" class="form-label">
+              <i class="bi bi-envelope"></i>
+              Email Address
+            </label>
+            <input
+              [ngModelOptions]="{ standalone: true }"
+              type="email"
+              class="form-control"
+              id="customerEmail"
+              placeholder="customer@example.com"
+              [(ngModel)]="customer.Email"
+              required
               />
             </div>
-
-            <div class="measurement-value">
-              <label class="form-label">Value</label>
-              <div class="value-input-group">
-                <input
-                  [ngModelOptions]="{ standalone: true }"
-                  type="number"
-                  class="form-control"
-                  placeholder="0"
-                  [(ngModel)]="item.Value"
-                  min="0"
-                  step="0.1"
+            <!-- Phone -->
+            <div class="form-group">
+              <label for="customerPhone" class="form-label">
+                <i class="bi bi-telephone"></i>
+                Phone Number
+              </label>
+              <input
+                [ngModelOptions]="{ standalone: true }"
+                type="tel"
+                class="form-control"
+                id="customerPhone"
+                placeholder="+27 12 345 6789"
+                [(ngModel)]="customer.PhoneNumber"
+                required
                 />
-                <select [(ngModel)]="item.Units" class="form-select units-select">
-                  <option value="">Units</option>
-                  <option value="CM">CM</option>
-                  <option value="INC">IN</option>
-                </select>
-                <button type="button" class="btn btn-outline-danger btn-sm delete-btn" (click)="delete(i)">
-                  <i class="bi bi-trash"></i>
-                </button>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="measurements-empty" *ngIf="!customer.Measurements || customer.Measurements.length === 0">
-      <div class="empty-state">
-        <i class="bi bi-rulers"></i>
-        <h6>No measurements added yet</h6>
-        <p>Add customer measurements to provide better fitting recommendations</p>
-        <button type="button" class="btn btn-primary" (click)="add_measurement()">
-          <i class="bi bi-plus-circle"></i>
-          Add First Measurement
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Form Actions -->
-  <div class="form-actions">
-    <button type="submit" class="btn btn-primary btn-save" (click)="save()" [disabled]="saving" [attr.aria-busy]="saving">
-      <span *ngIf="saving" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
-      <i *ngIf="!saving" class="bi" [ngClass]="isNew ? 'bi-plus-circle' : 'bi-check-circle'"></i>
-      {{ saving ? 'Saving…' : (isNew ? 'Create Customer' : 'Update Customer') }}
-    </button>
-  </div>
-</div>
+          <!-- Address Information Section -->
+          <div class="form-section">
+            <div class="section-header">
+              <div class="section-icon">
+                <i class="bi bi-geo-alt"></i>
+              </div>
+              <h5 class="section-title">Address Information</h5>
+            </div>
+            <div class="form-grid">
+              <!-- Address Line 1 -->
+              <div class="form-group full-width">
+                <label for="addressLine1" class="form-label">Address Line 1</label>
+                <input
+                  [ngModelOptions]="{ standalone: true }"
+                  type="text"
+                  class="form-control"
+                  id="addressLine1"
+                  placeholder="Street number and name"
+                  [(ngModel)]="customer.AddressLineHome"
+                  />
+                </div>
+                <!-- Address Line 2 -->
+                <div class="form-group full-width">
+                  <label for="addressLine2" class="form-label">Address Line 2 <span class="optional">(Optional)</span></label>
+                  <input
+                    [ngModelOptions]="{ standalone: true }"
+                    type="text"
+                    class="form-control"
+                    id="addressLine2"
+                    placeholder="Apartment, suite, building, etc."
+                    [(ngModel)]="customer.AddressLine2"
+                    />
+                  </div>
+                  <!-- City -->
+                  <div class="form-group">
+                    <label for="customerCity" class="form-label">City</label>
+                    <input
+                      [ngModelOptions]="{ standalone: true }"
+                      type="text"
+                      class="form-control"
+                      id="customerCity"
+                      placeholder="Enter city"
+                      [(ngModel)]="customer.City"
+                      />
+                    </div>
+                    <!-- Postal Code -->
+                    <div class="form-group">
+                      <label for="postalCode" class="form-label">Postal Code</label>
+                      <input
+                        [ngModelOptions]="{ standalone: true }"
+                        type="text"
+                        class="form-control"
+                        id="postalCode"
+                        placeholder="Enter postal code"
+                        [(ngModel)]="customer.PostalCode"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Measurements Section -->
+                  <div class="form-section">
+                    <div class="section-header">
+                      <div class="section-icon">
+                        <i class="bi bi-rulers"></i>
+                      </div>
+                      <h5 class="section-title">Customer Measurements</h5>
+                      <button type="button" class="btn btn-outline-primary btn-sm" (click)="add_measurement()">
+                        <i class="bi bi-plus"></i>
+                        Add Measurement
+                      </button>
+                    </div>
+                    @if (customer.Measurements && customer.Measurements.length > 0) {
+                      <div class="measurements-container">
+                        <div class="measurements-grid">
+                          @for (item of customer.Measurements; track item; let i = $index) {
+                            <div class="measurement-item">
+                              <div class="measurement-inputs">
+                                <div class="measurement-name">
+                                  <label class="form-label">Measurement Name</label>
+                                  <input
+                                    [ngModelOptions]="{ standalone: true }"
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="e.g., Waist, Chest, Hip"
+                                    [(ngModel)]="item.Name"
+                                    required
+                                    />
+                                  </div>
+                                  <div class="measurement-value">
+                                    <label class="form-label">Value</label>
+                                    <div class="value-input-group">
+                                      <input
+                                        [ngModelOptions]="{ standalone: true }"
+                                        type="number"
+                                        class="form-control"
+                                        placeholder="0"
+                                        [(ngModel)]="item.Value"
+                                        min="0"
+                                        step="0.1"
+                                        />
+                                        <select [(ngModel)]="item.Units" class="form-select units-select">
+                                          <option value="">Units</option>
+                                          <option value="CM">CM</option>
+                                          <option value="INC">IN</option>
+                                        </select>
+                                        <button type="button" class="btn btn-outline-danger btn-sm delete-btn" (click)="delete(i)">
+                                          <i class="bi bi-trash"></i>
+                                        </button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              }
+                            </div>
+                          </div>
+                        }
+                        @if (!customer.Measurements || customer.Measurements.length === 0) {
+                          <div class="measurements-empty">
+                            <div class="empty-state">
+                              <i class="bi bi-rulers"></i>
+                              <h6>No measurements added yet</h6>
+                              <p>Add customer measurements to provide better fitting recommendations</p>
+                              <button type="button" class="btn btn-primary" (click)="add_measurement()">
+                                <i class="bi bi-plus-circle"></i>
+                                Add First Measurement
+                              </button>
+                            </div>
+                          </div>
+                        }
+                      </div>
+                      <!-- Form Actions -->
+                      <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-save" (click)="save()" [disabled]="saving" [attr.aria-busy]="saving">
+                          @if (saving) {
+                            <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                          }
+                          @if (!saving) {
+                            <i class="bi" [ngClass]="isNew ? 'bi-plus-circle' : 'bi-check-circle'"></i>
+                          }
+                          {{ saving ? 'Saving…' : (isNew ? 'Create Customer' : 'Update Customer') }}
+                        </button>
+                      </div>
+                    </div>
+                  }

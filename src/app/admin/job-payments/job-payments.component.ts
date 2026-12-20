@@ -1,12 +1,14 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Constants } from 'src/constants/Constants';
 import { Job } from 'src/models/job.model';
 import { JobService } from 'src/services/job.service';
 
 @Component({
-  selector: 'app-job-payments',
-  templateUrl: './job-payments.component.html',
-  styleUrls: ['./job-payments.component.scss'],
+    selector: 'app-job-payments',
+    templateUrl: './job-payments.component.html',
+    styleUrls: ['./job-payments.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class JobPaymentsComponent implements OnInit {
   @Input() job?: Job;

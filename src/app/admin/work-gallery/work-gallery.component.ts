@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { initWorkGallery, IWorkGallery } from 'src/models/IWorkGallery';
 import {
@@ -12,9 +12,11 @@ import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-work-gallery',
-  templateUrl: './work-gallery.component.html',
-  styleUrls: ['./work-gallery.component.scss'],
+    selector: 'app-work-gallery',
+    templateUrl: './work-gallery.component.html',
+    styleUrls: ['./work-gallery.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class WorkGalleryComponent {
   user = this.userService.getUser;

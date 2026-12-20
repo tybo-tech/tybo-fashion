@@ -1,6 +1,8 @@
 <div class="avatar-wrap position-relative">
   <img class="avatar" [src]="avatar" [alt]="name" />
-  <span *ngIf="online" class="presence-dot"></span>
+  @if (online) {
+    <span class="presence-dot"></span>
+  }
 </div>
 <div class="chat-meta flex-grow-1 ms-3">
   <p class="chat-name mb-0">{{ name }}</p>

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { User } from 'src/models/user.model';
 import { IMenu } from 'src/models/util.menu.model';
 import { SmartModal } from '../SmartModal';
@@ -6,9 +6,11 @@ import { UxService } from 'src/services/ux.service';
 import { UserService } from 'src/services/user.service';
 
 @Component({
-  selector: 'app-phone-nav',
-  templateUrl: './phone-nav.component.html',
-  styleUrls: ['./phone-nav.component.scss'],
+    selector: 'app-phone-nav',
+    templateUrl: './phone-nav.component.html',
+    styleUrls: ['./phone-nav.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class PhoneNavComponent extends SmartModal {
   @Input() navItems: IMenu[] = [];

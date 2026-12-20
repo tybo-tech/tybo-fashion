@@ -1,13 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ChatCardData } from 'src/app/shared/chat-card/chat-card.component';
 
 type Tab = 'chats' | 'friends';
 type NavItem = 'discover' | 'location' | 'add' | 'chats' | 'apps';
 
 @Component({
-  selector: 'app-chat-ui',
-  templateUrl: './chat-ui.component.html',
-  styleUrls: ['./chat-ui.component.scss'],
+    selector: 'app-chat-ui',
+    templateUrl: './chat-ui.component.html',
+    styleUrls: ['./chat-ui.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ChatUiComponent {
   activeTab: Tab = 'chats';

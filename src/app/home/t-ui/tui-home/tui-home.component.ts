@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Company } from 'src/models/Company';
 import { HomeProduct } from 'src/models/HomeFeed';
 import { IWorkGallery } from 'src/models/IWorkGallery';
@@ -16,9 +16,11 @@ import { OtherInfoService } from 'src/services/other-info.service';
  * phases add work-gallery moments, a trust strip and the "Sell on Tybo" pitch.
  */
 @Component({
-  selector: 'app-tui-home',
-  templateUrl: './tui-home.component.html',
-  styleUrls: ['./tui-home.component.scss'],
+    selector: 'app-tui-home',
+    templateUrl: './tui-home.component.html',
+    styleUrls: ['./tui-home.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TuiHomeComponent implements OnInit {
   products: HomeProduct[] = [];

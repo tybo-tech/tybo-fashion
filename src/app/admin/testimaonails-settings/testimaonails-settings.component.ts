@@ -1,11 +1,13 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Company } from 'src/models/Company';
 import { initImage,Image } from 'src/models/Image';
 
 @Component({
-  selector: 'app-testimaonails-settings',
-  templateUrl: './testimaonails-settings.component.html',
-  styleUrls: ['./testimaonails-settings.component.scss']
+    selector: 'app-testimaonails-settings',
+    templateUrl: './testimaonails-settings.component.html',
+    styleUrls: ['./testimaonails-settings.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TestimaonailsSettingsComponent {
   @Input() company?: Company;

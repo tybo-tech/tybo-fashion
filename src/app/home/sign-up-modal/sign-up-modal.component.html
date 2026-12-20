@@ -2,7 +2,7 @@
   <div class="my-modal">
     <div
       class="d-flex align-items-center justify-content-between header w-100 mb-4"
-    >
+      >
       <h4>Register your account.</h4>
       <i class="bi bi-x-lg" (click)="open(UX_MODALS.login)"></i>
     </div>
@@ -18,12 +18,13 @@
             [ngModelOptions]="{ standalone: true }"
             [(ngModel)]="new_user.Name"
             required
-          />
-          <p
-            class="text-danger fade-in"
-            *ngIf="errors.name"
-            [innerHTML]="errors.name"
-          ></p>
+            />
+          @if (errors.name) {
+            <p
+              class="text-danger fade-in"
+              [innerHTML]="errors.name"
+            ></p>
+          }
 
           <label for="phone_number" class="form-label">Phone number</label>
           <input
@@ -34,17 +35,18 @@
             [ngModelOptions]="{ standalone: true }"
             [(ngModel)]="new_user.PhoneNumber"
             required
-          />
-        
-          <p
-          class="text-danger fade-in"
-          *ngIf="errors.phone_number"
-          [innerHTML]="errors.phone_number"
-        ></p>
-        <p class="text-info">
-          We will use your phone number to reach you about your order, when
-          necessary.
-        </p>
+            />
+
+          @if (errors.phone_number) {
+            <p
+              class="text-danger fade-in"
+              [innerHTML]="errors.phone_number"
+            ></p>
+          }
+          <p class="text-info">
+            We will use your phone number to reach you about your order, when
+            necessary.
+          </p>
           <label for="email" class="form-label">Email*</label>
           <input
             type="email"
@@ -54,13 +56,14 @@
             [ngModelOptions]="{ standalone: true }"
             [(ngModel)]="new_user.Email"
             required
-          />
-          <p
-            class="text-danger fade-in"
-            *ngIf="errors.email"
-            [innerHTML]="errors.email"
-          ></p>
-        
+            />
+          @if (errors.email) {
+            <p
+              class="text-danger fade-in"
+              [innerHTML]="errors.email"
+            ></p>
+          }
+
         </div>
         <div class="form-group mb-4">
           <label for="password" class="form-label">Password*</label>
@@ -72,18 +75,19 @@
             placeholder="Enter your password"
             [(ngModel)]="new_user.Password"
             required
-          />
-          <p
-            class="text-danger fade-in"
-            *ngIf="errors.password"
-            [innerHTML]="errors.password"
-          ></p>
+            />
+          @if (errors.password) {
+            <p
+              class="text-danger fade-in"
+              [innerHTML]="errors.password"
+            ></p>
+          }
         </div>
         <button
           type="submit"
           class="w-100 btn btn-dark mb-2"
           (click)="sign_up()"
-        >
+          >
           Register
         </button>
         <button class="btn link-info" (click)="open(UX_MODALS.login)">

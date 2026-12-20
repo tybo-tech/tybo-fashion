@@ -1,16 +1,16 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IForm } from 'src/models/IForm';
 import { AddModalService } from 'src/services/add.modal.service';
 
 @Component({
-  imports: [CommonModule, FormsModule],
-  standalone: true,
-  selector: 'app-quick-from',
-  templateUrl: './quick-from.component.html',
-  styleUrls: ['./quick-from.component.scss'],
-  providers: [AddModalService],
+    imports: [CommonModule, FormsModule],
+    selector: 'app-quick-from',
+    templateUrl: './quick-from.component.html',
+    styleUrls: ['./quick-from.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    providers: [AddModalService]
 })
 export class QuickFromComponent {
   @Input({ required: true }) form!: IForm;

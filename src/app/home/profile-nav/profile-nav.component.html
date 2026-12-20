@@ -3,25 +3,31 @@
   <hr />
   <div class="items">
     <!-- Admin -->
-    <a *ngIf="isAdmin" href="/store/admin"
-      ><i class="bi bi-grid-1x2"></i> Dashboard</a
-    >
+    @if (isAdmin) {
+      <a href="/store/admin"
+        ><i class="bi bi-grid-1x2"></i> Dashboard</a
+        >
+      }
 
-    <a *ngIf="shopUrl && isAdmin" [href]="'/' + shopUrl"
-      ><i class="bi bi-shop"></i> My Shop</a
-    >
+      @if (shopUrl && isAdmin) {
+        <a [href]="'/' + shopUrl"
+          ><i class="bi bi-shop"></i> My Shop</a
+          >
+        }
 
-    <!-- Customer -->
+        <!-- Customer -->
 
-    <a *ngIf="isCustomer" (click)="showProfile()"
-      ><i class="bi bi-grid-1x2"></i> My profile</a
-    >
+        @if (isCustomer) {
+          <a (click)="showProfile()"
+            ><i class="bi bi-grid-1x2"></i> My profile</a
+            >
+          }
 
-    <!-- Common -->
+          <!-- Common -->
 
-    <a (click)="signOut.emit()"
-      ><i class="bi bi-box-arrow-in-right"></i> Logout</a
-    >
-  </div>
-</div>
+          <a (click)="signOut.emit()"
+            ><i class="bi bi-box-arrow-in-right"></i> Logout</a
+            >
+          </div>
+        </div>
 

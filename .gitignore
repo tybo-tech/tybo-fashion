@@ -28,6 +28,9 @@ yarn-error.log
 !.vscode/extensions.json
 .history/*
 
+# Secrets
+/api.tybo.fashion.main/.env
+
 # Miscellaneous
 /.angular/cache
 /.playwright-mcp/

@@ -1,11 +1,13 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Company } from 'src/models/Company';
 import { initImage ,Image} from 'src/models/Image';
 
 @Component({
-  selector: 'app-about-us-settings',
-  templateUrl: './about-us-settings.component.html',
-  styleUrls: ['./about-us-settings.component.scss']
+    selector: 'app-about-us-settings',
+    templateUrl: './about-us-settings.component.html',
+    styleUrls: ['./about-us-settings.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AboutUsSettingsComponent {
   @Input() company?: Company;

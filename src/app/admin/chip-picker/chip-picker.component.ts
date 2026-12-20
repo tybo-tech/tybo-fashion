@@ -5,12 +5,15 @@ import {
   EventEmitter,
   OnChanges,
   SimpleChanges,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 @Component({
-  selector: 'app-chip-picker',
-  templateUrl: './chip-picker.component.html',
-  styleUrls: ['./chip-picker.component.scss'],
+    selector: 'app-chip-picker',
+    templateUrl: './chip-picker.component.html',
+    styleUrls: ['./chip-picker.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ChipPickerComponent implements OnChanges {
   @Input() label: string = '';

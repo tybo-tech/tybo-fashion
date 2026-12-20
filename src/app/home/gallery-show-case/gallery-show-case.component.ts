@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Company } from 'src/models/Company';
 import { IWorkGallery } from 'src/models/IWorkGallery';
@@ -9,9 +9,11 @@ import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-gallery-show-case',
-  templateUrl: './gallery-show-case.component.html',
-  styleUrls: ['./gallery-show-case.component.scss'],
+    selector: 'app-gallery-show-case',
+    templateUrl: './gallery-show-case.component.html',
+    styleUrls: ['./gallery-show-case.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class GalleryShowCaseComponent implements OnInit {
   @Input({ required: true }) company!: Company;

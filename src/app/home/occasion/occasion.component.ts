@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { IWorkGallery } from 'src/models/IWorkGallery';
 import { OtherInfo } from 'src/models/other-info.model';
@@ -12,9 +12,11 @@ type OccasionItem = OtherInfo<IWorkGallery> & { Company?: any };
  * showcase where a shopper can request something similar.
  */
 @Component({
-  selector: 'app-occasion',
-  templateUrl: './occasion.component.html',
-  styleUrls: ['./occasion.component.scss'],
+    selector: 'app-occasion',
+    templateUrl: './occasion.component.html',
+    styleUrls: ['./occasion.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class OccasionComponent {
   slug = '';

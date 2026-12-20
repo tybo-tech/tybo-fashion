@@ -1,10 +1,12 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { OtherInfo } from 'src/models/other-info.model';
 
 @Component({
-  selector: 'app-collection-card',
-  templateUrl: './collection-card.component.html',
-  styleUrls: ['./collection-card.component.scss'],
+    selector: 'app-collection-card',
+    templateUrl: './collection-card.component.html',
+    styleUrls: ['./collection-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CollectionCardComponent {
   @Input({ required: true }) category!: OtherInfo<any>;

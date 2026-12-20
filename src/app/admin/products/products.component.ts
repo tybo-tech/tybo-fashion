@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Constants } from 'src/constants/Constants';
 import { IProductFilter } from 'src/models/IProductFilter';
@@ -14,9 +14,11 @@ import { UxService } from 'src/services/ux.service';
 import { VariationService } from 'src/services/variation.service';
 
 @Component({
-  selector: 'app-products',
-  templateUrl: './products.component.html',
-  styleUrls: ['./products.component.scss'],
+    selector: 'app-products',
+    templateUrl: './products.component.html',
+    styleUrls: ['./products.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ProductsComponent {
   products: Product[] = [];

@@ -1,102 +1,119 @@
-<div *ngIf="job && user" class="job-page container-fluid p-0">
-  <app-list-bread [currentPage]="job.JobNo" prevPage="Jobs" [prevLink]="'/store/admin/' + backTo"></app-list-bread>
-
-  <!-- Identity row: static job number + total -->
-  <div class="d-flex align-items-baseline justify-content-between flex-wrap gap-2 mb-4">
-    <h1 class="h4 fw-semibold mb-0">{{ job.JobNo }}</h1>
-    <div class="text-end">
-      <div class="section-label mb-0">Total</div>
-      <div class="fw-semibold">{{ job.TotalCost | currency:'ZAR':'symbol':'1.2-2' }}</div>
-    </div>
-  </div>
-
-  <!-- Customer -->
-  <section class="job-section">
-    <h2 class="section-label">Customer</h2>
-    <div class="d-flex align-items-center justify-content-between">
-      <span class="fw-medium">{{ job.Customer?.Name || job.CustomerName || "No Customer" }}</span>
-      <a class="section-action" [routerLink]="['/store/admin/jobs', job.JobId, 'edit']">Edit <i class="bi bi-chevron-right small"></i></a>
-    </div>
-  </section>
-
-  <!-- Status & dates -->
-  <section class="job-section">
-    <h2 class="section-label">Status &amp; dates</h2>
-    <div class="row g-3">
-      <div class="col-6">
-        <label for="status" class="form-label small text-muted">Status</label>
-        <select id="status" [(ngModel)]="job.Status" (change)="updateJob()" class="form-select">
-          <option [value]="item" *ngFor="let item of statuses">{{ item }}</option>
-        </select>
+@if (job && user) {
+  <div class="job-page container-fluid p-0">
+    <app-list-bread [currentPage]="job.JobNo" prevPage="Jobs" [prevLink]="'/store/admin/' + backTo"></app-list-bread>
+    <!-- Identity row: static job number + total -->
+    <div class="d-flex align-items-baseline justify-content-between flex-wrap gap-2 mb-4">
+      <h1 class="h4 fw-semibold mb-0">{{ job.JobNo }}</h1>
+      <div class="text-end">
+        <div class="section-label mb-0">Total</div>
+        <div class="fw-semibold">{{ job.TotalCost | currency:'ZAR':'symbol':'1.2-2' }}</div>
       </div>
-      <div class="col-6">
-        <label for="due-date" class="form-label small text-muted">Due date</label>
-        <input id="due-date" type="date" class="form-select" [ngModel]="job.DueDate | date:'yyyy-MM-dd'" (ngModelChange)="job.DueDate = $event; updateJob()">
-        <div *ngIf="getDaysUntilDue() !== null" class="small mt-1" [class.text-danger]="isOverdue()" [class.text-muted]="!isOverdue()">
-          {{ getDaysUntilDue()! > 0 ? (getDaysUntilDue() + ' days left') : (Math.abs(getDaysUntilDue()!) + ' days overdue') }}
+    </div>
+    <!-- Customer -->
+    <section class="job-section">
+      <h2 class="section-label">Customer</h2>
+      <div class="d-flex align-items-center justify-content-between">
+        <span class="fw-medium">{{ job.Customer?.Name || job.CustomerName || "No Customer" }}</span>
+        <a class="section-action" [routerLink]="['/store/admin/jobs', job.JobId, 'edit']">Edit <i class="bi bi-chevron-right small"></i></a>
+      </div>
+    </section>
+    <!-- Status & dates -->
+    <section class="job-section">
+      <h2 class="section-label">Status &amp; dates</h2>
+      <div class="row g-3">
+        <div class="col-6">
+          <label for="status" class="form-label small text-muted">Status</label>
+          <select id="status" [(ngModel)]="job.Status" (change)="updateJob()" class="form-select">
+            @for (item of statuses; track item) {
+              <option [value]="item">{{ item }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-6">
+          <label for="due-date" class="form-label small text-muted">Due date</label>
+          <input id="due-date" type="date" class="form-select" [ngModel]="job.DueDate | date:'yyyy-MM-dd'" (ngModelChange)="job.DueDate = $event; updateJob()">
+          @if (getDaysUntilDue() !== null) {
+            <div class="small mt-1" [class.text-danger]="isOverdue()" [class.text-muted]="!isOverdue()">
+              {{ getDaysUntilDue()! > 0 ? (getDaysUntilDue() + ' days left') : (Math.abs(getDaysUntilDue()!) + ' days overdue') }}
+            </div>
+          }
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Payments -->
-  <section class="job-section">
-    <h2 class="section-label">Payments</h2>
-    <div class="d-flex justify-content-between small">
-      <span class="text-muted">Amount paid</span>
-      <span class="fw-semibold text-success">{{ getPaidAmount() | currency:'ZAR':'symbol':'1.2-2' }}</span>
-    </div>
-    <div class="d-flex justify-content-between small">
-      <span class="text-muted">Amount due</span>
-      <span class="fw-semibold" [class.text-danger]="hasUnpaidAmount()">{{ getDueAmount() | currency:'ZAR':'symbol':'1.2-2' }}</span>
-    </div>
-    <div class="d-flex flex-wrap gap-2 mt-3">
-      <button class="btn btn-outline-secondary btn-sm" (click)="show_capture_payment = true"><i class="bi bi-credit-card me-1"></i> Manage payments</button>
-      <a *ngIf="getInvoiceNo() !== 'No Invoice'" [href]="invoice" target="_blank" class="btn btn-outline-primary btn-sm"><i class="bi bi-download me-1"></i> {{ getInvoiceNo() }}</a>
-      <a *ngIf="hasPaymentProof()" [href]="getPaymentProof()" target="_blank" class="btn btn-outline-success btn-sm"><i class="bi bi-file-earmark-check me-1"></i> View proof</a>
-    </div>
-  </section>
-
-  <!-- Items -->
-  <section class="job-section">
-    <h2 class="section-label">Items</h2>
-    <app-job-items [job]="job" [user]="user"></app-job-items>
-  </section>
-
-  <!-- Special instructions — read-only here, edited via Edit job -->
-  <section class="job-section" *ngIf="hasSpecialInstructions()">
-    <h2 class="section-label">Special instructions</h2>
-    <div *ngFor="let comment of getSpecialInstructions()" class="border rounded-2 mb-2">
-      <div class="p-2">
-        <div class="d-flex align-items-center gap-2 mb-1">
-          <img *ngIf="comment.userImage" [src]="comment.userImage" [alt]="comment.userDisplayName" class="rounded-circle icon-28 object-fit-cover">
-          <span class="small fw-semibold">{{ comment.userDisplayName }}</span>
-          <span class="small text-muted ms-auto">{{ comment.date }}</span>
-        </div>
-        <div class="small">{{ comment.comment }}</div>
-        <img *ngIf="comment.attachment" [src]="comment.attachment" alt="attachment" class="img-fluid rounded-2 border mt-2 attachment-preview">
+    </section>
+    <!-- Payments -->
+    <section class="job-section">
+      <h2 class="section-label">Payments</h2>
+      <div class="d-flex justify-content-between small">
+        <span class="text-muted">Amount paid</span>
+        <span class="fw-semibold text-success">{{ getPaidAmount() | currency:'ZAR':'symbol':'1.2-2' }}</span>
       </div>
+      <div class="d-flex justify-content-between small">
+        <span class="text-muted">Amount due</span>
+        <span class="fw-semibold" [class.text-danger]="hasUnpaidAmount()">{{ getDueAmount() | currency:'ZAR':'symbol':'1.2-2' }}</span>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button class="btn btn-outline-secondary btn-sm" (click)="show_capture_payment = true"><i class="bi bi-credit-card me-1"></i> Manage payments</button>
+        @if (getInvoiceNo() !== 'No Invoice') {
+          <a [href]="invoice" target="_blank" class="btn btn-outline-primary btn-sm"><i class="bi bi-download me-1"></i> {{ getInvoiceNo() }}</a>
+        }
+        @if (hasPaymentProof()) {
+          <a [href]="getPaymentProof()" target="_blank" class="btn btn-outline-success btn-sm"><i class="bi bi-file-earmark-check me-1"></i> View proof</a>
+        }
+      </div>
+    </section>
+    <!-- Items -->
+    <section class="job-section">
+      <h2 class="section-label">Items</h2>
+      <app-job-items [job]="job" [user]="user"></app-job-items>
+    </section>
+    <!-- Special instructions — read-only here, edited via Edit job -->
+    @if (hasSpecialInstructions()) {
+      <section class="job-section">
+        <h2 class="section-label">Special instructions</h2>
+        @for (comment of getSpecialInstructions(); track comment) {
+          <div class="border rounded-2 mb-2">
+            <div class="p-2">
+              <div class="d-flex align-items-center gap-2 mb-1">
+                @if (comment.userImage) {
+                  <img [src]="comment.userImage" [alt]="comment.userDisplayName" class="rounded-circle icon-28 object-fit-cover">
+                }
+                <span class="small fw-semibold">{{ comment.userDisplayName }}</span>
+                <span class="small text-muted ms-auto">{{ comment.date }}</span>
+              </div>
+              <div class="small">{{ comment.comment }}</div>
+              @if (comment.attachment) {
+                <img [src]="comment.attachment" alt="attachment" class="img-fluid rounded-2 border mt-2 attachment-preview">
+              }
+            </div>
+          </div>
+        }
+      </section>
+    }
+    <!-- Totals -->
+    <section class="job-section">
+      <h2 class="section-label">Totals</h2>
+      <app-admin-job-total [job]="job" (showShipping)="showShipping = true"></app-admin-job-total>
+    </section>
+    <!-- Danger zone -->
+    <section class="job-section">
+      <h2 class="section-label">Danger zone</h2>
+      <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap border border-danger-subtle rounded-2 p-3">
+        <div class="small text-muted">Deleting this job removes all its garments, work and orders.</div>
+        <button class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1" [disabled]="deleting" (click)="deleteJob()">
+          @if (deleting) {
+            <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          }
+          @if (!deleting) {
+            <i class="bi bi-trash"></i>
+            } Delete Job
+          </button>
+        </div>
+      </section>
+      @if (showShipping) {
+        <app-select-job-shipping [job]="job" (jobUpdated)="job = $event; showShipping = false; updateJob()" (onClose)="showShipping = false"></app-select-job-shipping>
+      }
+      @if (show_capture_payment) {
+        <app-job-payments [job]="job" (jobUpdated)="job = $event; show_capture_payment = false; updateJob()" (onClose)="show_capture_payment = false"></app-job-payments>
+      }
     </div>
-  </section>
-
-  <!-- Totals -->
-  <section class="job-section">
-    <h2 class="section-label">Totals</h2>
-    <app-admin-job-total [job]="job" (showShipping)="showShipping = true"></app-admin-job-total>
-  </section>
-
-  <!-- Danger zone -->
-  <section class="job-section">
-    <h2 class="section-label">Danger zone</h2>
-    <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap border border-danger-subtle rounded-2 p-3">
-      <div class="small text-muted">Deleting this job removes all its garments, work and orders.</div>
-      <button class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1" [disabled]="deleting" (click)="deleteJob()">
-        <span *ngIf="deleting" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-        <i *ngIf="!deleting" class="bi bi-trash"></i> Delete Job
-      </button>
-    </div>
-  </section>
-
-  <app-select-job-shipping *ngIf="showShipping" [job]="job" (jobUpdated)="job = $event; showShipping = false; updateJob()" (onClose)="showShipping = false"></app-select-job-shipping>
-  <app-job-payments *ngIf="show_capture_payment" [job]="job" (jobUpdated)="job = $event; show_capture_payment = false; updateJob()" (onClose)="show_capture_payment = false"></app-job-payments>
-</div>
+  }

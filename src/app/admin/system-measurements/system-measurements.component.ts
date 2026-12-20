@@ -6,6 +6,7 @@ import {
   Output,
   Pipe,
   PipeTransform,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { IForm } from 'src/models/IForm';
 import { IMeasurement, initMeasurements } from 'src/models/measurement.model';
@@ -16,9 +17,11 @@ import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-system-measurements',
-  templateUrl: './system-measurements.component.html',
-  styleUrls: ['./system-measurements.component.scss'],
+    selector: 'app-system-measurements',
+    templateUrl: './system-measurements.component.html',
+    styleUrls: ['./system-measurements.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SystemMeasurementsComponent implements OnInit {
   // 'view' = picker mode: clicking a measurement emits doneSelecting and

@@ -5,6 +5,7 @@ import {
   Input,
   OnDestroy,
   Output,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -22,8 +23,10 @@ declare global {
 }
 
 @Component({
-  selector: 'app-admin-offcanvas-nav',
-  templateUrl: './admin-offcanvas-nav.component.html',
+    selector: 'app-admin-offcanvas-nav',
+    templateUrl: './admin-offcanvas-nav.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminOffcanvasNavComponent implements OnDestroy {
   @Input() menu: IMenuGroup[] = [];

@@ -32,15 +32,30 @@ export class BaseProfileComponent {
       ]);
       return;
     }
-    if (this.oldPassword !== this.user?.Password) {
-      this.uxService.show_toast('Old password is incorrect', 'Error', [
-        'bg-danger',
-        'text-white',
-      ]);
-      return;
-    }
-    this.user.Password = this.newPassword;
-    this.save(backTo);
+    this.userService
+      .updatePassword({
+        Email: this.user.Email,
+        OldPassword: this.oldPassword,
+        NewPassword: this.newPassword,
+      })
+      .subscribe((response) => {
+        if (response && response.isSuccess) {
+          this.oldPassword = '';
+          this.newPassword = '';
+          this.uxService.show_toast(
+            response.message || 'Password updated successfully',
+            'Success',
+            ['bg-success', 'text-white']
+          );
+          if (backTo) this.uxService.show_modal(backTo);
+        } else {
+          this.uxService.show_toast(
+            response?.message || 'Password could not be updated',
+            'Error',
+            ['bg-danger', 'text-white']
+          );
+        }
+      });
   }
   save(backTo = '') {
     this.user &&

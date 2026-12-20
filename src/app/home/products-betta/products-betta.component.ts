@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Company } from 'src/models/Company';
 import { HeroHeaderData } from 'src/models/HeroHeaderData';
@@ -7,9 +7,11 @@ import { Category } from 'src/services/category.service';
 import { ProductService } from 'src/services/product.service';
 
 @Component({
-  selector: 'app-products-betta',
-  templateUrl: './products-betta.component.html',
-  styleUrls: ['./products-betta.component.scss'],
+    selector: 'app-products-betta',
+    templateUrl: './products-betta.component.html',
+    styleUrls: ['./products-betta.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ProductsBettaComponent {
   companyId = '';

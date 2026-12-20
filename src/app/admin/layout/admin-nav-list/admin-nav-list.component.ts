@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { IMenuGroup } from '../menu.model';
 import {
   isAdminHome,
@@ -7,9 +7,11 @@ import {
 } from '../../admin/nav-routes';
 
 @Component({
-  selector: 'app-admin-nav-list',
-  templateUrl: './admin-nav-list.component.html',
-  styleUrls: ['./admin-nav-list.component.scss'],
+    selector: 'app-admin-nav-list',
+    templateUrl: './admin-nav-list.component.html',
+    styleUrls: ['./admin-nav-list.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminNavListComponent {
   @Input() menu: IMenuGroup[] = [];

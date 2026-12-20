@@ -1,6 +1,10 @@
 <!-- Modern Profile Job Items Container -->
-<div class="profile-job-items-container" *ngIf="job && job.JobItems">
-  <div *ngFor="let item of job.JobItems">
-    <app-profile-job-item [jobItem]="item" [job]="job"/>
+@if (job && job.JobItems) {
+  <div class="profile-job-items-container">
+    @for (item of job.JobItems; track item) {
+      <div>
+        <app-profile-job-item [jobItem]="item" [job]="job"/>
+      </div>
+    }
   </div>
-</div>
+}

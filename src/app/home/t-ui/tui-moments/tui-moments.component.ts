@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { IWorkGallery } from 'src/models/IWorkGallery';
 import { OtherInfo } from 'src/models/other-info.model';
 
@@ -10,9 +10,11 @@ import { OtherInfo } from 'src/models/other-info.model';
  * portfolio piece, where a shopper can start a made-to-order conversation.
  */
 @Component({
-  selector: 'app-tui-moments',
-  templateUrl: './tui-moments.component.html',
-  styleUrls: ['./tui-moments.component.scss'],
+    selector: 'app-tui-moments',
+    templateUrl: './tui-moments.component.html',
+    styleUrls: ['./tui-moments.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TuiMomentsComponent implements OnChanges {
   @Input() items: OtherInfo<IWorkGallery>[] = [];

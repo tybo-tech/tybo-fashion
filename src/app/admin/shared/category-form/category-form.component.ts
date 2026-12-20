@@ -5,6 +5,7 @@ import {
   Output,
   OnInit,
   OnDestroy,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { Subject, takeUntil, finalize, catchError, of } from 'rxjs';
 import { Category, CategoryService } from 'src/services/category.service';
@@ -19,9 +20,11 @@ export interface CategoryFormData {
 }
 
 @Component({
-  selector: 'app-category-form',
-  templateUrl: './category-form.component.html',
-  styleUrls: ['./category-form.component.scss'],
+    selector: 'app-category-form',
+    templateUrl: './category-form.component.html',
+    styleUrls: ['./category-form.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CategoryFormComponent implements OnInit, OnDestroy {
   @Input({ required: true }) category!: Category; // If provided, we're editing; if not, we're adding

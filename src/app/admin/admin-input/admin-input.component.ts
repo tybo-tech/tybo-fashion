@@ -1,9 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-admin-input',
-  templateUrl: './admin-input.component.html',
-  styleUrls: ['./admin-input.component.scss'],
+    selector: 'app-admin-input',
+    templateUrl: './admin-input.component.html',
+    styleUrls: ['./admin-input.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminInputComponent {
   @Input() label: string = '';

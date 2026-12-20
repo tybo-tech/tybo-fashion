@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { JobItem } from 'src/models/job-item.model';
 import { Job } from 'src/models/job.model';
@@ -11,9 +11,11 @@ import { User } from 'src/models/user.model';
  * delete here.
  */
 @Component({
-  selector: 'app-job-item',
-  templateUrl: './job-item.component.html',
-  styleUrls: ['./job-item.component.scss'],
+    selector: 'app-job-item',
+    templateUrl: './job-item.component.html',
+    styleUrls: ['./job-item.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class JobItemComponent {
   @Input() jobItem?: JobItem;

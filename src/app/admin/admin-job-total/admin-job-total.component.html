@@ -1,15 +1,25 @@
-<div *ngIf="job" class="d-flex flex-column gap-2">
-  <div class="d-flex justify-content-between small"><span class="text-muted">Subtotal</span><span class="fw-medium">{{ job.TotalCost - (job.ShippingPrice || 0) | currency:'ZAR':'symbol':'1.2-2' }}</span></div>
-  <div class="d-flex justify-content-between align-items-center small">
-    <span class="text-muted">{{ job.Shipping ? (job.Shipping | titlecase) + ' shipping' : 'Shipping' }}</span>
-    <span>
-      <span *ngIf="job.Shipping" class="fw-medium">{{ job.ShippingPrice | currency:'ZAR':'symbol':'1.2-2' }}</span>
-      <button *ngIf="!job.Shipping" class="btn btn-sm btn-outline-primary py-1" (click)="showShipping.emit()"><i class="bi bi-plus-lg me-1"></i> Add shipping</button>
-      <button *ngIf="job.Shipping" class="btn btn-sm btn-outline-secondary ms-2 py-1" (click)="showShipping.emit()">Change</button>
-    </span>
+@if (job) {
+  <div class="d-flex flex-column gap-2">
+    <div class="d-flex justify-content-between small"><span class="text-muted">Subtotal</span><span class="fw-medium">{{ job.TotalCost - (job.ShippingPrice || 0) | currency:'ZAR':'symbol':'1.2-2' }}</span></div>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span class="text-muted">{{ job.Shipping ? (job.Shipping | titlecase) + ' shipping' : 'Shipping' }}</span>
+      <span>
+        @if (job.Shipping) {
+          <span class="fw-medium">{{ job.ShippingPrice | currency:'ZAR':'symbol':'1.2-2' }}</span>
+        }
+        @if (!job.Shipping) {
+          <button class="btn btn-sm btn-outline-primary py-1" (click)="showShipping.emit()"><i class="bi bi-plus-lg me-1"></i> Add shipping</button>
+        }
+        @if (job.Shipping) {
+          <button class="btn btn-sm btn-outline-secondary ms-2 py-1" (click)="showShipping.emit()">Change</button>
+        }
+      </span>
+    </div>
+    <div class="d-flex justify-content-between align-items-center border-top pt-2">
+      <span class="fw-semibold">Total</span><span class="fw-bold text-primary">{{ job.TotalCost | currency:'ZAR':'symbol':'1.2-2' }}</span>
+    </div>
+    @if (job.PaymentAmount === 'deposit') {
+      <div class="alert alert-warning py-2 small mb-0 d-flex justify-content-between"><span>Due today (50% deposit)</span><span class="fw-semibold">{{ job.TotalCost / 2 | currency:'ZAR':'symbol':'1.2-2' }}</span></div>
+    }
   </div>
-  <div class="d-flex justify-content-between align-items-center border-top pt-2">
-    <span class="fw-semibold">Total</span><span class="fw-bold text-primary">{{ job.TotalCost | currency:'ZAR':'symbol':'1.2-2' }}</span>
-  </div>
-  <div *ngIf="job.PaymentAmount === 'deposit'" class="alert alert-warning py-2 small mb-0 d-flex justify-content-between"><span>Due today (50% deposit)</span><span class="fw-semibold">{{ job.TotalCost / 2 | currency:'ZAR':'symbol':'1.2-2' }}</span></div>
-</div>
+}

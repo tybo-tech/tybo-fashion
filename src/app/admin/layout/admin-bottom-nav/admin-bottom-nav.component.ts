@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   isAdminHome,
@@ -7,8 +7,10 @@ import {
 } from '../../admin/nav-routes';
 
 @Component({
-  selector: 'app-admin-bottom-nav',
-  templateUrl: './admin-bottom-nav.component.html',
+    selector: 'app-admin-bottom-nav',
+    templateUrl: './admin-bottom-nav.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminBottomNavComponent {
   @Input() currentUrl = '';

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Job } from 'src/models/job.model';
 import { User } from 'src/models/user.model';
 import { UX_MODALS } from 'src/models/ux.model';
@@ -7,9 +7,11 @@ import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-shipping-info',
-  templateUrl: './shipping-info.component.html',
-  styleUrls: ['./shipping-info.component.scss'],
+    selector: 'app-shipping-info',
+    templateUrl: './shipping-info.component.html',
+    styleUrls: ['./shipping-info.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ShippingInfoComponent {
   user?: User;

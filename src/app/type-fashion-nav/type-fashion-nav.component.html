@@ -2,8 +2,12 @@
   <div class="container-fluid">
     <!-- Logo -->
     <a class="navbar-brand d-flex align-items-center" [routerLink]="['/']">
-      <img *ngIf="company?.Logo" [src]="company.Logo" alt="Logo" height="30" class="me-2" />
-      <span class="fw-bold" *ngIf="!company?.Logo">Type of <i>Fashion</i></span>
+      @if (company?.Logo) {
+        <img [src]="company.Logo" alt="Logo" height="30" class="me-2" />
+      }
+      @if (!company?.Logo) {
+        <span class="fw-bold">Type of <i>Fashion</i></span>
+      }
     </a>
 
     <!-- Mobile Toggle -->
@@ -23,13 +27,13 @@
       <!-- Right Side -->
       <ul class="navbar-nav d-flex align-items-center gap-3">
         <!-- Not Logged In -->
-        <ng-container *ngIf="!user">
+        @if (!user) {
           <li class="nav-item"><a class="nav-link" routerLink="/home/sign-in">Login</a></li>
           <li class="nav-item"><a class="btn btn-primary" routerLink="/home/sign-up">Sign Up</a></li>
-        </ng-container>
+        }
 
         <!-- Logged In -->
-        <ng-container *ngIf="user">
+        @if (user) {
           <!-- Cart -->
           <li class="nav-item">
             <a class="nav-link position-relative" (click)="cartClick()">
@@ -38,7 +42,6 @@
               <!-- <span class="position-absolute top-0 start-100 translate-middle badge bg-danger">2</span> -->
             </a>
           </li>
-
           <!-- Profile Dropdown -->
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle text-capitalize" href="#" role="button" data-bs-toggle="dropdown">
@@ -51,7 +54,7 @@
               <li><a class="dropdown-item" (click)="logout()">Logout</a></li>
             </ul>
           </li>
-        </ng-container>
+        }
       </ul>
     </div>
   </div>

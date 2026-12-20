@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { JobItem } from 'src/models/job-item.model';
 import { IMeasurement } from 'src/models/measurement.model';
 import { OtherInfo } from 'src/models/other-info.model';
@@ -8,9 +8,11 @@ import { OtherInfoService } from 'src/services/other-info.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-admin-select-size',
-  templateUrl: './admin-select-size.component.html',
-  styleUrls: ['./admin-select-size.component.scss'],
+    selector: 'app-admin-select-size',
+    templateUrl: './admin-select-size.component.html',
+    styleUrls: ['./admin-select-size.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminSelectSizeComponent implements OnInit {
   @Input() size = '';

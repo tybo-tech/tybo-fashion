@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { OTHER_TYPES, OtherInfo } from 'src/models/other-info.model';
 import { discountTypesOptionMap } from '../IDiscount';
 import { OtherInfoService } from 'src/services/other-info.service';
@@ -8,9 +8,11 @@ import { UserService } from 'src/services/user.service';
 import { Discount, DiscountService } from 'src/services/discounts.service';
 
 @Component({
-  selector: 'app-discounts',
-  templateUrl: './discounts.component.html',
-  styleUrls: ['./discounts.component.scss'],
+    selector: 'app-discounts',
+    templateUrl: './discounts.component.html',
+    styleUrls: ['./discounts.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class DiscountsComponent {
   showAddDiscount = false;

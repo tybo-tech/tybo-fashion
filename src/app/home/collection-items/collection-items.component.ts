@@ -1,13 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Company } from 'src/models/Company';
 import { ShopService } from 'src/services/shop.service';
 import { UserService } from 'src/services/user.service';
 
 @Component({
-  selector: 'app-collection-items',
-  templateUrl: './collection-items.component.html',
-  styleUrls: ['./collection-items.component.scss']
+    selector: 'app-collection-items',
+    templateUrl: './collection-items.component.html',
+    styleUrls: ['./collection-items.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CollectionItemsComponent {
   shopId = '';

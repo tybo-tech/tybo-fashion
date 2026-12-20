@@ -4,7 +4,8 @@ import { User } from 'src/models/user.model';
 import { UserService } from 'src/services/user.service';
 
 @Pipe({
-  name: 'userPipe',
+    name: 'userPipe',
+    standalone: false
 })
 /**
  * Transforms a user ID to the corresponding user name.
@@ -37,7 +38,8 @@ export class UserPipePipe implements PipeTransform {
 }
 
 @Pipe({
-  name: 'measurementPipe',
+    name: 'measurementPipe',
+    standalone: false
 })
 export class MeasurementPipePipe implements PipeTransform {
   transform(measurements: IMeasurement[], query: string): IMeasurement[] {

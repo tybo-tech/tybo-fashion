@@ -1,9 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-admin-modal-header',
-  templateUrl: './admin-modal-header.component.html',
-  styleUrls: ['./admin-modal-header.component.scss'],
+    selector: 'app-admin-modal-header',
+    templateUrl: './admin-modal-header.component.html',
+    styleUrls: ['./admin-modal-header.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminModalHeaderComponent {
   @Input() title = '';

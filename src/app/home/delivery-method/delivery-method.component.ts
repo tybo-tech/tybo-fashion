@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Constants } from 'src/constants/Constants';
 import { JobItem } from 'src/models/job-item.model';
 import { Job } from 'src/models/job.model';
@@ -7,9 +7,11 @@ import { JobService } from 'src/services/job.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-delivery-method',
-  templateUrl: './delivery-method.component.html',
-  styleUrls: ['./delivery-method.component.scss'],
+    selector: 'app-delivery-method',
+    templateUrl: './delivery-method.component.html',
+    styleUrls: ['./delivery-method.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class DeliveryMethodComponent {
   UX_MODALS = UX_MODALS;

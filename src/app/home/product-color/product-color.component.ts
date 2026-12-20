@@ -1,10 +1,12 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Product } from 'src/models/Product';
 
 @Component({
-  selector: 'app-product-color',
-  templateUrl: './product-color.component.html',
-  styleUrls: ['./product-color.component.scss'],
+    selector: 'app-product-color',
+    templateUrl: './product-color.component.html',
+    styleUrls: ['./product-color.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ProductColorComponent {
   @Input({ required: true }) product!: Product;

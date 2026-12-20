@@ -1,9 +1,11 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { Variation } from 'src/services/variation.service';
 
 @Component({
-  selector: 'app-product-variation-selector',
-  templateUrl: './product-variation-selector.component.html'
+    selector: 'app-product-variation-selector',
+    templateUrl: './product-variation-selector.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ProductVariationSelectorComponent {
   @Input() variations: Variation[] = [];

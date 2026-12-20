@@ -175,6 +175,10 @@ export class JobService {
       job.JobType = 'Online Shop';
       job.JobItems?.map((x) => (x.CreateUserId = user.UserId));
     }
+    // Used for idempotency and to reconcile a PayFast ITN that arrived first.
+    if (user?.Metadata?.DraftOrderId && job.Metadata) {
+      job.Metadata.DraftOrderId = user.Metadata.DraftOrderId;
+    }
     return this.http
       .post<IResonse<Job>>(`${this.url}/job/place-order.php`, job)
       .subscribe((placed) => {

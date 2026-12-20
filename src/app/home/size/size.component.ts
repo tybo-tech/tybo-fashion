@@ -1,11 +1,13 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { IMeasurement, initMeasurements } from 'src/models/measurement.model';
 import { Product } from 'src/models/Product';
 
 @Component({
-  selector: 'app-size',
-  templateUrl: './size.component.html',
-  styleUrls: ['./size.component.scss'],
+    selector: 'app-size',
+    templateUrl: './size.component.html',
+    styleUrls: ['./size.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SizeComponent implements OnInit {
   @Input({ required: true }) product!: Product;

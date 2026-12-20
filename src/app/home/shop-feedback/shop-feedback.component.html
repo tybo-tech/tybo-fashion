@@ -4,28 +4,31 @@
   your feedback and are always looking for ways to improve our services.
 </p>
 <div class="mb-5"></div>
-<div *ngFor="let testimonial of testimonials; let i = index">
-  <div class="testimonial" *ngIf="index === i">
-    <img [src]="testimonial.ImageUrl" alt="" />
-    <div class="testimonial-card">
-      <div class="info">
-        <i class="bi bi-quote" style="font-size: 4vw; line-height: 0"></i>
-
-        <h4>
-          {{ testimonial.Testimonial }}
-        </h4>
-        <p>- {{ testimonial.Name }}</p>
-      </div>
-    </div>
-    <div class="navigation">
-        <i
+@for (testimonial of testimonials; track testimonial; let i = $index) {
+  <div>
+    @if (index === i) {
+      <div class="testimonial">
+        <img [src]="testimonial.ImageUrl" alt="" />
+        <div class="testimonial-card">
+          <div class="info">
+            <i class="bi bi-quote" style="font-size: 4vw; line-height: 0"></i>
+            <h4>
+              {{ testimonial.Testimonial }}
+            </h4>
+            <p>- {{ testimonial.Name }}</p>
+          </div>
+        </div>
+        <div class="navigation">
+          <i
             class="bi bi-arrow-left left"
             (click)="index = index === 0 ? testimonials.length - 1 : index - 1"
-        ></i>
-        <i
+          ></i>
+          <i
             class="bi bi-arrow-right right"
             (click)="index = index === testimonials.length - 1 ? 0 : index + 1"
-        ></i>
-    </div>
+          ></i>
+        </div>
+      </div>
+    }
   </div>
-</div>
+}

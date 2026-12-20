@@ -5,22 +5,24 @@
     placeholder="Search by name"
     [(ngModel)]="search"
     (input)="onSearch.emit(search)"
-  />
+    />
   <div class="d-flex gap-2">
-    <button
-      *ngIf="addText"
-      class="btn btn-primary w-fit"
-      (click)="onAdd.emit()"
-    >
-      <i class="bi bi-plus"></i> {{ addText }}
-    </button>
+    @if (addText) {
+      <button
+        class="btn btn-primary w-fit"
+        (click)="onAdd.emit()"
+        >
+        <i class="bi bi-plus"></i> {{ addText }}
+      </button>
+    }
     <button class="btn btn-dark w-fit" (click)="showFilters = true">
       <i class="bi bi-filter"></i>
     </button>
   </div>
-  <app-product-filters-admin
-    *ngIf="showFilters"
-    (onApply)="onApply.emit($event); showFilters = false"
-    (onClose)="showFilters = false"
-  />
+  @if (showFilters) {
+    <app-product-filters-admin
+      (onApply)="onApply.emit($event); showFilters = false"
+      (onClose)="showFilters = false"
+      />
+  }
 </div>

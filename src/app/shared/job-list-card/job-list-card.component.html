@@ -2,19 +2,27 @@
   <span class="avatar-icon d-flex align-items-center justify-content-center">
     <i class="bi bi-briefcase"></i>
   </span>
-  <span *ngIf="dotClass" class="presence-dot" [ngClass]="dotClass"></span>
+  @if (dotClass) {
+    <span class="presence-dot" [ngClass]="dotClass"></span>
+  }
 </div>
 <div class="row-main min-w-0">
   <span class="row-title text-truncate">{{ jobNo }}</span>
   <span class="row-sub text-truncate">{{ customerName }}</span>
-  <span *ngIf="startDate || dueDate" class="row-meta">
-    <span *ngIf="startDate" class="date-chip">
-      <i class="bi bi-calendar-event"></i>{{ startDate | date: 'dd MMM yyyy' }}
+  @if (startDate || dueDate) {
+    <span class="row-meta">
+      @if (startDate) {
+        <span class="date-chip">
+          <i class="bi bi-calendar-event"></i>{{ startDate | date: 'dd MMM yyyy' }}
+        </span>
+      }
+      @if (dueDate) {
+        <span class="date-chip date-chip--due">
+          <i class="bi bi-calendar-check"></i>{{ dueDate | date: 'dd MMM yyyy' }}
+        </span>
+      }
     </span>
-    <span *ngIf="dueDate" class="date-chip date-chip--due">
-      <i class="bi bi-calendar-check"></i>{{ dueDate | date: 'dd MMM yyyy' }}
-    </span>
-  </span>
+  }
 </div>
 <div class="row-side">
   <span class="badge border fw-semibold" [ngClass]="badgeClass">{{ status }}</span>

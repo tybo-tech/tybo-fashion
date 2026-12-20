@@ -1,9 +1,11 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-custom-product-note',
-  templateUrl: './custom-product-note.component.html',
-  styleUrls: ['./custom-product-note.component.scss']
+    selector: 'app-custom-product-note',
+    templateUrl: './custom-product-note.component.html',
+    styleUrls: ['./custom-product-note.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CustomProductNoteComponent {
 @Input() notes = `

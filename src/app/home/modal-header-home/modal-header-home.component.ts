@@ -1,9 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-modal-header-home',
-  templateUrl: './modal-header-home.component.html',
-  styleUrls: ['./modal-header-home.component.scss']
+    selector: 'app-modal-header-home',
+    templateUrl: './modal-header-home.component.html',
+    styleUrls: ['./modal-header-home.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ModalHeaderHomeComponent {
   @Input() title = '';

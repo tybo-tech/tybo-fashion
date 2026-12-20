@@ -1,11 +1,13 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Job } from 'src/models/job.model';
 import { JobService } from 'src/services/job.service';
 
 @Component({
-  selector: 'app-order-summary',
-  templateUrl: './order-summary.component.html',
-  styleUrls: ['./order-summary.component.scss'],
+    selector: 'app-order-summary',
+    templateUrl: './order-summary.component.html',
+    styleUrls: ['./order-summary.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class OrderSummaryComponent {
   discountCode = '';

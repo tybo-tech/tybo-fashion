@@ -1,12 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Company } from 'src/models/Company';
 import { ShopService } from 'src/services/shop.service';
 
 @Component({
-  selector: 'app-super-company',
-  templateUrl: './super-company.component.html',
-  styleUrls: ['./super-company.component.scss'],
+    selector: 'app-super-company',
+    templateUrl: './super-company.component.html',
+    styleUrls: ['./super-company.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SuperCompanyComponent {
   company?: Company;

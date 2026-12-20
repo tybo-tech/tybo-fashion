@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { JobItem } from 'src/models/job-item.model';
 import { Job } from 'src/models/job.model';
 import { ICheckoutNav, UX_MODALS } from 'src/models/ux.model';
@@ -6,9 +6,11 @@ import { JobService } from 'src/services/job.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-cart-page',
-  templateUrl: './cart-page.component.html',
-  styleUrls: ['./cart-page.component.scss'],
+    selector: 'app-cart-page',
+    templateUrl: './cart-page.component.html',
+    styleUrls: ['./cart-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CartPageComponent {
   job?: Job;

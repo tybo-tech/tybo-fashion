@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription, Subject } from 'rxjs';
@@ -15,9 +15,11 @@ import { UxService } from 'src/services/ux.service';
 import { Variation } from 'src/services/variation.service';
 
 @Component({
-  selector: 'app-product-betta',
-  templateUrl: './product-betta.component.html',
-  styleUrls: ['./product-betta.component.scss'],
+    selector: 'app-product-betta',
+    templateUrl: './product-betta.component.html',
+    styleUrls: ['./product-betta.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ProductBettaComponent implements OnInit, OnDestroy {
 handleVariationChange($event: Variation) {

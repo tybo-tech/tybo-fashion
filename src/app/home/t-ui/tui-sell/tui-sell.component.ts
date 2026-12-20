@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 /**
  * "Sell on Tybo" — the designer-facing landing page.
@@ -8,9 +8,11 @@ import { Component } from '@angular/core';
  * management, work gallery and the designer call to action.
  */
 @Component({
-  selector: 'app-tui-sell',
-  templateUrl: './tui-sell.component.html',
-  styleUrls: ['./tui-sell.component.scss'],
+    selector: 'app-tui-sell',
+    templateUrl: './tui-sell.component.html',
+    styleUrls: ['./tui-sell.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TuiSellComponent {
   features = [

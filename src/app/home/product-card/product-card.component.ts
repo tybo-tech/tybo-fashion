@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Product } from 'src/models/Product';
 import { toDeposit, toStockLabel } from 'src/models/HomeFeed';
 import { SmartModal } from '../SmartModal';
@@ -6,15 +6,14 @@ import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 import { CommonModule } from '@angular/common';
 import { ProductService } from 'src/services/product.service';
-import { HttpClientModule } from '@angular/common/http';
 
 @Component({
-  selector: 'app-product-card',
-  templateUrl: './product-card.component.html',
-  styleUrls: ['./product-card.component.scss'],
-  standalone: true,
-  imports: [CommonModule, HttpClientModule],
-  providers: [ProductService],
+    selector: 'app-product-card',
+    templateUrl: './product-card.component.html',
+    styleUrls: ['./product-card.component.scss'],
+    imports: [CommonModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    providers: [ProductService]
 })
 export class ProductCardComponent extends SmartModal implements OnInit {
   @Input({ required: true }) product!: Product;

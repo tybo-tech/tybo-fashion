@@ -7,10 +7,14 @@
   <span class="row-title text-truncate">{{ name }}</span>
   <span class="row-sub text-truncate">{{ hasPhone ? phone : 'No phone number' }}</span>
   <span class="row-meta">
-    <span *ngIf="hasEmail" class="email-chip">
-      <i class="bi bi-envelope"></i>{{ email }}
-    </span>
-    <span *ngIf="!hasEmail" class="no-contact">No email address</span>
+    @if (hasEmail) {
+      <span class="email-chip">
+        <i class="bi bi-envelope"></i>{{ email }}
+      </span>
+    }
+    @if (!hasEmail) {
+      <span class="no-contact">No email address</span>
+    }
   </span>
 </div>
 <div class="row-side">

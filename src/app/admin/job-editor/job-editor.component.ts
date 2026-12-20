@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IComment } from 'src/models/comment.model';
 import { CustomerListItem } from 'src/models/Customer';
@@ -22,9 +22,11 @@ import { UxService } from 'src/services/ux.service';
  * page itself is read-first.
  */
 @Component({
-  selector: 'app-job-editor',
-  templateUrl: './job-editor.component.html',
-  styleUrls: ['./job-editor.component.scss'],
+    selector: 'app-job-editor',
+    templateUrl: './job-editor.component.html',
+    styleUrls: ['./job-editor.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class JobEditorComponent {
   jobId = '';

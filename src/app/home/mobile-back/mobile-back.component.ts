@@ -1,12 +1,14 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { UX_MODALS } from 'src/models/ux.model';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-mobile-back',
-  templateUrl: './mobile-back.component.html',
-  styleUrls: ['./mobile-back.component.scss'],
+    selector: 'app-mobile-back',
+    templateUrl: './mobile-back.component.html',
+    styleUrls: ['./mobile-back.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class MobileBackComponent {
 showFavourite() {

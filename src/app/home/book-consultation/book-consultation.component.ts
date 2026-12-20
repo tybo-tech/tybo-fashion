@@ -1,10 +1,12 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Company } from 'src/models/Company';
 
 @Component({
-  selector: 'app-book-consultation',
-  templateUrl: './book-consultation.component.html',
-  styleUrls: ['./book-consultation.component.scss'],
+    selector: 'app-book-consultation',
+    templateUrl: './book-consultation.component.html',
+    styleUrls: ['./book-consultation.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BookConsultationComponent {
   @Input() company?: Company;

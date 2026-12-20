@@ -1,4 +1,4 @@
-import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subject, Subscription } from 'rxjs';
 import { finalize, takeUntil } from 'rxjs/operators';
@@ -37,9 +37,11 @@ const DRAFT_KEY = 'tybo_new_customer_draft';
  * without scrolling.
  */
 @Component({
-  selector: 'app-new-customer',
-  templateUrl: './new-customer.component.html',
-  styleUrls: ['./new-customer.component.scss'],
+    selector: 'app-new-customer',
+    templateUrl: './new-customer.component.html',
+    styleUrls: ['./new-customer.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class NewCustomerComponent implements OnInit, OnDestroy {
   readonly stepOrder = STEP_ORDER;

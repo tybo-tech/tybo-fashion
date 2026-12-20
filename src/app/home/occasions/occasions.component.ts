@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { OccasionSummary } from 'src/models/Occasions';
 import { OtherInfoService } from 'src/services/other-info.service';
 
@@ -6,9 +6,11 @@ import { OtherInfoService } from 'src/services/other-info.service';
  * Occasion index — "Shop by occasion" across every designer on Tybo.
  */
 @Component({
-  selector: 'app-occasions',
-  templateUrl: './occasions.component.html',
-  styleUrls: ['./occasions.component.scss'],
+    selector: 'app-occasions',
+    templateUrl: './occasions.component.html',
+    styleUrls: ['./occasions.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class OccasionsComponent implements OnInit {
   occasions: OccasionSummary[] = [];

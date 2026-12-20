@@ -52,6 +52,7 @@ export const Constants = {
     ScrollTo: 'tybo__scroll_to',
   },
   LocalUser: 'LocalUser',
+  LocalAuthToken: 'AuthToken',
   ProductTypes: ['Ready to wear', 'Custom'],
   ProductTypesValueLabel: [
     { label: 'Ready to wear', value: 'Ready to wear' },
@@ -93,9 +94,17 @@ export const objectToArray = (population: any): any[] => {
 
 export const getId = (prefix: string = ''): string => {
   if (prefix && prefix.length) prefix += '-';
-  return `${prefix}${Math.floor(
-    Math.random() * 1000000000
-  )}-${new Date().getTime()}`;
+  // Cryptographically strong where available: draft-order ids act as
+  // capability URLs during checkout.
+  let randomPart = String(Math.floor(Math.random() * 1000000000));
+  if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+    const bytes = new Uint8Array(8);
+    window.crypto.getRandomValues(bytes);
+    randomPart = Array.from(bytes)
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+  return `${prefix}${randomPart}-${new Date().getTime()}`;
 };
 
 export function formated_date(date = new Date()): string {

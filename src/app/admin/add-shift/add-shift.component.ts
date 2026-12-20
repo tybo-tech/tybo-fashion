@@ -1,10 +1,12 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { initUserShift, User, UserShift } from 'src/models/user.model';
 
 @Component({
-  selector: 'app-add-shift',
-  templateUrl: './add-shift.component.html',
-  styleUrls: ['./add-shift.component.scss'],
+    selector: 'app-add-shift',
+    templateUrl: './add-shift.component.html',
+    styleUrls: ['./add-shift.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AddShiftComponent implements OnInit {
   save() {

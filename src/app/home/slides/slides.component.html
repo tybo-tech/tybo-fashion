@@ -1,5 +1,9 @@
-<div class="grid-2" *ngIf="slides.length">
-<a [href]="'/home/products'" *ngFor="let item of slides">
-    <img [src]="item.Image" alt="" />
-</a>
-</div>
+@if (slides.length) {
+  <div class="grid-2">
+    @for (item of slides; track item) {
+      <a [href]="'/home/products'">
+        <img [src]="item.Image" alt="" />
+      </a>
+    }
+  </div>
+}

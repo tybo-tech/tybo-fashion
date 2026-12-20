@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Job } from 'src/models/job.model';
 import { JobService } from 'src/services/job.service';
@@ -8,9 +8,11 @@ import { BaseProfileComponent } from '../BaseProfileComponent';
 import { Constants } from 'src/constants/Constants';
 
 @Component({
-  selector: 'app-profile-order',
-  templateUrl: './profile-order.component.html',
-  styleUrls: ['./profile-order.component.scss'],
+    selector: 'app-profile-order',
+    templateUrl: './profile-order.component.html',
+    styleUrls: ['./profile-order.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ProfileOrderComponent
   extends BaseProfileComponent

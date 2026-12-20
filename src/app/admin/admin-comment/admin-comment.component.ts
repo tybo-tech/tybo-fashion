@@ -1,10 +1,12 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { IComment, initComment } from 'src/models/comment.model';
 
 @Component({
-  selector: 'app-admin-comment',
-  templateUrl: './admin-comment.component.html',
-  styleUrls: ['./admin-comment.component.scss'],
+    selector: 'app-admin-comment',
+    templateUrl: './admin-comment.component.html',
+    styleUrls: ['./admin-comment.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminCommentComponent {
   @Input() title: string = '';

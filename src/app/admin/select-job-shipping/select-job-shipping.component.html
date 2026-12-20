@@ -1,16 +1,20 @@
-<div class="_overlay" *ngIf="job">
-  <div class="_modal">
-    <div class="_header d-flex align-items-center justify-content-between">
-      <h2 class="h6 mb-0">Select shipping</h2>
-      <button class="btn btn-sm btn-light" (click)="onClose.emit()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-    </div>
-    <div class="_body p-3">
-      <div class="d-flex flex-column gap-2">
-        <label class="d-flex align-items-center gap-2 border rounded-2 p-2 bg-light" *ngFor="let option of shippingOptions" [attr.for]="'ship-' + option.name">
-          <input class="form-check-input m-0" type="radio" name="delivery" [id]="'ship-' + option.name" (change)="update_delivery()" [value]="option.name.toLowerCase()" [(ngModel)]="job.Shipping">
-          <span class="small">{{ option.name }} — {{ option.price | currency:'ZAR':'symbol':'1.2-2' }}</span>
-        </label>
+@if (job) {
+  <div class="_overlay">
+    <div class="_modal">
+      <div class="_header d-flex align-items-center justify-content-between">
+        <h2 class="h6 mb-0">Select shipping</h2>
+        <button class="btn btn-sm btn-light" (click)="onClose.emit()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="_body p-3">
+        <div class="d-flex flex-column gap-2">
+          @for (option of shippingOptions; track option) {
+            <label class="d-flex align-items-center gap-2 border rounded-2 p-2 bg-light" [attr.for]="'ship-' + option.name">
+              <input class="form-check-input m-0" type="radio" name="delivery" [id]="'ship-' + option.name" (change)="update_delivery()" [value]="option.name.toLowerCase()" [(ngModel)]="job.Shipping">
+              <span class="small">{{ option.name }} — {{ option.price | currency:'ZAR':'symbol':'1.2-2' }}</span>
+            </label>
+          }
+        </div>
       </div>
     </div>
   </div>
-</div>
+}

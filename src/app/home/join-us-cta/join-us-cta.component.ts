@@ -1,9 +1,11 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-join-us-cta',
-  templateUrl: './join-us-cta.component.html',
-  styleUrls: ['./join-us-cta.component.scss']
+    selector: 'app-join-us-cta',
+    templateUrl: './join-us-cta.component.html',
+    styleUrls: ['./join-us-cta.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class JoinUsCtaComponent {
   @Input() type: 'Desinger' | 'Customer' = 'Desinger';

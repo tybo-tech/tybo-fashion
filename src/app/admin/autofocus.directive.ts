@@ -1,7 +1,8 @@
 import { Directive, ElementRef, AfterViewInit } from '@angular/core';
 
 @Directive({
-  selector: '[appAutofocus]'
+    selector: '[appAutofocus]',
+    standalone: false
 })
 export class AutofocusDirective implements AfterViewInit {
 

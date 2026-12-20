@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Company } from 'src/models/Company';
 import { ShopService } from 'src/services/shop.service';
 
 @Component({
-  selector: 'app-shops',
-  templateUrl: './shops.component.html',
-  styleUrls: ['./shops.component.scss'],
+    selector: 'app-shops',
+    templateUrl: './shops.component.html',
+    styleUrls: ['./shops.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ShopsComponent implements OnInit {
   shops?: Company[];

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Constants } from 'src/constants/Constants';
 import { JobCard, JobItem } from 'src/models/job-item.model';
 import { initMeasurements } from 'src/models/measurement.model';
@@ -11,9 +11,11 @@ import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-job-card',
-  templateUrl: './job-card.component.html',
-  styleUrls: ['./job-card.component.scss'],
+    selector: 'app-job-card',
+    templateUrl: './job-card.component.html',
+    styleUrls: ['./job-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class JobCardComponent implements OnInit {
   jobItem?: JobItem;

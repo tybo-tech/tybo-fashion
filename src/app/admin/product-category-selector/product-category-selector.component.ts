@@ -1,10 +1,12 @@
-import { Component, Input, Output, EventEmitter } from "@angular/core";
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from "@angular/core";
 import { Category } from "src/services/category.service";
 
 @Component({
-  selector: 'app-product-category-selector',
-  templateUrl: './product-category-selector.component.html',
-  styleUrls: ['./product-category-selector.component.scss']
+    selector: 'app-product-category-selector',
+    templateUrl: './product-category-selector.component.html',
+    styleUrls: ['./product-category-selector.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ProductCategorySelectorComponent {
   @Input() allCategories: Category[] = []; // These must include top-level categories with their .Children populated

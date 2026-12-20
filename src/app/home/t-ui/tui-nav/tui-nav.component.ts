@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { ICollection, initCategory } from 'src/models/Category';
@@ -11,9 +11,11 @@ import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-tui-nav',
-  templateUrl: './tui-nav.component.html',
-  styleUrls: ['./tui-nav.component.scss'],
+    selector: 'app-tui-nav',
+    templateUrl: './tui-nav.component.html',
+    styleUrls: ['./tui-nav.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TuiNavComponent {
   showFavourite() {

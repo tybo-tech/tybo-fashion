@@ -1,5 +1,5 @@
-import { Component, HostBinding, HostListener, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, HostBinding, HostListener, Input, ChangeDetectionStrategy } from '@angular/core';
+
 import { Router } from '@angular/router';
 
 /**
@@ -9,11 +9,11 @@ import { Router } from '@angular/router';
  * via the optional `link` input.
  */
 @Component({
-  selector: 'app-customer-list-card',
-  templateUrl: './customer-list-card.component.html',
-  styleUrls: ['./customer-list-card.component.scss'],
-  standalone: true,
-  imports: [CommonModule],
+    selector: 'app-customer-list-card',
+    templateUrl: './customer-list-card.component.html',
+    styleUrls: ['./customer-list-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: []
 })
 export class CustomerListCardComponent {
   @Input() name = 'Thabang Ntsoane';

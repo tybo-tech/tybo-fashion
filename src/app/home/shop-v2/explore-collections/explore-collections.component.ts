@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Company } from 'src/models/Company';
@@ -12,9 +12,11 @@ import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-explore-collections',
-  templateUrl: './explore-collections.component.html',
-  styleUrls: ['./explore-collections.component.scss']
+    selector: 'app-explore-collections',
+    templateUrl: './explore-collections.component.html',
+    styleUrls: ['./explore-collections.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ExploreCollectionsComponent {
 shopId = '';

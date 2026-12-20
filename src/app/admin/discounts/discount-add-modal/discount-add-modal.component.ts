@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
 import {
   DiscountType,
   discountTypesOptions,
@@ -16,9 +16,11 @@ import { Router } from '@angular/router';
 import { Discount, DiscountService, initDiscount } from 'src/services/discounts.service';
 
 @Component({
-  selector: 'app-discount-add-modal',
-  templateUrl: './discount-add-modal.component.html',
-  styleUrls: ['./discount-add-modal.component.scss'],
+    selector: 'app-discount-add-modal',
+    templateUrl: './discount-add-modal.component.html',
+    styleUrls: ['./discount-add-modal.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class DiscountAddModalComponent {
     @Output() onClose = new EventEmitter<any>();

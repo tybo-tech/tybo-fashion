@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, Input, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { Company } from 'src/models/Company';
 import { Job } from 'src/models/job.model';
 import { User } from 'src/models/user.model';
@@ -8,10 +8,12 @@ import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-shop-nav',
-  templateUrl: './shop-nav.component.html',
-  styleUrls: ['./shop-nav.component.scss'],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-shop-nav',
+    templateUrl: './shop-nav.component.html',
+    styleUrls: ['./shop-nav.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ShopNavComponent implements OnInit {
   @Input() company?: Company;

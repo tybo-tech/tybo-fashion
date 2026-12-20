@@ -1,13 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Job } from 'src/models/job.model';
 import { UX_MODALS } from 'src/models/ux.model';
 import { JobService } from 'src/services/job.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-forgot-password-modal',
-  templateUrl: './forgot-password-modal.component.html',
-  styleUrls: ['./forgot-password-modal.component.scss'],
+    selector: 'app-forgot-password-modal',
+    templateUrl: './forgot-password-modal.component.html',
+    styleUrls: ['./forgot-password-modal.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ForgotPasswordModalComponent {
   job?: Job;

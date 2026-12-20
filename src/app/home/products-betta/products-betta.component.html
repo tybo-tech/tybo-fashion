@@ -4,23 +4,29 @@
     <app-mobile-back
       [text]="'Latest Products'"
       [customLink]="'/' + (company?.Slug || 'zalou')"
-    />
+      />
   </div>
 </section>
-<app-hero-header
-  *ngIf="heroHeaderData && heroHeaderData.image"
-  [data]="heroHeaderData"
-></app-hero-header>
+@if (heroHeaderData && heroHeaderData.image) {
+  <app-hero-header
+    [data]="heroHeaderData"
+  ></app-hero-header>
+}
 <section>
   <div class="box mt-5 p-3">
-    <div class="grid-4 p-2" *ngIf="products && products.length">
-      <app-product-card
-        class="w-100 d-block"
-        *ngFor="let product of products"
-        [companySlug]="product.CompanyId"
-        [product]="product"
-      />
-    </div>
+    @if (products && products.length) {
+      <div class="grid-4 p-2">
+        @for (product of products; track product) {
+          <app-product-card
+            class="w-100 d-block"
+            [companySlug]="product.CompanyId"
+            [product]="product"
+            />
+        }
+      </div>
+    }
   </div>
 </section>
-<app-store-footer *ngIf="company" [company]="company"/>
+@if (company) {
+  <app-store-footer [company]="company"/>
+}

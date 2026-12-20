@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { Image, initImage } from 'src/models/Image';
@@ -17,9 +17,11 @@ const DIRECT_UPLOAD_BYTES = 1200000;
 const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 
 @Component({
-  selector: 'app-image-widget',
-  templateUrl: './image-widget.component.html',
-  styleUrls: ['./image-widget.component.scss'],
+    selector: 'app-image-widget',
+    templateUrl: './image-widget.component.html',
+    styleUrls: ['./image-widget.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ImageWidgetComponent implements OnInit {
   @Input() image?: Image;

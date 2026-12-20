@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ICollection } from 'src/models/Category';
 import { IWorkGallery } from 'src/models/IWorkGallery';
@@ -8,9 +8,11 @@ import { OtherInfoService } from 'src/services/other-info.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-edit-work-gallery',
-  templateUrl: './edit-work-gallery.component.html',
-  styleUrls: ['./edit-work-gallery.component.scss'],
+    selector: 'app-edit-work-gallery',
+    templateUrl: './edit-work-gallery.component.html',
+    styleUrls: ['./edit-work-gallery.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class EditWorkGalleryComponent {
   showUpload = false;

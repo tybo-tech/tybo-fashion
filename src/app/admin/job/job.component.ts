@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Constants } from 'src/constants/Constants';
 import { Job } from 'src/models/job.model';
@@ -9,9 +9,11 @@ import { UxService } from 'src/services/ux.service';
 import { skip, take } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-job',
-  templateUrl: './job.component.html',
-  styleUrls: ['./job.component.scss'],
+    selector: 'app-job',
+    templateUrl: './job.component.html',
+    styleUrls: ['./job.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class JobComponent {
   id = '';

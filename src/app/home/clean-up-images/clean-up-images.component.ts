@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ProductService } from 'src/services/product.service';
 
 @Component({
-  selector: 'app-clean-up-images',
-  templateUrl: './clean-up-images.component.html',
-  styleUrls: ['./clean-up-images.component.scss'],
+    selector: 'app-clean-up-images',
+    templateUrl: './clean-up-images.component.html',
+    styleUrls: ['./clean-up-images.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CleanUpImagesComponent {
   items: { ProductId: string; Images: string[] }[] = [];

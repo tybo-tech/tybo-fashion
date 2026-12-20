@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Occasion, occasionLink } from 'src/models/Occasions';
 import { OtherInfoService } from 'src/services/other-info.service';
 
@@ -10,9 +10,11 @@ import { OtherInfoService } from 'src/services/other-info.service';
  * occasion page where all matching portfolio pieces are shown.
  */
 @Component({
-  selector: 'app-tui-occasions',
-  templateUrl: './tui-occasions.component.html',
-  styleUrls: ['./tui-occasions.component.scss'],
+    selector: 'app-tui-occasions',
+    templateUrl: './tui-occasions.component.html',
+    styleUrls: ['./tui-occasions.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TuiOccasionsComponent implements OnInit {
   occasions: Occasion[] = [];

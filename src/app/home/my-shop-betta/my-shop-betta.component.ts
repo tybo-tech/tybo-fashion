@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Company } from 'src/models/Company';
@@ -12,9 +12,11 @@ import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-my-shop-betta',
-  templateUrl: './my-shop-betta.component.html',
-  styleUrls: ['./my-shop-betta.component.scss'],
+    selector: 'app-my-shop-betta',
+    templateUrl: './my-shop-betta.component.html',
+    styleUrls: ['./my-shop-betta.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class MyShopBettaComponent implements OnInit {
   shopId = '';

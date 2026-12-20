@@ -1,10 +1,12 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Testimonial } from 'src/models/Company';
 
 @Component({
-  selector: 'app-shop-feedback',
-  templateUrl: './shop-feedback.component.html',
-  styleUrls: ['./shop-feedback.component.scss'],
+    selector: 'app-shop-feedback',
+    templateUrl: './shop-feedback.component.html',
+    styleUrls: ['./shop-feedback.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ShopFeedbackComponent implements OnInit {
   @Input({ required: true }) testimonials!: Testimonial[];

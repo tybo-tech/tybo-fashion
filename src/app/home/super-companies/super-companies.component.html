@@ -11,17 +11,19 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let item of companies">
-          <td>
+        @for (item of companies; track item) {
+          <tr>
+            <td>
             <a [routerLink]="[
             '/super/admin/company',item.CompanyId
             ]" routerLinkActive="active">
-            <img [src]="item.Dp" style="width: 50px;" alt="">
-            {{
-              item.Name
-            }}</a>
-          </td>
-        </tr>
+                <img [src]="item.Dp" style="width: 50px;" alt="">
+                {{
+                item.Name
+              }}</a>
+            </td>
+          </tr>
+        }
       </tbody>
     </table>
   </div>

@@ -1,10 +1,12 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Company } from 'src/models/Company';
 
 @Component({
-  selector: 'app-store-footer',
-  templateUrl: './store-footer.component.html',
-  styleUrls: ['./store-footer.component.scss']
+    selector: 'app-store-footer',
+    templateUrl: './store-footer.component.html',
+    styleUrls: ['./store-footer.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class StoreFooterComponent {
   @Input({ required: true }) company!: Company;

@@ -1,10 +1,12 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Job } from 'src/models/job.model';
 
 @Component({
-  selector: 'app-choose-payment-method',
-  templateUrl: './choose-payment-method.component.html',
-  styleUrls: ['./choose-payment-method.component.scss'],
+    selector: 'app-choose-payment-method',
+    templateUrl: './choose-payment-method.component.html',
+    styleUrls: ['./choose-payment-method.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ChoosePaymentMethodComponent implements OnInit {
   @Input({ required: true }) job!: Job;

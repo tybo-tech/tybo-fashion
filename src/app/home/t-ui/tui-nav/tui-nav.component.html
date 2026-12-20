@@ -1,46 +1,51 @@
 <div
   class="container-fluid bg-white py-2 px-3 px-md-4 px-lg-5 sticky-top shadow-sm"
->
+  >
   <div class="container py-3">
     <div class="d-flex justify-content-between align-items-center">
       <!-- Logo Section -->
       <div class="d-flex align-items-center gap-2 gap-md-3">
-        <button
-          *ngIf="showBack"
-          type="button"
-          class="nav-back"
-          (click)="goBack()"
-          [attr.aria-label]="'Go back'"
-        >
-          <i class="bi bi-arrow-left"></i>
-        </button>
-        <a [href]="'/' + slug" *ngIf="companyLogo" class="text-decoration-none">
-          <img
-            [src]="companyLogo"
-            [alt]="company?.Name"
-            class="img-fluid"
-            style="max-height: 50px"
-          />
-        </a>
-        <a href="/" class="text-decoration-none" *ngIf="!companyLogo">
-          <img
-            src="assets/images/logo.svg"
-            alt="Tybo Fashion Logo"
-            class="img-fluid"
-            style="max-height: 30px"
-          />
-        </a>
+        @if (showBack) {
+          <button
+            type="button"
+            class="nav-back"
+            (click)="goBack()"
+            [attr.aria-label]="'Go back'"
+            >
+            <i class="bi bi-arrow-left"></i>
+          </button>
+        }
+        @if (companyLogo) {
+          <a [href]="'/' + slug" class="text-decoration-none">
+            <img
+              [src]="companyLogo"
+              [alt]="$safeNavigationMigration(company?.Name)"
+              class="img-fluid"
+              style="max-height: 50px"
+              />
+          </a>
+        }
+        @if (!companyLogo) {
+          <a href="/" class="text-decoration-none">
+            <img
+              src="assets/images/logo.svg"
+              alt="Tybo Fashion Logo"
+              class="img-fluid"
+              style="max-height: 30px"
+              />
+          </a>
+        }
       </div>
 
       <!-- Desktop Menu Items -->
       <div class="d-none d-md-flex align-items-center gap-4">
-        <ng-container *ngIf="!company">
+        @if (!company) {
           <a routerLink="/home/products" class="text-dark text-decoration-none">New In</a>
           <a routerLink="/home/shops" class="text-dark text-decoration-none">Designers</a>
           <a routerLink="/home/occasions" class="text-dark text-decoration-none">Occasion Wear</a>
-        </ng-container>
+        }
 
-        <ng-container *ngIf="company && slug">
+        @if (company && slug) {
           <a [href]="'/' + slug" class="text-dark text-decoration-none">{{
             company.Name
           }}</a>
@@ -48,183 +53,193 @@
             [href]="'/home/collections/' + slug"
             class="text-dark text-decoration-none"
             >Collections</a
-          >
-        </ng-container>
+            >
+          }
 
-        <a
-          *ngFor="let collection of collections"
+          @for (collection of collections; track collection) {
+            <a
           [routerLink]="
             '/home/collection/' + collection.Name + '/' + (company?.Slug || '')
           "
-          class="text-dark text-decoration-none"
-        >
-          {{ collection.Name }}
-        </a>
+              class="text-dark text-decoration-none"
+              >
+              {{ collection.Name }}
+            </a>
+          }
 
-        <ng-container *ngIf="!user">
-          <a
-            href="/home/sign-in"
-            class="text-dark text-decoration-none d-flex align-items-center gap-1"
-            title="Account"
-          >
-            <i class="bi bi-person"></i>
-            <span>Account</span>
-          </a>
-        </ng-container>
+          @if (!user) {
+            <a
+              href="/home/sign-in"
+              class="text-dark text-decoration-none d-flex align-items-center gap-1"
+              title="Account"
+              >
+              <i class="bi bi-person"></i>
+              <span>Account</span>
+            </a>
+          }
 
-        <div class="position-relative" *ngIf="user">
-          <div
-            class="d-flex align-items-center gap-2"
-            (click)="toggleProfileNav($event)"
-          >
+          @if (user) {
+            <div class="position-relative">
+              <div
+                class="d-flex align-items-center gap-2"
+                (click)="toggleProfileNav($event)"
+                >
+                @if (showShare) {
+                  <i
+                    class="bi bi-heart-fill text-danger cursor-pointer"
+                    (click)="showFavourite()"
+                  ></i>
+                }
+                <div class="d-flex align-items-center gap-1 cursor-pointer">
+                  <i id="user-icon" class="bi bi-person-fill text-primary"></i>
+                  <span id="user-name" class="d-none d-lg-inline">
+                    {{ user.Name.toLowerCase() | titlecase }}
+                  </span>
+                </div>
+              </div>
+              @if (showProfileNav) {
+                <div class="position-absolute end-0 mt-2">
+                  <div class="bg-white rounded shadow p-3" style="min-width: 200px">
+                    <app-profile-nav [user]="user" (signOut)="logout()" />
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (showShare) {
             <i
-              class="bi bi-heart-fill text-danger cursor-pointer"
-              (click)="showFavourite()"
-              *ngIf="showShare"
+              class="bi bi-share cursor-pointer"
+              (click)="onShare.emit()"
             ></i>
-            <div class="d-flex align-items-center gap-1 cursor-pointer">
-              <i id="user-icon" class="bi bi-person-fill text-primary"></i>
-              <span id="user-name" class="d-none d-lg-inline">
-                {{ user.Name.toLowerCase() | titlecase }}
-              </span>
-            </div>
-          </div>
+          }
 
-          <div class="position-absolute end-0 mt-2" *ngIf="showProfileNav">
-            <div class="bg-white rounded shadow p-3" style="min-width: 200px">
-              <app-profile-nav [user]="user" (signOut)="logout()" />
-            </div>
-          </div>
+          <app-cart-icon />
         </div>
 
-        <i
-          class="bi bi-share cursor-pointer"
-          (click)="onShare.emit()"
-          *ngIf="showShare"
-        ></i>
-
-        <app-cart-icon />
-      </div>
-
-      <!-- Mobile Menu Toggle -->
-      <div class="d-flex d-md-none align-items-center gap-3">
-        <i
-          class="bi bi-share fs-5"
-          (click)="onShare.emit()"
-          *ngIf="showShare"
-        ></i>
-        <app-cart-icon />
-        <i class="bi bi-list fs-3 cursor-pointer" (click)="toggleMenu()"></i>
+        <!-- Mobile Menu Toggle -->
+        <div class="d-flex d-md-none align-items-center gap-3">
+          @if (showShare) {
+            <i
+              class="bi bi-share fs-5"
+              (click)="onShare.emit()"
+            ></i>
+          }
+          <app-cart-icon />
+          <i class="bi bi-list fs-3 cursor-pointer" (click)="toggleMenu()"></i>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Mobile Menu -->
-  <div
-    class="offcanvas offcanvas-end"
-    [class.show]="menuOpen"
-    tabindex="-1"
-    id="mobileMenu"
-    aria-labelledby="mobileMenuLabel"
-  >
-    <div class="offcanvas-header border-bottom">
-      <h5 class="offcanvas-title" id="mobileMenuLabel">
-        <a class="text-dark text-decoration-none" [routerLink]="''"
-          >Tybo Fashion</a
-        >
-      </h5>
-      <button
-        type="button"
-        class="btn-close"
-        (click)="toggleMenu()"
-        aria-label="Close"
-      ></button>
-    </div>
-    <div class="offcanvas-body d-flex flex-column gap-3">
-      <ng-container *ngIf="!company">
-        <a
-          routerLink="/home/products"
-          class="text-dark text-decoration-none"
-          (click)="toggleMenu()"
-          >New In</a
-        >
-        <a
-          routerLink="/home/shops"
-          class="text-dark text-decoration-none"
-          (click)="toggleMenu()"
-          >Designers</a
-        >
-        <a
-          routerLink="/home/occasions"
-          class="text-dark text-decoration-none"
-          (click)="toggleMenu()"
-          >Occasion Wear</a
-        >
-      </ng-container>
+    <!-- Mobile Menu -->
+    <div
+      class="offcanvas offcanvas-end"
+      [class.show]="menuOpen"
+      tabindex="-1"
+      id="mobileMenu"
+      aria-labelledby="mobileMenuLabel"
+      >
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title" id="mobileMenuLabel">
+          <a class="text-dark text-decoration-none" [routerLink]="''"
+            >Tybo Fashion</a
+            >
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            (click)="toggleMenu()"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column gap-3">
+          @if (!company) {
+            <a
+              routerLink="/home/products"
+              class="text-dark text-decoration-none"
+              (click)="toggleMenu()"
+              >New In</a
+              >
+              <a
+                routerLink="/home/shops"
+                class="text-dark text-decoration-none"
+                (click)="toggleMenu()"
+                >Designers</a
+                >
+                <a
+                  routerLink="/home/occasions"
+                  class="text-dark text-decoration-none"
+                  (click)="toggleMenu()"
+                  >Occasion Wear</a
+                  >
+                }
 
-      <ng-container *ngIf="company && slug">
-        <a
-          [href]="'/' + slug"
-          class="text-dark text-decoration-none"
-          (click)="toggleMenu()"
-          >{{ company.Name }}</a
-        >
-        <a
-          [href]="'/home/collections/' + slug"
-          class="text-dark text-decoration-none"
-          (click)="toggleMenu()"
-          >Collections</a
-        >
-      </ng-container>
+                @if (company && slug) {
+                  <a
+                    [href]="'/' + slug"
+                    class="text-dark text-decoration-none"
+                    (click)="toggleMenu()"
+                    >{{ company.Name }}</a
+                    >
+                    <a
+                      [href]="'/home/collections/' + slug"
+                      class="text-dark text-decoration-none"
+                      (click)="toggleMenu()"
+                      >Collections</a
+                      >
+                    }
 
-      <a
-        *ngFor="let collection of collections"
+                    @for (collection of collections; track collection) {
+                      <a
         [routerLink]="
           '/home/collection/' + collection.Name + '/' + (company?.Slug || '')
         "
-        class="text-dark text-decoration-none"
-        (click)="toggleMenu()"
-      >
-        {{ collection.Name }}
-      </a>
+                        class="text-dark text-decoration-none"
+                        (click)="toggleMenu()"
+                        >
+                        {{ collection.Name }}
+                      </a>
+                    }
 
-      <ng-container *ngIf="!user">
-        <a
-          href="/home/sign-in"
-          class="text-dark text-decoration-none d-flex align-items-center gap-2"
-          (click)="toggleMenu()"
-        >
-          <i class="bi bi-person"></i> Account
-        </a>
-      </ng-container>
+                    @if (!user) {
+                      <a
+                        href="/home/sign-in"
+                        class="text-dark text-decoration-none d-flex align-items-center gap-2"
+                        (click)="toggleMenu()"
+                        >
+                        <i class="bi bi-person"></i> Account
+                      </a>
+                    }
 
-      <a
-        routerLink="/sell"
-        class="text-dark text-decoration-none border-top pt-3 mt-1 d-flex align-items-center gap-2"
-        (click)="toggleMenu()"
-      >
-        <i class="bi bi-shop"></i> Sell on Tybo
-      </a>
+                    <a
+                      routerLink="/sell"
+                      class="text-dark text-decoration-none border-top pt-3 mt-1 d-flex align-items-center gap-2"
+                      (click)="toggleMenu()"
+                      >
+                      <i class="bi bi-shop"></i> Sell on Tybo
+                    </a>
 
-      <ng-container *ngIf="user">
-        <div class="d-flex align-items-center gap-2">
-          <i
-            class="bi bi-heart-fill text-danger"
-            (click)="showFavourite(); toggleMenu()"
-            *ngIf="showShare"
-          ></i>
-          <div class="d-flex align-items-center gap-1">
-            <i class="bi bi-person-fill text-primary"></i>
-            <span>{{ user.Name.toLowerCase() | titlecase}}</span>
-          </div>
-        </div>
-        <app-profile-nav [user]="user" (signOut)="logout()" />
-      </ng-container>
-    </div>
-  </div>
-  <div
-    class="offcanvas-backdrop fade show"
-    *ngIf="menuOpen"
-    (click)="toggleMenu()"
-  ></div>
-</div>
+                    @if (user) {
+                      <div class="d-flex align-items-center gap-2">
+                        @if (showShare) {
+                          <i
+                            class="bi bi-heart-fill text-danger"
+                            (click)="showFavourite(); toggleMenu()"
+                          ></i>
+                        }
+                        <div class="d-flex align-items-center gap-1">
+                          <i class="bi bi-person-fill text-primary"></i>
+                          <span>{{ user.Name.toLowerCase() | titlecase}}</span>
+                        </div>
+                      </div>
+                      <app-profile-nav [user]="user" (signOut)="logout()" />
+                    }
+                  </div>
+                </div>
+                @if (menuOpen) {
+                  <div
+                    class="offcanvas-backdrop fade show"
+                    (click)="toggleMenu()"
+                  ></div>
+                }
+              </div>

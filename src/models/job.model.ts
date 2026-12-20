@@ -13,6 +13,10 @@ export interface JobInstruction {
 export interface JobMetadata {
   Source: string;
   InvoiceNo: string;
+  DraftOrderId?: string;
+  IdempotencyKey?: string;
+  payfastAmount?: number;
+  paymentStatus?: string;
   paymentProof?: string;
   paymentRef?: string;
   paidAmount?: number;

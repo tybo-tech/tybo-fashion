@@ -4,7 +4,7 @@
       title="Login to your account"
       (onClose)="open('')"
       [show_x]="false"
-    />
+      />
     <div class="actions">
       <form>
         <app-input
@@ -12,14 +12,14 @@
           type="email"
           placeholder="Enter your email"
           (inputChanged)="email = $event"
-        />
+          />
 
         <app-input
           label="Password"
           type="password"
           placeholder="Enter your password..."
           (inputChanged)="password = $event"
-        />
+          />
         <button type="submit" class="w-100 btn btn-dark mb-2" (click)="login()">
           Login
         </button>
@@ -31,5 +31,9 @@
   </div>
 </div>
 
-<app-sign-up-modal *ngIf="showRegister" />
-<app-forgot-password-modal *ngIf="showForgotPassword" />
+@if (showRegister) {
+  <app-sign-up-modal />
+}
+@if (showForgotPassword) {
+  <app-forgot-password-modal />
+}

@@ -51,6 +51,8 @@ export interface User {
   CompanyName: string;
   AddressLine2: string;
   SaveMyDetails: string;
+  /** Session token returned by the login endpoint (never a credential). */
+  AuthToken?: string;
 }
 
 

@@ -1,10 +1,12 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Product } from 'src/models/Product';
 
 @Component({
-  selector: 'app-product-related',
-  templateUrl: './product-related.component.html',
-  styleUrls: ['./product-related.component.scss'],
+    selector: 'app-product-related',
+    templateUrl: './product-related.component.html',
+    styleUrls: ['./product-related.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ProductRelatedComponent implements OnInit {
   @Input() products: Product[] = [];

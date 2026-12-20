@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Company } from 'src/models/Company';
 import { HomeProduct, toStockLabel } from 'src/models/HomeFeed';
 import { Product } from 'src/models/Product';
@@ -13,9 +13,11 @@ import { Product } from 'src/models/Product';
  * avoid a duplicate request.
  */
 @Component({
-  selector: 'app-tui-featured-designer',
-  templateUrl: './tui-featured-designer.component.html',
-  styleUrls: ['./tui-featured-designer.component.scss'],
+    selector: 'app-tui-featured-designer',
+    templateUrl: './tui-featured-designer.component.html',
+    styleUrls: ['./tui-featured-designer.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TuiFeaturedDesignerComponent {
   @Input() company?: Company;

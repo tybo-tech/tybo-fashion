@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { EMPTY, Subject, Subscription } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
@@ -7,9 +7,11 @@ import { CustomerService } from 'src/services/customer.service';
 import { UserService } from 'src/services/user.service';
 
 @Component({
-  selector: 'app-customer-list-view',
-  templateUrl: './customer-list-view.component.html',
-  styleUrls: ['./customer-list-view.component.scss'],
+    selector: 'app-customer-list-view',
+    templateUrl: './customer-list-view.component.html',
+    styleUrls: ['./customer-list-view.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CustomerListViewComponent implements OnDestroy {
   @Output() onSelect = new EventEmitter<CustomerListItem>();

@@ -1,9 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-bread',
-  templateUrl: './bread.component.html',
-  styleUrls: ['./bread.component.scss'],
+    selector: 'app-bread',
+    templateUrl: './bread.component.html',
+    styleUrls: ['./bread.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BreadComponent {
   @Input({ required: true }) currentPage: string = '';

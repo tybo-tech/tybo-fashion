@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { IMeasurement } from 'src/models/measurement.model';
 import { OtherInfo } from 'src/models/other-info.model';
@@ -8,9 +8,11 @@ import { UxService } from 'src/services/ux.service';
 import { BaseProfileComponent } from '../BaseProfileComponent';
 
 @Component({
-  selector: 'app-profile-measurements',
-  templateUrl: './profile-measurements.component.html',
-  styleUrls: ['./profile-measurements.component.scss'],
+    selector: 'app-profile-measurements',
+    templateUrl: './profile-measurements.component.html',
+    styleUrls: ['./profile-measurements.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ProfileMeasurementsComponent
   extends BaseProfileComponent

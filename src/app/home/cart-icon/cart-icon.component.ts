@@ -1,11 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { JobService } from 'src/services/job.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-cart-icon',
-  templateUrl: './cart-icon.component.html',
-  styleUrls: ['./cart-icon.component.scss'],
+    selector: 'app-cart-icon',
+    templateUrl: './cart-icon.component.html',
+    styleUrls: ['./cart-icon.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CartIconComponent {
   cartCount = 0;

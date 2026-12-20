@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Company } from 'src/models/Company';
@@ -6,9 +6,11 @@ import { ShopService } from 'src/services/shop.service';
 import { UserService } from 'src/services/user.service';
 
 @Component({
-  selector: 'app-my-shop',
-  templateUrl: './my-shop.component.html',
-  styleUrls: ['./my-shop.component.scss']
+    selector: 'app-my-shop',
+    templateUrl: './my-shop.component.html',
+    styleUrls: ['./my-shop.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class MyShopComponent {
   shopId = ''

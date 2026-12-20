@@ -1,0 +1,32 @@
+/* Tailwind v4 entry - runs alongside Bootstrap while the migration happens. */
+@layer theme, base, components, utilities;
+
+/* Preflight is intentionally omitted while Bootstrap still owns the base. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --font-sans: "Mulish", ui-sans-serif, system-ui, sans-serif;
+
+  /* Admin workspace (docs/admin-ui-patterns.md) */
+  --color-admin-accent: #e6b505;
+  --color-admin-accent-hover: #d1a304;
+  --color-admin-accent-soft: #fdf6e0;
+  --color-admin-accent-ink: #1a1a1a;
+  --color-admin-ink: #16181d;
+  --color-admin-text: #2b2f36;
+  --color-admin-muted: #6b7280;
+  --color-admin-bg: #f6f7f9;
+  --color-admin-surface: #ffffff;
+  --color-admin-border: #e5e7eb;
+  --color-admin-border-strong: #d1d5db;
+
+  /* Storefront */
+  --color-brand-primary: #081830;
+  --color-brand-accent: #e6b505;
+  --color-brand-cloud: #ecf0f1;
+  --color-brand-black: #2f3640;
+
+  --radius-admin: 10px;
+  --radius-admin-sm: 6px;
+}

@@ -1,11 +1,13 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Constants } from 'src/constants/Constants';
 import { IMeasurement } from 'src/models/measurement.model';
 
 @Component({
-  selector: 'app-admin-measurements',
-  templateUrl: './admin-measurements.component.html',
-  styleUrls: ['./admin-measurements.component.scss'],
+    selector: 'app-admin-measurements',
+    templateUrl: './admin-measurements.component.html',
+    styleUrls: ['./admin-measurements.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminMeasurementsComponent {
   @Input() measurements: IMeasurement[] = [];

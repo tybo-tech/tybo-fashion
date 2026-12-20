@@ -1,9 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-admin-qty',
-  templateUrl: './admin-qty.component.html',
-  styleUrls: ['./admin-qty.component.scss'],
+    selector: 'app-admin-qty',
+    templateUrl: './admin-qty.component.html',
+    styleUrls: ['./admin-qty.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminQtyComponent implements OnInit {
   @Input() qty: number = 1;

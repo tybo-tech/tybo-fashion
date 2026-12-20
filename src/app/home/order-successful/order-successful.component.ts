@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Constants } from 'src/constants/Constants';
 import { Job } from 'src/models/job.model';
@@ -9,9 +9,11 @@ import { JobService } from 'src/services/job.service';
 import { UserService } from 'src/services/user.service';
 
 @Component({
-  selector: 'app-order-successful',
-  templateUrl: './order-successful.component.html',
-  styleUrls: ['./order-successful.component.scss'],
+    selector: 'app-order-successful',
+    templateUrl: './order-successful.component.html',
+    styleUrls: ['./order-successful.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class OrderSuccessfulComponent {
   order?: Job;

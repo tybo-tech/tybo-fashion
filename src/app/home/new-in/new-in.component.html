@@ -1,8 +1,11 @@
-<div class="grid-4 fade-in" *ngIf="products">
-  <app-product-card class="w-100 d-block"
-    *ngFor="let product of products"
-    [companySlug]="product.CompanyId"
-    [product]="product"
-  ></app-product-card>
-</div>
+@if (products) {
+  <div class="grid-4 fade-in">
+    @for (product of products; track product) {
+      <app-product-card class="w-100 d-block"
+        [companySlug]="product.CompanyId"
+        [product]="product"
+      ></app-product-card>
+    }
+  </div>
+}
 <app-see-more [url]="showMoreUrl" />

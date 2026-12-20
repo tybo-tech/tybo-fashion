@@ -1,13 +1,15 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { JobItem } from 'src/models/job-item.model';
 import { Job } from 'src/models/job.model';
 import { User } from 'src/models/user.model';
 
 @Component({
-  selector: 'app-job-items',
-  templateUrl: './job-items.component.html',
-  styleUrls: ['./job-items.component.scss'],
+    selector: 'app-job-items',
+    templateUrl: './job-items.component.html',
+    styleUrls: ['./job-items.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class JobItemsComponent implements OnInit {
   @Input() job?: Job;

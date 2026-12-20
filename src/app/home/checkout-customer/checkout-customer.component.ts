@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { PROVINCES } from 'src/constants/Constants';
 import { Job } from 'src/models/job.model';
@@ -9,9 +9,11 @@ import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-checkout-customer',
-  templateUrl: './checkout-customer.component.html',
-  styleUrls: ['./checkout-customer.component.scss'],
+    selector: 'app-checkout-customer',
+    templateUrl: './checkout-customer.component.html',
+    styleUrls: ['./checkout-customer.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CheckoutCustomerComponent {
   job?: Job;

@@ -1,12 +1,14 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { User } from 'src/models/user.model';
 import { UX_MODALS } from 'src/models/ux.model';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-profile-nav',
-  templateUrl: './profile-nav.component.html',
-  styleUrls: ['./profile-nav.component.scss'],
+    selector: 'app-profile-nav',
+    templateUrl: './profile-nav.component.html',
+    styleUrls: ['./profile-nav.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ProfileNavComponent {
   @Input({ required: true }) user!: User;

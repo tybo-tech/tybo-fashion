@@ -17,31 +17,40 @@
   </header>
 
   <div class="container occ-body">
-    <div class="occ-grid" *ngIf="occasions.length">
-      <a
-        class="occ-card"
-        *ngFor="let occasion of occasions"
-        [routerLink]="['/home/occasions', occasion.Slug]"
-      >
-        <span class="occ-card__media">
-          <img
-            [src]="occasion.ImageUrl"
-            [alt]="occasion.Name"
-            loading="lazy"
-            (error)="onImageError($event)"
-          />
-        </span>
-        <span class="occ-card__name">{{ occasion.Name }}</span>
-        <span class="occ-card__count" *ngIf="occasion.Count">
-          {{ occasion.Count }} {{ occasion.Count === 1 ? 'piece' : 'pieces' }}
-        </span>
-      </a>
-    </div>
+    @if (occasions.length) {
+      <div class="occ-grid">
+        @for (occasion of occasions; track occasion) {
+          <a
+            class="occ-card"
+            [routerLink]="['/home/occasions', occasion.Slug]"
+            >
+            <span class="occ-card__media">
+              <img
+                [src]="occasion.ImageUrl"
+                [alt]="occasion.Name"
+                loading="lazy"
+                (error)="onImageError($event)"
+                />
+            </span>
+            <span class="occ-card__name">{{ occasion.Name }}</span>
+            @if (occasion.Count) {
+              <span class="occ-card__count">
+                {{ occasion.Count }} {{ occasion.Count === 1 ? 'piece' : 'pieces' }}
+              </span>
+            }
+          </a>
+        }
+      </div>
+    }
 
-    <p class="occ-empty" *ngIf="loading">Loading occasions…</p>
-    <p class="occ-empty" *ngIf="!loading && !occasions.length">
-      Occasions are coming soon. In the meantime, explore our designers.
-    </p>
+    @if (loading) {
+      <p class="occ-empty">Loading occasions…</p>
+    }
+    @if (!loading && !occasions.length) {
+      <p class="occ-empty">
+        Occasions are coming soon. In the meantime, explore our designers.
+      </p>
+    }
   </div>
 </main>
 

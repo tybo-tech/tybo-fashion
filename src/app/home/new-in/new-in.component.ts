@@ -1,11 +1,13 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Product } from 'src/models/Product';
 import { ProductService } from 'src/services/product.service';
 
 @Component({
-  selector: 'app-new-in',
-  templateUrl: './new-in.component.html',
-  styleUrls: ['./new-in.component.scss'],
+    selector: 'app-new-in',
+    templateUrl: './new-in.component.html',
+    styleUrls: ['./new-in.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class NewInComponent implements OnInit {
   @Input({ required: true }) limit!: number;

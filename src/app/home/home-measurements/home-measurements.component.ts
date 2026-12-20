@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Constants } from 'src/constants/Constants';
 import { IMeasurement } from 'src/models/measurement.model';
 import { OtherInfo } from 'src/models/other-info.model';
@@ -8,9 +8,11 @@ import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-home-measurements',
-  templateUrl: './home-measurements.component.html',
-  styleUrls: ['./home-measurements.component.scss'],
+    selector: 'app-home-measurements',
+    templateUrl: './home-measurements.component.html',
+    styleUrls: ['./home-measurements.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class HomeMeasurementsComponent implements OnInit {
   handleUnitSelection(unit: IKeyValue) {

@@ -1,12 +1,14 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Constants } from 'src/constants/Constants';
 import { Product } from 'src/models/Product';
 import { IMeasurement } from 'src/models/measurement.model';
 
 @Component({
-  selector: 'app-product-measurements',
-  templateUrl: './product-measurements.component.html',
-  styleUrls: ['./product-measurements.component.scss'],
+    selector: 'app-product-measurements',
+    templateUrl: './product-measurements.component.html',
+    styleUrls: ['./product-measurements.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ProductMeasurementsComponent implements OnInit {
   @Input() product?: Product;

@@ -1,11 +1,13 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Product } from 'src/models/Product';
 import { IMeasurement } from 'src/models/measurement.model';
 
 @Component({
-  selector: 'app-select-size',
-  templateUrl: './select-size.component.html',
-  styleUrls: ['./select-size.component.scss'],
+    selector: 'app-select-size',
+    templateUrl: './select-size.component.html',
+    styleUrls: ['./select-size.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SelectSizeComponent {
   @Input() product?: Product;

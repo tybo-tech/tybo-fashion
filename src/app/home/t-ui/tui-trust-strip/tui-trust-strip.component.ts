@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 /**
  * Trust strip for the shopper homepage.
@@ -7,9 +7,11 @@ import { Component } from '@angular/core';
  * ready-to-wear + made-to-order, PayFast checkout, direct designer contact).
  */
 @Component({
-  selector: 'app-tui-trust-strip',
-  templateUrl: './tui-trust-strip.component.html',
-  styleUrls: ['./tui-trust-strip.component.scss'],
+    selector: 'app-tui-trust-strip',
+    templateUrl: './tui-trust-strip.component.html',
+    styleUrls: ['./tui-trust-strip.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TuiTrustStripComponent {
   points = [

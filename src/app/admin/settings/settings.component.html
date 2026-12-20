@@ -1,24 +1,17 @@
-<div class="mt-5 max-50" *ngIf="company && company.Metadata">
-  <nav aria-label="breadcrumb">
-    <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a routerLink="/store/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a></li>
-      <li class="breadcrumb-item active" aria-current="page">
-        <small> Settings </small>
-      </li>
-    </ol>
-  </nav>
-
-
-
-
-
-
-
-  <!-- Stats -->
-  <div class="mb-4">
-    <h2>Stats</h2>
-
+@if (company && company.Metadata) {
+  <div class="mt-5 max-50">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/store/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">
+          <small> Settings </small>
+        </li>
+      </ol>
+    </nav>
+    <!-- Stats -->
+    <div class="mb-4">
+      <h2>Stats</h2>
+    </div>
+    <button type="button" class="btn btn-success" (click)="save()">Save</button>
   </div>
-
-  <button type="button" class="btn btn-success" (click)="save()">Save</button>
-</div>
+}

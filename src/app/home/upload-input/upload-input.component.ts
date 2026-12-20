@@ -1,10 +1,12 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { UploadService } from 'src/services/upload.service';
 
 @Component({
-  selector: 'app-upload-input',
-  templateUrl: './upload-input.component.html',
-  styleUrls: ['./upload-input.component.scss'],
+    selector: 'app-upload-input',
+    templateUrl: './upload-input.component.html',
+    styleUrls: ['./upload-input.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class UploadInputComponent {
   closeModal($event: MouseEvent) {

@@ -16,23 +16,31 @@
   </header>
 
   <div class="container shops-body">
-    <div class="shops-grid" *ngIf="shops?.length">
-      <a class="shop" [routerLink]="['/', shop.Slug]" *ngFor="let shop of shops">
-        <img
-          [src]="shop.Dp || 'assets/images/placeholder.svg'"
-          [alt]="shop.Name"
-          loading="lazy"
-          (error)="onImageError($event)"
-        />
-        <h5 class="shop__name">{{ shop.Name }}</h5>
-        <span class="shop__link">Visit shop</span>
-      </a>
-    </div>
+    @if (shops?.length) {
+      <div class="shops-grid">
+        @for (shop of shops; track shop) {
+          <a class="shop" [routerLink]="['/', shop.Slug]">
+            <img
+              [src]="shop.Dp || 'assets/images/placeholder.svg'"
+              [alt]="shop.Name"
+              loading="lazy"
+              (error)="onImageError($event)"
+              />
+            <h5 class="shop__name">{{ shop.Name }}</h5>
+            <span class="shop__link">Visit shop</span>
+          </a>
+        }
+      </div>
+    }
 
-    <p class="shops-empty" *ngIf="!loaded">Loading designers…</p>
-    <p class="shops-empty" *ngIf="loaded && !shops?.length">
-      No designers are live just yet. Check back soon.
-    </p>
+    @if (!loaded) {
+      <p class="shops-empty">Loading designers…</p>
+    }
+    @if (loaded && !shops?.length) {
+      <p class="shops-empty">
+        No designers are live just yet. Check back soon.
+      </p>
+    }
   </div>
 </main>
 

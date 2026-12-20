@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Constants } from 'src/constants/Constants';
 import { JobItem } from 'src/models/job-item.model';
 import { initMeasurements } from 'src/models/measurement.model';
@@ -11,9 +11,11 @@ import { UserService } from 'src/services/user.service';
  * no modal chrome, no close-X assumptions). Emits `save` on submit.
  */
 @Component({
-  selector: 'app-job-item-form',
-  templateUrl: './job-item-form.component.html',
-  styleUrls: ['./job-item-form.component.scss'],
+    selector: 'app-job-item-form',
+    templateUrl: './job-item-form.component.html',
+    styleUrls: ['./job-item-form.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class JobItemFormComponent implements OnInit, OnDestroy {
   @Input() jobItem?: JobItem;

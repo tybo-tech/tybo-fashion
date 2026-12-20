@@ -1,15 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { User } from 'src/models/user.model';
-import { EmailService } from 'src/services/email.service';
-import { UserEmailHelper } from 'src/services/email.service.user.helper';
 import { UserService } from 'src/services/user.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-forgot-password',
-  templateUrl: './forgot-password.component.html',
-  styleUrls: ['./forgot-password.component.scss'],
+    selector: 'app-forgot-password',
+    templateUrl: './forgot-password.component.html',
+    styleUrls: ['./forgot-password.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ForgotPasswordComponent {
   returnTo = '';
@@ -19,8 +18,7 @@ export class ForgotPasswordComponent {
     private uxService: UxService,
     private userServcice: UserService,
     private route: ActivatedRoute,
-    private router: Router,
-    private emailService: EmailService
+    private router: Router
   ) {
     this.route.params.subscribe((params) => {
       this.returnTo = params['returnTo'] ?? '';
@@ -46,19 +44,13 @@ export class ForgotPasswordComponent {
       );
       return;
     }
-    this.userServcice.verifyEmail(this.email).subscribe((response) => {
-      if (response && response.UserToken) {
-        this.sendLink(response);
-      }
+    // The reset email is sent server-side; the response is always generic.
+    this.userServcice.requestPasswordReset(this.email).subscribe(() => {
       this.uxService.show_toast(
         'If the email address is registered, a password reset link will be sent to the email address, check your email',
         'Password reset link',
         ['bg-success', 'text-white']
       );
     });
-  }
-  sendLink(user: User) {
-    const helper = new UserEmailHelper(this.emailService, user);
-    helper.sendPasswordResetEmail();
   }
 }

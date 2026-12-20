@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { HomeProduct } from 'src/models/HomeFeed';
 import { ProductService } from 'src/services/product.service';
 
@@ -10,9 +10,11 @@ import { ProductService } from 'src/services/product.service';
  * latest eligible listings rather than whichever shop loaded last.
  */
 @Component({
-  selector: 'app-tui-new-in',
-  templateUrl: './tui-new-in.component.html',
-  styleUrls: ['./tui-new-in.component.scss'],
+    selector: 'app-tui-new-in',
+    templateUrl: './tui-new-in.component.html',
+    styleUrls: ['./tui-new-in.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TuiNewInComponent implements OnInit {
   @Input() count = 8;

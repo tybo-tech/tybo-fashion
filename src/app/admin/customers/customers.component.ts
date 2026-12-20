@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EMPTY, Subject, Subscription } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
@@ -7,9 +7,11 @@ import { CustomerService } from 'src/services/customer.service';
 import { UserService } from 'src/services/user.service';
 
 @Component({
-  selector: 'app-customers',
-  templateUrl: './customers.component.html',
-  styleUrls: ['./customers.component.scss'],
+    selector: 'app-customers',
+    templateUrl: './customers.component.html',
+    styleUrls: ['./customers.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CustomersComponent implements OnInit, OnDestroy {
   // Text currently shown in the search box (updates instantly as the user types)

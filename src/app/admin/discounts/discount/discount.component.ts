@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OtherInfoService } from 'src/services/other-info.service';
 import { UserService } from 'src/services/user.service';
@@ -20,9 +20,11 @@ import { ICollection } from 'src/models/Category';
 import { Category, CategoryService } from 'src/services/category.service';
 
 @Component({
-  selector: 'app-discount',
-  templateUrl: './discount.component.html',
-  styleUrls: ['./discount.component.scss'],
+    selector: 'app-discount',
+    templateUrl: './discount.component.html',
+    styleUrls: ['./discount.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class DiscountComponent {
   discountTypesOptions: ISelectDiscountType[] = discountTypesOptions;

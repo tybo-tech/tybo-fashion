@@ -1,10 +1,12 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Company } from 'src/models/Company';
 
 @Component({
-  selector: 'app-order-settings',
-  templateUrl: './order-settings.component.html',
-  styleUrls: ['./order-settings.component.scss'],
+    selector: 'app-order-settings',
+    templateUrl: './order-settings.component.html',
+    styleUrls: ['./order-settings.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class OrderSettingsComponent implements OnInit {
 

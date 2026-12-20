@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Company } from 'src/models/Company';
 import { IWorkGallery } from 'src/models/IWorkGallery';
@@ -8,9 +8,11 @@ import { ShopService } from 'src/services/shop.service';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-gallery-details',
-  templateUrl: './gallery-details.component.html',
-  styleUrls: ['./gallery-details.component.scss'],
+    selector: 'app-gallery-details',
+    templateUrl: './gallery-details.component.html',
+    styleUrls: ['./gallery-details.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class GalleryDetailsComponent {
   id = '';

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { User } from 'src/models/user.model';
 import { UX_MODALS } from 'src/models/ux.model';
@@ -7,9 +7,11 @@ import { UxService } from 'src/services/ux.service';
 import { BaseProfileComponent } from '../BaseProfileComponent';
 
 @Component({
-  selector: 'app-profile-password',
-  templateUrl: './profile-password.component.html',
-  styleUrls: ['./profile-password.component.scss'],
+    selector: 'app-profile-password',
+    templateUrl: './profile-password.component.html',
+    styleUrls: ['./profile-password.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ProfilePasswordComponent extends BaseProfileComponent {
 

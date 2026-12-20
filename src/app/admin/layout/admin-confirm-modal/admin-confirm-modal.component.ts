@@ -1,11 +1,13 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { UxModel } from 'src/models/ux.model';
 import { UxService } from 'src/services/ux.service';
 
 @Component({
-  selector: 'app-admin-confirm-modal',
-  templateUrl: './admin-confirm-modal.component.html',
+    selector: 'app-admin-confirm-modal',
+    templateUrl: './admin-confirm-modal.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminConfirmModalComponent implements OnDestroy {
   ux?: UxModel;

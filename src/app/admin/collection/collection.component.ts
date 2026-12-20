@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ICollection } from 'src/models/Category';
 import { OtherInfo } from 'src/models/other-info.model';
@@ -6,9 +6,11 @@ import { Product } from 'src/models/Product';
 import { OtherInfoService } from 'src/services/other-info.service';
 
 @Component({
-  selector: 'app-collection',
-  templateUrl: './collection.component.html',
-  styleUrls: ['./collection.component.scss']
+    selector: 'app-collection',
+    templateUrl: './collection.component.html',
+    styleUrls: ['./collection.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CollectionComponent {
   category?: OtherInfo<ICollection>;

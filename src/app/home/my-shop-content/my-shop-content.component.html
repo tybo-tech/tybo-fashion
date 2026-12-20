@@ -1,10 +1,12 @@
-<ng-container *ngIf="company">
+@if (company) {
   <app-image-slider [company]="company" />
-  <app-shop-featured *ngIf="company.PinnedProducts" [company]="company" />
+  @if (company.PinnedProducts) {
+    <app-shop-featured [company]="company" />
+  }
   <!-- <app-shop-cta [company]="company" /> -->
   <app-testimonials [company]="company" />
   <app-about-shop [company]="company" />
   <app-shop-stat [company]="company" />
   <app-shop-cta [company]="company" />
   <app-shop-contact [company]="company" />
-</ng-container>
+}

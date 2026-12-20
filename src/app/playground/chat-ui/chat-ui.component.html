@@ -19,7 +19,7 @@
           class="tab-pill flex-fill"
           [class.is-active]="activeTab === 'chats'"
           (click)="setTab('chats')"
-        >
+          >
           Chats
         </button>
         <button
@@ -27,22 +27,24 @@
           class="tab-pill flex-fill"
           [class.is-active]="activeTab === 'friends'"
           (click)="setTab('friends')"
-        >
+          >
           Friends
         </button>
       </div>
 
       <!-- Chat list -->
       <ul class="chat-list list-unstyled flex-grow-1">
-        <li *ngFor="let chat of chats">
-          <app-chat-card
-            [avatar]="chat.avatar"
-            [name]="chat.name"
-            [message]="chat.message"
-            [time]="chat.time"
-            [online]="chat.online"
-          ></app-chat-card>
-        </li>
+        @for (chat of chats; track chat) {
+          <li>
+            <app-chat-card
+              [avatar]="chat.avatar"
+              [name]="chat.name"
+              [message]="chat.message"
+              [time]="chat.time"
+              [online]="chat.online"
+            ></app-chat-card>
+          </li>
+        }
       </ul>
 
       <!-- Bottom nav -->

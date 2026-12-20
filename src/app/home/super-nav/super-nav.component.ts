@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-super-nav',
-  templateUrl: './super-nav.component.html',
-  styleUrls: ['./super-nav.component.scss'],
+    selector: 'app-super-nav',
+    templateUrl: './super-nav.component.html',
+    styleUrls: ['./super-nav.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SuperNavComponent {
   menu = [

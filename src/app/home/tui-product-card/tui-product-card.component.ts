@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Product } from 'src/models/Product';
 import { HomeProduct, toDeposit, toStockLabel } from 'src/models/HomeFeed';
 import { UserService } from 'src/services/user.service';
@@ -11,9 +11,11 @@ import { UserService } from 'src/services/user.service';
  * without each section re-implementing price/deposit/stock formatting.
  */
 @Component({
-  selector: 'app-tui-product-card',
-  templateUrl: './tui-product-card.component.html',
-  styleUrls: ['./tui-product-card.component.scss'],
+    selector: 'app-tui-product-card',
+    templateUrl: './tui-product-card.component.html',
+    styleUrls: ['./tui-product-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TuiProductCardComponent implements OnInit {
   @Input({ required: true }) product!: HomeProduct | Product;

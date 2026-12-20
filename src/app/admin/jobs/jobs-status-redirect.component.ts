@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 /**
@@ -8,8 +8,10 @@ import { ActivatedRoute, Router } from '@angular/router';
  * UUID matcher and the `/jobs/**` fallback handle it.
  */
 @Component({
-  selector: 'app-jobs-status-redirect',
-  template: '',
+    selector: 'app-jobs-status-redirect',
+    template: '',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class JobsStatusRedirectComponent implements OnInit {
   constructor(private route: ActivatedRoute, private router: Router) {}

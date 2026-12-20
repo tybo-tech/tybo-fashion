@@ -1,29 +1,34 @@
 <div class="menu-items">
-  <div class="menu-item" *ngFor="let item of menu">
-    <i [ngClass]="item.icon"></i>
-    <a
-      *ngIf="!item.children"
-      [routerLink]="item.link"
-      routerLinkActive="active"
-      >{{ item.name }}</a
-    >
-    
-    <a *ngIf="item.children"
-      >{{ item.name }}
-      <div
-        *ngIf="item.children"
-        class="sub-menu"
-        [ngClass]="{ show: item.show }"
-      >
-        <div class="menu-item" *ngFor="let child of item.children">
-          <i [ngClass]="child.icon"></i>
-          <a [routerLink]="child.link" routerLinkActive="active">{{
-            child.name
-          }}</a>
-        </div>
-      </div></a
-    >
-
-
-  </div>
-</div>
+  @for (item of menu; track item) {
+    <div class="menu-item">
+      <i [ngClass]="item.icon"></i>
+      @if (!item.children) {
+        <a
+          [routerLink]="item.link"
+          routerLinkActive="active"
+          >{{ item.name }}</a
+          >
+        }
+        @if (item.children) {
+          <a
+            >{{ item.name }}
+            @if (item.children) {
+              <div
+                class="sub-menu"
+                [ngClass]="{ show: item.show }"
+                >
+                @for (child of item.children; track child) {
+                  <div class="menu-item">
+                    <i [ngClass]="child.icon"></i>
+                    <a [routerLink]="child.link" routerLinkActive="active">{{
+                      child.name
+                    }}</a>
+                  </div>
+                }
+              </div>
+              }</a
+              >
+            }
+          </div>
+        }
+      </div>

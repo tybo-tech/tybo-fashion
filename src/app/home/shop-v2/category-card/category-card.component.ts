@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AddModalService } from 'src/services/add.modal.service';
 import { Category, CategoryService } from 'src/services/category.service';
@@ -8,12 +8,12 @@ import { FormsModule } from '@angular/forms';
 import { finalize, catchError, of } from 'rxjs';
 
 @Component({
-  selector: 'app-category-card',
-  templateUrl: './category-card.component.html',
-  styleUrls: ['./category-card.component.scss'],
-  standalone: true,
-  imports: [CommonModule, RouterModule,FormsModule],
-  providers: [AddModalService],
+    selector: 'app-category-card',
+    templateUrl: './category-card.component.html',
+    styleUrls: ['./category-card.component.scss'],
+    imports: [RouterModule, FormsModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    providers: [AddModalService]
 })
 export class CategoryCardComponent {
   @Input() category!: Category;
