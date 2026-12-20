@@ -15,6 +15,11 @@ $offset = isset($_GET['offset']) ? (int)$_GET['offset'] : 0; // Default to 0 if 
 $database = new Database();
 $db = $database->connect();
 
+if (!empty($isAdmin) && $isAdmin !== 'false' && $isAdmin !== '0') {
+    include_once '../_auth_guard.php';
+    require_api_user($db, $CompanyId, array('Admin', 'Staff'));
+}
+
 $service = new ProductQuery($db);
 
 $result = $service->getByCompany($CompanyId, $limit, $isAdmin, $offset);

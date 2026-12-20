@@ -58,6 +58,9 @@ if (!($db instanceof PDO)) {
     respond(array('error' => 'Service temporarily unavailable.'), 500);
 }
 
+include_once '../_auth_guard.php';
+require_api_user($db, $CompanyId, array('Admin', 'Staff'));
+
 $transaction = new JobItemTransaction($db, false);
 $added = 0;
 $failed = array();

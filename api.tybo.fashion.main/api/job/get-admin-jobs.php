@@ -91,6 +91,9 @@ if (!($db instanceof PDO)) {
   get_admin_jobs_respond(array('error' => 'Unable to load jobs.'), 500);
 }
 
+include_once '../_auth_guard.php';
+require_api_user($db, $CompanyId, array('Admin', 'Staff'));
+
 $job = new Job($db);
 $result = null;
 try {

@@ -8,6 +8,9 @@ $JobId =$_GET['JobId'];
 $database = new Database();
 $db = $database->connect();
 
+include_once '../_auth_guard.php';
+require_api_user($db, null, array('Admin', 'Staff'));
+
 $JobItem = new JobItem($db);
 
 $result = $JobItem->getByJobId(

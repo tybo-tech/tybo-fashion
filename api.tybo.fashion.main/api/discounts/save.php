@@ -10,6 +10,9 @@ if($data == null) {
 $database = new Database();
 $db = $database->connect();
 
+include_once '../_auth_guard.php';
+require_api_user($db, isset($data->CompanyId) ? $data->CompanyId : null, array('Admin'));
+
 $service = new Discounts($db);
 if (!empty($data->Createdate))
     $result = $service->Update($data);

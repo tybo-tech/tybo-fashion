@@ -1,5 +1,6 @@
 <?php
 require_once 'Company.php';
+require_once __DIR__ . '/../common/Auth.php';
 // require_once 'Product.php';
 
 class User
@@ -14,9 +15,10 @@ class User
     public function add(
         $model
     ) {
-        if ($this->getByEmail($model->Email) > 0) {
+        if ($this->getByEmail($model->Email) !== null) {
             return "user already exists";
         }
+        $model->Password = $this->passwordForStorage(isset($model->Password) ? $model->Password : '');
         $UserId = getUuid($this->conn);
         $UserToken = '';
         $query = "INSERT INTO user(
@@ -100,9 +102,10 @@ class User
      */
     public function registerDesigner($model)
     {
-        if ($this->getByEmail($model->Email) > 0) {
+        if ($this->getByEmail($model->Email) !== null) {
             return "user already exists";
         }
+        $model->Password = $this->passwordForStorage(isset($model->Password) ? $model->Password : '');
 
         $shopName = !empty($model->CompanyName) ? $model->CompanyName : $model->Name;
         $baseSlug = slugify($shopName);
@@ -232,6 +235,8 @@ class User
     public function Update(
         $model
     ) {
+        $model->Password = $this->passwordForUpdate($model);
+
         $query = "UPDATE
         user
     SET
@@ -251,7 +256,7 @@ class User
     CreateUserId = ?,
     ModifyUserId = ?,
     StatusId = ?,
-    UserToken = ?,
+    UserToken = COALESCE(?, UserToken),
     ReferralCode = ?,
     ParentReferralCode =?,
     AddressLine2=?,
@@ -287,7 +292,7 @@ class User
                         $model->CreateUserId,
                         $model->ModifyUserId,
                         $model->StatusId,
-                        $model->UserToken,
+                        isset($model->UserToken) ? $model->UserToken : null,
                         $model->ReferralCode,
                         $model->ParentReferralCode,
                         $model->AddressLine2,
@@ -395,7 +400,7 @@ class User
                 $company = new Company($this->conn);
                 $result['Company'] = $company->GetById($result['CompanyId']);
             }
-            return $result;
+            return Auth::sanitizeUser($result);
         }
     }
     public function draft_order($UserId)
@@ -412,7 +417,7 @@ class User
             $result = $stmt->fetch(PDO::FETCH_ASSOC);
             $result["Measurements"] = json_decode($result["Measurements"]);
             $result["Metadata"] = json_decode($result["Metadata"]);
-            return $result;
+            return Auth::sanitizeUser($result);
         }
     }
     public function getUsers($CompanyId, $UserType)
@@ -443,54 +448,58 @@ class User
     }
 
 
+    /** Public lookup - never returns credentials or reset tokens. */
     public function getByEmail($Email)
     {
-        $query = "SELECT * FROM user WHERE Email =?";
+        $user = $this->getRawByEmail($Email);
+        if (!$user) {
+            return null;
+        }
+        $user["Measurements"] = json_decode(isset($user["Measurements"]) ? $user["Measurements"] : '');
+        $user["Metadata"] = json_decode(isset($user["Metadata"]) ? $user["Metadata"] : '');
+        return Auth::sanitizeUser($user);
+    }
 
+    /** Internal only: raw row including the credential column. */
+    private function getRawByEmail($Email)
+    {
+        $query = "SELECT * FROM user WHERE Email = ? LIMIT 1";
         $stmt = $this->conn->prepare($query);
         $stmt->execute(array($Email));
-
-        if ($stmt->rowCount()) {
-            $user = $stmt->fetch(PDO::FETCH_ASSOC);
-            if ($user && !empty($user['UserId'])) {
-                $user["Measurements"] = json_decode($user["Measurements"]);
-                $user["Metadata"] = json_decode($user["Metadata"]);
-                $user["Password"] = null;
-                $user["UserToken"] = $this->generatePasswordResetKey($user['UserId']);
-            }
-            return $user;
-        }
-        return null;
+        return $stmt->rowCount() ? $stmt->fetch(PDO::FETCH_ASSOC) : null;
     }
-    function generatePasswordResetKey($UserId)
+
+    /** Minimal identity payload for password-reset mail (no credentials). */
+    public function getBasicByEmail($Email)
     {
-        $key = md5(uniqid($UserId, true));
-        $query = "UPDATE user SET UserToken = ? WHERE UserId = ?";
+        $query = "SELECT UserId, Name, Surname, Email FROM user WHERE Email = ? LIMIT 1";
         $stmt = $this->conn->prepare($query);
-        $stmt->execute(array($key, $UserId));
-        return $key;
+        $stmt->execute(array($Email));
+        return $stmt->rowCount() ? $stmt->fetch(PDO::FETCH_ASSOC) : null;
     }
     public function getUserByEmailandPassword($email, $password)
     {
-        $query = "SELECT  * FROM user WHERE Email =  ? AND BINARY Password = ?";
-
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute(array($email, $password));
-
-        if ($stmt->rowCount()) {
-            $company = new Company($this->conn);
-            $result = $stmt->fetch(PDO::FETCH_ASSOC);
-            if (!empty($result['CompanyId'])) {
-                $result['Company'] = $company->GetById($result['CompanyId']);
-            }
-            $result["Measurements"] = json_decode($result["Measurements"] ?? '');
-            $result["Metadata"] = json_decode($result["Metadata"] ?? '');
-            $result["Favorites"] = $this->my_favs($result);
-
-            return $result;
-        } else {
+        if ((string) $password === '') {
             return 'Invalid Request';
         }
+        $row = $this->getRawByEmail($email);
+        if (!$row || !Auth::verifyPassword($password, isset($row['Password']) ? $row['Password'] : '')) {
+            return 'Invalid Request';
+        }
+        // Legacy plaintext (or an outdated hash) is upgraded on successful login.
+        if (Auth::needsRehash($row['Password'])) {
+            $stmt = $this->conn->prepare("UPDATE user SET Password = ? WHERE UserId = ?");
+            $stmt->execute(array(Auth::hashPassword($password), $row['UserId']));
+        }
+        $company = new Company($this->conn);
+        if (!empty($row['CompanyId'])) {
+            $row['Company'] = $company->GetById($row['CompanyId']);
+        }
+        $row["Measurements"] = json_decode(isset($row["Measurements"]) ? $row["Measurements"] : '');
+        $row["Metadata"] = json_decode(isset($row["Metadata"]) ? $row["Metadata"] : '');
+        $row["Favorites"] = $this->my_favs($row);
+
+        return Auth::sanitizeUser($row);
     }
     function my_favs($user)
     {
@@ -504,36 +513,56 @@ class User
 
 
     /**
-     * Updates the user's password using the provided UserToken and resets UserToken.
-     * 
-     * @param string $UserToken The token used to identify the user.
-     * @param string $Password The new password to be hashed and stored.
-     * @return bool Returns true on success or false on failure.
+     * Consumes a single-use password-reset token and stores a hashed password.
      */
     public function UpdatePassword(string $UserToken, string $Password): array
     {
-        $response = array();
-        if (empty($UserToken) || empty($Password)) {
-            $response["message"] = "Invalid Request";
-            $response["isSuccess"] = false;
-            return $response;
-        }
+        return Auth::consumePasswordReset($this->conn, $UserToken, $Password);
+    }
 
-        // Hash the new password before storing
-        // $hashedPassword = password_hash($Password, PASSWORD_DEFAULT);
-        $hashedPassword = $Password;
-        $query = "UPDATE user SET Password = ?, UserToken = '' WHERE UserToken = ?";
-
-        try {
-            $stmt = $this->conn->prepare($query);
-            $response["isSuccess"] = $stmt->execute([$hashedPassword, $UserToken]);
-            $response["message"] = $response["isSuccess"] ? "Password updated successfully" : "Failed to update password";
-            return $response;
-        } catch (PDOException $e) {
-            $response["message"] = $e->getMessage();
-            $response["isSuccess"] = false;
-            return $response;
+    /** Authenticated profile password change: verifies the current password. */
+    public function UpdatePasswordWithOld(string $Email, string $OldPassword, string $NewPassword): array
+    {
+        $errors = Auth::passwordErrors($NewPassword);
+        if (!empty($errors)) {
+            return array('isSuccess' => false, 'message' => implode(' ', $errors));
         }
+        $row = $this->getRawByEmail($Email);
+        if (!$row || !Auth::verifyPassword($OldPassword, isset($row['Password']) ? $row['Password'] : '')) {
+            return array('isSuccess' => false, 'message' => 'Current password is incorrect.');
+        }
+        $stmt = $this->conn->prepare("UPDATE user SET Password = ?, ModifyDate = NOW() WHERE UserId = ?");
+        $ok = $stmt->execute(array(Auth::hashPassword($NewPassword), $row['UserId']));
+        return array(
+            'isSuccess' => (bool) $ok,
+            'message' => $ok ? 'Password updated successfully.' : 'Password could not be updated.',
+        );
+    }
+
+    private function passwordForStorage($password)
+    {
+        $password = (string) $password;
+        if ($password === '') {
+            return '';
+        }
+        return Auth::isHash($password) ? $password : Auth::hashPassword($password);
+    }
+
+    /**
+     * Whole-user saves (profile edits) must never wipe the credential:
+     * an empty incoming password keeps the stored one, a plaintext one is
+     * hashed, and an existing hash is kept as-is.
+     */
+    private function passwordForUpdate($model)
+    {
+        $new = isset($model->Password) ? (string) $model->Password : '';
+        if ($new !== '') {
+            return $this->passwordForStorage($new);
+        }
+        $stmt = $this->conn->prepare("SELECT Password FROM user WHERE UserId = ? LIMIT 1");
+        $stmt->execute(array($model->UserId));
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row ? (string) $row['Password'] : '';
     }
 
 

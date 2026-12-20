@@ -11,6 +11,9 @@ if ($isFeatured === null || $productId === null) {
 }
 $database = new Database();
 $db = $database->connect();
+
+include_once '../_auth_guard.php';
+require_api_user($db, null, array('Admin'));
 $Id = $database->getGuid($db);
 
 $service = new ProductMutation($db);

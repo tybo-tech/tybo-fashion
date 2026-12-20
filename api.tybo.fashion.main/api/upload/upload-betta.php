@@ -1,10 +1,16 @@
 <?php
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, PATCH, PUT, DELETE, OPTIONS');
-header('Access-Control-Allow-Headers: Origin, Content-Type, X-Auth-Token');
-
 include_once '../../config/Database.php';
 include_once '../../models/Images.php';
+include_once '../../common/Auth.php';
+
+$database = new Database();
+$db = $database->connect();
+if (!($db instanceof PDO)) {
+    echo json_encode(['error' => 'Service temporarily unavailable.']);
+    exit;
+}
+$authUser = Auth::requireUser($db);
+Auth::requireRole($authUser, array('Admin', 'Staff'));
 
 $allowed_extensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 $max_file_size = 10 * 1024 * 1024; // 10MB
@@ -44,8 +50,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             continue;
         }
 
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        $mime = finfo_file($finfo, $fileTmpName);
+        finfo_close($finfo);
+        if (!in_array($mime, ['image/jpeg', 'image/png', 'image/gif', 'image/webp'], true)) {
+            $responses[] = ['error' => "Invalid file content for file: $name"];
+            continue;
+        }
+
         // Create a unique file name
-        $uniqueId = uniqid('', true); // Generate a unique ID
+        $uniqueId = bin2hex(random_bytes(6)); // unguessable suffix
         $safeName = preg_replace('/[^a-zA-Z0-9_\-\.]/', '_', pathinfo($name, PATHINFO_FILENAME));
         $newFileName = $safeName . '_' . $uniqueId . '.' . $ext;
 

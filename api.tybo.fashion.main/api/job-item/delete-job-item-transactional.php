@@ -90,6 +90,9 @@ if (!($db instanceof PDO)) {
     respond(array('error' => 'Service temporarily unavailable.'), 500);
 }
 
+include_once '../_auth_guard.php';
+require_api_user($db, $CompanyId, array('Admin', 'Staff'));
+
 $transaction = new JobItemTransaction($db);
 list($status, $response) = $transaction->remove($CompanyId, $JobId, $JobItemId);
 respond($response, $status);

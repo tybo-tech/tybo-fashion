@@ -1,6 +1,7 @@
 <?php
 include_once '../../config/Database.php';
 include_once '../../models/Job.php';
+include_once '../../models/DocumentCounter.php';
 
 $data = json_decode(file_get_contents("php://input"));
 if(!$data) {
@@ -10,15 +11,19 @@ if(!$data) {
 $database = new Database();
 $db = $database->connect();
 
+include_once '../_auth_guard.php';
+require_api_user($db, $data->CompanyId, array('Admin', 'Staff'));
+
 $job = new Job($db);
 $JobId = $database->getGuid($db);
 
-$count = $job->CountCompanyOrders($data->CompanyId);
-$data->JobNo = 'JOB' . ($count + 1);
-if ($data->Metadata) {
-    // Set Invoice No
-    $data->Metadata->InvoiceNo = 'INV' . ($count + 1);
+// Atomic per-company number - never count + 1.
+$number = DocumentCounter::issue($db, $data->CompanyId);
+$data->JobNo = 'JOB' . $number;
+if (!isset($data->Metadata) || !is_object($data->Metadata)) {
+    $data->Metadata = new stdClass();
 }
+$data->Metadata->InvoiceNo = 'INV' . $number;
 
 
 $addedJob = $job->Create(

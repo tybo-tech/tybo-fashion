@@ -1,24 +1,31 @@
 <?php
-include_once 'headers.php';
-include_once '../../common/common.php';
+require_once __DIR__ . '/env.php';
+require_once __DIR__ . '/headers.php';
+require_once __DIR__ . '/../common/common.php';
 
 class Database
 {
-  private $isLocal = false;
   public function connect()
   {
     $conn = null;
     try {
-      if ($this->isLocal) {
-        $conn = new PDO('mysql:host=localhost;dbname=tybocoza_editor', 'root', '');
-      } else {
-        $conn = new PDO('mysql:host=mysql;dbname=tybo_fashion', 'docker', 'docker');
-        // $conn = new PDO('mysql:host=localhost:3306;dbname=tybofash_main', 'tybofash_main', 'Tybo4Fashion!');
-      }
+      // Credentials come from the environment (.env locally). Never hardcode.
+      $host = Env::get('DB_HOST', 'mysql');
+      $port = Env::get('DB_PORT', '3306');
+      $name = Env::get('DB_NAME', 'tybo_fashion');
+      $user = Env::get('DB_USER', 'docker');
+      $pass = Env::get('DB_PASS', 'docker');
+
+      $conn = new PDO(
+        "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",
+        $user,
+        $pass
+      );
 
       $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (PDOException $e) {
-      echo json_encode($e->getMessage());
+      // Never leak connection details to the client.
+      error_log('Database connection failed: ' . $e->getMessage());
     }
     return $conn;
   }

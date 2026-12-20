@@ -12,6 +12,11 @@ $companyId = $_GET['companyId'];
 $database = new Database();
 $db = $database->connect();
 
+if (!empty($isAdmin) && $isAdmin !== 'false' && $isAdmin !== '0') {
+    include_once '../_auth_guard.php';
+    require_api_user($db, $companyId, array('Admin', 'Staff'));
+}
+
 $service = new CompanyCategory($db);
 $result = $service->getCategoriesByCompanyAndParent(
     $companyId,

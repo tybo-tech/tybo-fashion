@@ -46,6 +46,9 @@ if (!$existing) {
     respond(array('error' => 'Garment not found.'), 404);
 }
 
+include_once '../_auth_guard.php';
+require_api_user($db, $existing['CompanyId'], array('Admin', 'Staff'));
+
 $transaction = new JobItemTransaction($db);
 list($status, $response) = $transaction->remove(
     trim((string) $existing['CompanyId']),

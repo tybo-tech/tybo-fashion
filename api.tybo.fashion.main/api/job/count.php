@@ -1,17 +1,13 @@
 <?php
 include_once '../../config/Database.php';
-include_once '../../models/Job.php';
+include_once '../../models/DocumentCounter.php';
 
-$data = json_decode(file_get_contents("php://input"));
-
-$CompanyId = $_GET['CompanyId'];
-
+$CompanyId = isset($_GET['CompanyId']) ? $_GET['CompanyId'] : '';
 
 $database = new Database();
 $db = $database->connect();
 
-$job = new Job($db);
-
-$result = $job->CountCompanyOrders($CompanyId);
+// Last issued JOB/INV number. Callers display the next one as value + 1.
+$result = DocumentCounter::lastIssued($db, $CompanyId);
 
 echo json_encode($result);

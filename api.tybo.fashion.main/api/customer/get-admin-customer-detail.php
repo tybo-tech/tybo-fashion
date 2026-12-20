@@ -49,6 +49,9 @@ if (!($db instanceof PDO)) {
   get_admin_customer_detail_respond(array('error' => 'Unable to load customer.'), 500);
 }
 
+include_once '../_auth_guard.php';
+require_api_user($db, $CompanyId, array('Admin', 'Staff'));
+
 $customer = new Customer($db);
 $result = null;
 try {
