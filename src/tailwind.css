@@ -1,32 +1,120 @@
-/* Tailwind v4 entry - runs alongside Bootstrap while the migration happens. */
+/* ============================================================================
+   Tailwind v4 entry point
+   ----------------------------------------------------------------------------
+   THEME - this is the single place to tweak colours, radius, shadows or fonts.
+   Change a value in `:root` (or a scoped block) and every utility updates.
+
+   How v4 handles variables:
+   - `@theme` entries become CSS custom properties on :root AND generate
+     utilities, namespaced by their name:
+       --color-accent  -> bg-accent, text-accent, border-accent ...
+       --font-sans     -> font-sans
+       --radius-card   -> rounded-card
+       --shadow-card   -> shadow-card
+   - `@theme inline` makes utilities compile to `var(--token)` instead of the
+     literal value, so overriding the variable at runtime (a scope, or a
+     `.dark` class) re-themes everything without new utilities.
+   - Plain `:root` variables are runtime values with no utilities - good for
+     semantic aliases that a scope can override.
+
+   During the Bootstrap migration Tailwind utilities are emitted as
+   !important so they win over Bootstrap's own !important utilities. Remove
+   the `important` flag once Bootstrap's CSS is gone.
+   ============================================================================ */
+
 @layer theme, base, components, utilities;
 
 /* Preflight is intentionally omitted while Bootstrap still owns the base. */
 @import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import "tailwindcss/utilities.css" layer(utilities) important;
 
-@theme {
+/* Enables `dark:` utilities when a `.dark` class is present. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   1. Semantic values (runtime) - tweak the palette here.
+   Naming avoids Bootstrap utility class names that are still loaded
+   (e.g. `subtle` instead of `muted`, `status-*` instead of `success`).
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #ecf0f1;
+
+  /* Text */
+  --ink: #16181d;
+  --foreground: #2b2f36;
+  --subtle: #6b7280;
+  --on-brand: #ffffff;
+  --on-accent: #1a1a1a;
+
+  /* Brand */
+  --brand: #081830;
+  --brand-hover: #0d2447;
+  --accent: #e6b505;
+  --accent-hover: #d1a304;
+  --accent-soft: #fdf6e0;
+
+  /* Lines */
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+
+  /* Feedback */
+  --status-success: #198754;
+  --status-warning: #ffc107;
+  --status-danger: #dc3545;
+  --status-info: #0dcaf0;
+}
+
+/* Admin workspace scope - same tokens, different surface.
+   Any utility inside inherits these overrides. */
+.admin-workspace {
+  --background: #f6f7f9;
+}
+
+/* Dark mode is opt-in: add `class="dark"` and override the same variables.
+.dark {
+  --background: #0b0d12;
+  --surface: #12151c;
+  ...
+} */
+
+/* ---------------------------------------------------------------------------
+   2. Map the semantic values into Tailwind's namespaces.
+   `inline` is what makes the runtime overrides above work.
+   --------------------------------------------------------------------------- */
+@theme inline {
   --font-sans: "Mulish", ui-sans-serif, system-ui, sans-serif;
 
-  /* Admin workspace (docs/admin-ui-patterns.md) */
-  --color-admin-accent: #e6b505;
-  --color-admin-accent-hover: #d1a304;
-  --color-admin-accent-soft: #fdf6e0;
-  --color-admin-accent-ink: #1a1a1a;
-  --color-admin-ink: #16181d;
-  --color-admin-text: #2b2f36;
-  --color-admin-muted: #6b7280;
-  --color-admin-bg: #f6f7f9;
-  --color-admin-surface: #ffffff;
-  --color-admin-border: #e5e7eb;
-  --color-admin-border-strong: #d1d5db;
+  /* Colors */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-foreground: var(--foreground);
+  --color-subtle: var(--subtle);
+  --color-on-brand: var(--on-brand);
+  --color-on-accent: var(--on-accent);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-danger: var(--status-danger);
+  --color-status-info: var(--status-info);
 
-  /* Storefront */
-  --color-brand-primary: #081830;
-  --color-brand-accent: #e6b505;
-  --color-brand-cloud: #ecf0f1;
-  --color-brand-black: #2f3640;
+  /* Shape */
+  --radius-card: 10px;
+  --radius-control: 6px;
 
-  --radius-admin: 10px;
-  --radius-admin-sm: 6px;
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-panel: 0 12px 32px rgb(16 24 40 / 0.12);
 }

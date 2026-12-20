@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   isAdminHome,
@@ -14,6 +14,7 @@ import {
 })
 export class AdminBottomNavComponent {
   @Input() currentUrl = '';
+  @Output() menuClick = new EventEmitter<void>();
 
   constructor(private router: Router) {}
 

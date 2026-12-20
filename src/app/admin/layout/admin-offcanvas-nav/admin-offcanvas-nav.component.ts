@@ -1,6 +1,5 @@
 import {
   Component,
-  ElementRef,
   EventEmitter,
   Input,
   OnDestroy,
@@ -11,16 +10,6 @@ import { NavigationEnd, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Company } from 'src/models/Company';
 import { IMenuGroup } from '../menu.model';
-
-declare global {
-  interface Window {
-    bootstrap?: {
-      Offcanvas: {
-        getInstance(el: HTMLElement): { hide(): void } | null;
-      };
-    };
-  }
-}
 
 @Component({
     selector: 'app-admin-offcanvas-nav',
@@ -33,25 +22,18 @@ export class AdminOffcanvasNavComponent implements OnDestroy {
   @Input() company?: Company;
   @Input() currentUrl = '';
   @Output() logout = new EventEmitter<void>();
+  @Output() close = new EventEmitter<void>();
 
   private navSub?: Subscription;
 
-  constructor(private router: Router, private el: ElementRef<HTMLElement>) {
+  constructor(private router: Router) {
     this.navSub = this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) this.closeOffcanvas();
+      if (event instanceof NavigationEnd) this.close.emit();
     });
   }
 
   get storeUrl(): string {
     return '/' + (this.company?.Slug || this.company?.CompanyId);
-  }
-
-  closeOffcanvas() {
-    const el = this.el.nativeElement;
-    if (window.bootstrap) {
-      const instance = window.bootstrap.Offcanvas.getInstance(el);
-      if (instance) instance.hide();
-    }
   }
 
   ngOnDestroy(): void {

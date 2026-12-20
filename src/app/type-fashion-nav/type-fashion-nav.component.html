@@ -11,12 +11,12 @@
     </a>
 
     <!-- Mobile Toggle -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+    <button class="navbar-toggler" type="button" (click)="isNavOpen = !isNavOpen" [attr.aria-expanded]="isNavOpen">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <!-- Nav Links -->
-    <div class="collapse navbar-collapse" id="mainNavbar">
+    <div class="collapse navbar-collapse" id="mainNavbar" [class.show]="isNavOpen">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item"><a class="nav-link" routerLink="/">Home</a></li>
         <li class="nav-item"><a class="nav-link" routerLink="/designers">Explore Designers</a></li>
@@ -43,8 +43,8 @@
             </a>
           </li>
           <!-- Profile Dropdown -->
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle text-capitalize" href="#" role="button" data-bs-toggle="dropdown">
+          <li class="nav-item dropdown" appDropdown>
+            <a class="nav-link dropdown-toggle text-capitalize" href="#" role="button" appDropdownToggle>
               <i class="bi bi-person-circle me-1"></i> {{ user.Name }}
             </a>
             <ul class="dropdown-menu dropdown-menu-end">

@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { DropdownDirective } from 'src/app/shared/ui/dropdown.directive';
 import { CommonModule } from '@angular/common';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { JobsComponent } from './jobs/jobs.component';
@@ -194,6 +195,7 @@ import { SearchInputComponent } from '../shared/search-input/search-input.compon
   ],
   imports: [
     CommonModule,
+    DropdownDirective,
     AdminRoutingModule,
     FormsModule,
     ReactiveFormsModule,

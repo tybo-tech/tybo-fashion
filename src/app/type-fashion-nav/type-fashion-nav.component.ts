@@ -9,6 +9,7 @@ import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from 
     standalone: false
 })
 export class TypeFashionNavComponent {
+  isNavOpen = false;
   @Input() user: any = null;
   @Input() company: any = null;
   @Input() slug: string = '';

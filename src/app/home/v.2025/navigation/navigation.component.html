@@ -20,8 +20,8 @@
               <a class="nav-link" [href]="item.path">{{item.title}}</a>
             </li>
           } @else {
-            <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" id="{{item.title}}Dropdown" role="button" data-bs-toggle="dropdown">
+            <li class="nav-item dropdown" appDropdown>
+              <a class="nav-link dropdown-toggle" href="#" id="{{item.title}}Dropdown" role="button" appDropdownToggle>
                 {{item.title}}
               </a>
               <ul class="dropdown-menu">

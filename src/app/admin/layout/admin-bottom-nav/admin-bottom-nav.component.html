@@ -9,7 +9,7 @@
     <button type="button" class="nav-item-btn" [class.active]="isBottomActive('customers')" (click)="goBottom('customers')">
       <span class="active-pill"><i class="bi bi-people"></i><span>Customers</span></span>
     </button>
-    <button type="button" class="nav-item-btn" data-bs-toggle="offcanvas" data-bs-target="#adminOffcanvas" aria-controls="adminOffcanvas">
+    <button type="button" class="nav-item-btn" (click)="menuClick.emit()" aria-controls="adminOffcanvas">
       <span class="active-pill"><i class="bi bi-list"></i><span>More</span></span>
     </button>
   </div>

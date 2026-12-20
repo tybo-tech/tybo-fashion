@@ -129,11 +129,11 @@
                   </div>
                   <!-- Quick Actions -->
                   <div class="product-actions" (click)="$event.stopPropagation()">
-                    <div class="actions-dropdown">
+                    <div class="actions-dropdown" appDropdown>
                       <button
                         class="actions-trigger"
                         [id]="'dropdown-' + product.Id"
-                        data-bs-toggle="dropdown"
+                        appDropdownToggle
                         aria-expanded="false"
                         >
                         <i class="bi bi-three-dots-vertical"></i>

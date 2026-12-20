@@ -1,9 +1,8 @@
 @if (images.length) {
   <div
-    id="tyboSlider"
     class="carousel slide"
-    data-bs-ride="carousel"
-    data-bs-interval="4000"
+    appCarousel
+    [interval]="4000"
     >
     <div class="carousel-inner">
       @for (item of images; track item; let i = $index) {
@@ -19,7 +18,6 @@
       <button
         class="carousel-control-prev"
         type="button"
-        data-bs-target="#tyboSlider"
         data-bs-slide="prev"
         >
         <span class="carousel-control-prev-icon" aria-hidden="true">
@@ -32,7 +30,6 @@
       <button
         class="carousel-control-next"
         type="button"
-        data-bs-target="#tyboSlider"
         data-bs-slide="next"
         >
         <span class="carousel-control-next-icon" aria-hidden="true">

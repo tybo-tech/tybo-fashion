@@ -12,6 +12,7 @@ import { IMenu, IMenuGroup } from '../layout/menu.model';
     standalone: false
 })
 export class AdminComponent implements OnInit, OnDestroy {
+  isMobileMenuOpen = false;
   menu: IMenuGroup[] = [
     {
       name: 'Overview',

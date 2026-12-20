@@ -9,8 +9,8 @@
           }
           <span class="small fw-semibold">{{ comment.userDisplayName }}</span>
           <span class="small text-muted ms-auto">{{ comment.date }}</span>
-          <div class="dropdown">
-            <button class="btn btn-sm btn-light border py-1 px-2" type="button" data-bs-toggle="dropdown" aria-label="Comment actions"><i class="bi bi-three-dots"></i></button>
+          <div class="dropdown" appDropdown>
+            <button class="btn btn-sm btn-light border py-1 px-2" type="button" appDropdownToggle aria-label="Comment actions"><i class="bi bi-three-dots"></i></button>
             <ul class="dropdown-menu dropdown-menu-end">
               <li><button class="dropdown-item small" (click)="editComment(comment)">Edit</button></li>
               <li><button class="dropdown-item small text-danger" (click)="deleteComment(comment)">Delete</button></li>

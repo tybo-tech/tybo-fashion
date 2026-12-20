@@ -1,4 +1,6 @@
 import { NgModule } from '@angular/core';
+import { DropdownDirective } from 'src/app/shared/ui/dropdown.directive';
+import { CarouselDirective } from 'src/app/shared/ui/carousel.directive';
 import { CommonModule } from '@angular/common';
 import { NavComponent } from './home-shared/nav/nav.component';
 import { LogoComponent } from './home-shared/nav/logo/logo.component';
@@ -274,6 +276,8 @@ import { NavigationComponent } from './v.2025/navigation/navigation.component';
   ],
   imports: [
     CommonModule,
+    DropdownDirective,
+    CarouselDirective,
     HomeRoutingModule,
     ReactiveFormsModule,
     FormsModule,

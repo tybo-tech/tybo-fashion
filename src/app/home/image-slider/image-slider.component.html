@@ -1,9 +1,8 @@
 @if (company && company.Metadata && company.Metadata.Slides?.length) {
   <div
-    id="tyboSlider"
     class="carousel slide"
-    data-bs-ride="carousel"
-    data-bs-interval="2000"
+    appCarousel
+    [interval]="2000"
     >
     <div class="carousel-inner">
       @for (item of company.Metadata.Slides; track item; let i = $index) {
@@ -20,7 +19,6 @@
       <button
         class="carousel-control-prev"
         type="button"
-        data-bs-target="#tyboSlider"
         data-bs-slide="prev"
         >
         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -31,7 +29,6 @@
       <button
         class="carousel-control-next"
         type="button"
-        data-bs-target="#tyboSlider"
         data-bs-slide="next"
         >
         <span class="carousel-control-next-icon" aria-hidden="true"></span>

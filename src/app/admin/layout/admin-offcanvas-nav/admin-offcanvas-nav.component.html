@@ -1,14 +1,16 @@
-<div class="offcanvas-header border-bottom">
-  <h6 id="adminOffcanvasLabel" class="mb-0 d-flex align-items-center gap-2">
-    <span class="d-inline-flex align-items-center justify-content-center rounded-2 text-white icon-28 bg-admin-primary"><i class="bi bi-shop"></i></span>
+<div class="flex items-center justify-between border-b border-border px-4 py-3">
+  <h6 id="adminOffcanvasLabel" class="m-0 flex items-center gap-2 text-sm font-semibold text-ink">
+    <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-accent text-on-accent"><i class="bi bi-shop"></i></span>
     {{ company?.Name }}
   </h6>
-  <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  <button type="button" class="flex h-9 w-9 items-center justify-center rounded-md text-subtle hover:bg-background" (click)="close.emit()" aria-label="Close">
+    <i class="bi bi-x-lg"></i>
+  </button>
 </div>
-<div class="offcanvas-body p-3">
+<div class="flex-1 overflow-y-auto p-3">
   <app-admin-nav-list [menu]="menu" [currentUrl]="currentUrl"></app-admin-nav-list>
-  <a class="btn btn-sm btn-outline-secondary w-100 mb-2 d-flex align-items-center justify-content-center gap-1" [href]="storeUrl">
+  <a class="mb-2 flex w-full items-center justify-center gap-1 rounded-md border border-border-strong px-3 py-2 text-sm font-medium text-admin-text hover:bg-background" [href]="storeUrl">
     <i class="bi bi-shop"></i> View Store
   </a>
-  <button class="btn btn-sm btn-outline-danger w-100" (click)="logout.emit()">Logout</button>
+  <button class="w-full rounded-md border border-red-200 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50" (click)="logout.emit()">Logout</button>
 </div>
