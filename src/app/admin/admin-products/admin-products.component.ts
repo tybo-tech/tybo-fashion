@@ -10,7 +10,6 @@ import { UserService } from 'src/services/user.service';
 @Component({
     selector: 'app-admin-products',
     templateUrl: './admin-products.component.html',
-    styleUrls: ['./admin-products.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

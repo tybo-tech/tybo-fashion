@@ -19,214 +19,202 @@
   ></app-hero-header>
 }
 
-<section class="modern-admin-container">
-  <!-- Header Section -->
-  <div class="admin-header">
-    <div class="header-content">
-      <div class="header-info">
-        <h1 class="header-title">
-          <i class="bi bi-box-seam me-3"></i>
-          Products Management
-        </h1>
-        <p class="header-subtitle">Manage your product catalog with ease</p>
-      </div>
-      <div class="header-actions">
-        <button class="btn btn-filter">
-          <i class="bi bi-funnel me-2"></i>
-          Filter
-        </button>
-        <a routerLink="/store/admin/product/add" class="btn btn-add-product">
-          <i class="bi bi-plus-lg me-2"></i>
-          Add Product
-        </a>
-      </div>
+<section class="w-full">
+  <!-- Header -->
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="m-0 flex items-center text-xl font-semibold text-ink">
+        <i class="bi bi-box-seam mr-3 text-accent"></i>
+        Products Management
+      </h1>
+      <p class="mt-1 mb-0 text-sm text-subtle">Manage your product catalog with ease</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button class="inline-flex items-center gap-2 rounded-md border border-border-strong bg-surface px-3 py-2 text-sm font-medium text-foreground hover:bg-background">
+        <i class="bi bi-funnel"></i>
+        Filter
+      </button>
+      <a routerLink="/store/admin/product/add" class="inline-flex items-center gap-2 rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent no-underline hover:bg-accent-hover">
+        <i class="bi bi-plus-lg"></i>
+        Add Product
+      </a>
     </div>
   </div>
 
-  <!-- Products Card -->
-  <div class="products-card">
-    <!-- Card Header -->
-    <div class="card-header-modern">
-      <div class="card-header-content">
-        <div class="card-title-section">
-          <h5 class="card-title">
-            <i class="bi bi-grid-3x3-gap me-2"></i>
-            Products
-            <span class="page-indicator">Page {{ currentPage }}</span>
-          </h5>
-          <span class="items-count">{{ pageSize }} items per page</span>
-        </div>
-        @if (isLoading) {
-          <div class="header-status">
-            <div class="loading-spinner"></div>
-            <span class="loading-text">Loading...</span>
-          </div>
-        }
+  <!-- Products card -->
+  <div class="overflow-hidden rounded-card border border-border bg-surface shadow-card">
+    <!-- Card header -->
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-3 md:px-4">
+      <div class="min-w-0">
+        <h5 class="m-0 flex flex-wrap items-center gap-2 text-sm font-semibold text-ink">
+          <i class="bi bi-grid-3x3-gap"></i>
+          Products
+          <span class="rounded-full bg-background px-2 py-0.5 text-[11px] font-medium text-subtle">Page {{ currentPage }}</span>
+        </h5>
+        <span class="text-xs text-subtle">{{ pageSize }} items per page</span>
       </div>
+      @if (isLoading) {
+        <div class="flex items-center gap-2 text-xs text-subtle">
+          <span class="h-4 w-4 animate-spin rounded-full border-2 border-border border-t-foreground"></span>
+          <span>Loading...</span>
+        </div>
+      }
     </div>
 
-    <!-- Card Body -->
-    <div class="card-body-modern">
-      <!-- Loading State -->
+    <!-- Card body -->
+    <div>
+      <!-- Loading state -->
       @if (isLoading) {
-        <div class="loading-state">
-          <div class="loading-animation">
-            <div class="loading-spinner-large"></div>
-            <h6 class="loading-title">Loading Products...</h6>
-            <p class="loading-description">Please wait while we fetch your products</p>
-          </div>
+        <div class="flex flex-col items-center justify-center gap-2 py-16 text-center">
+          <span class="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-accent"></span>
+          <h6 class="m-0 mt-2 text-sm font-semibold text-ink">Loading Products...</h6>
+          <p class="m-0 text-xs text-subtle">Please wait while we fetch your products</p>
         </div>
       }
 
-      <!-- Products List -->
+      <!-- Products list -->
       @if (!isLoading && products && products.length) {
-        <div class="products-list">
+        <div class="divide-y divide-border">
           @for (product of products; track product; let i = $index) {
             <div
-              class="product-item"
+              class="group flex cursor-pointer items-center gap-3 px-3 py-3 transition-colors hover:bg-background md:px-4"
               (click)="navigateToProduct(product.ProductId)"
               >
-              <div class="product-content">
-                <!-- Product Image -->
-                <div class="product-image-container">
-                  <img
-                    [src]="product.FeaturedImageUrl || 'assets/images/placeholder.svg'"
-                    [alt]="product.Name"
-                    (error)="onImageError($event)"
-                    class="product-image"
-                    />
-                    <div class="image-overlay">
-                      <i class="bi bi-eye-fill"></i>
-                    </div>
+              <!-- Product image -->
+              <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-border bg-background">
+                <img
+                  [src]="product.FeaturedImageUrl || 'assets/images/placeholder.svg'"
+                  [alt]="product.Name"
+                  (error)="onImageError($event)"
+                  class="h-full w-full object-cover"
+                  />
+                <div class="absolute inset-0 hidden items-center justify-center bg-black/30 text-white group-hover:flex">
+                  <i class="bi bi-eye-fill"></i>
+                </div>
+              </div>
+
+              <!-- Product details -->
+              <div class="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-center md:justify-between">
+                <div class="min-w-0">
+                  <h6 class="m-0 truncate text-sm font-semibold text-ink">{{ product.Name }}</h6>
+                  <p class="m-0 truncate text-xs text-subtle">{{ product.Slug }}</p>
+                  <div class="mt-1.5 flex flex-wrap gap-1.5">
+                    <span class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium" [class.border-status-success/30]="product.ShowOnline === '1'" [class.bg-status-success/10]="product.ShowOnline === '1'" [class.text-status-success]="product.ShowOnline === '1'" [class.border-border]="product.ShowOnline !== '1'" [class.bg-background]="product.ShowOnline !== '1'" [class.text-subtle]="product.ShowOnline !== '1'">
+                      <i class="bi" [class.bi-globe]="product.ShowOnline === '1'" [class.bi-eye-slash]="product.ShowOnline !== '1'"></i>
+                      {{ product.ShowOnline === '1' ? 'Online' : 'Offline' }}
+                    </span>
+                    <span class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium" [class.border-accent/40]="product.IsFeatured === 'Yes'" [class.bg-accent-soft]="product.IsFeatured === 'Yes'" [class.text-ink]="product.IsFeatured === 'Yes'" [class.border-border]="product.IsFeatured !== 'Yes'" [class.bg-background]="product.IsFeatured !== 'Yes'" [class.text-subtle]="product.IsFeatured !== 'Yes'">
+                      <i class="bi" [class.bi-star-fill]="product.IsFeatured === 'Yes'" [class.bi-star]="product.IsFeatured !== 'Yes'"></i>
+                      {{ product.IsFeatured === 'Yes' ? 'Featured' : 'Regular' }}
+                    </span>
                   </div>
-                  <!-- Product Details -->
-                  <div class="product-details">
-                    <div class="product-main-info">
-                      <h6 class="product-name">{{ product.Name }}</h6>
-                      <p class="product-slug">{{ product.Slug }}</p>
-                      <div class="product-badges">
-                        <span class="status-badge" [class.online]="product.ShowOnline === '1'" [class.offline]="product.ShowOnline !== '1'">
-                          <i class="bi" [class.bi-globe]="product.ShowOnline === '1'" [class.bi-eye-slash]="product.ShowOnline !== '1'"></i>
-                          {{ product.ShowOnline === '1' ? 'Online' : 'Offline' }}
-                        </span>
-                        <span class="featured-badge" [class.featured]="product.IsFeatured === 'Yes'">
-                          <i class="bi" [class.bi-star-fill]="product.IsFeatured === 'Yes'" [class.bi-star]="product.IsFeatured !== 'Yes'"></i>
-                          {{ product.IsFeatured === 'Yes' ? 'Featured' : 'Regular' }}
-                        </span>
-                      </div>
-                    </div>
-                    <!-- Product Stats -->
-                    <div class="product-stats">
-                      <div class="price-container">
-                        <span class="price-label">Price</span>
-                        <span class="price-value">{{ product.RegularPrice | currency:'ZAR':'symbol':'1.2-2' }}</span>
-                      </div>
-                      <div class="date-container">
-                        <span class="date-label">Created</span>
-                        <span class="date-value">{{ product.CreateDate | date:'MMM dd, yyyy' }}</span>
-                      </div>
-                    </div>
+                </div>
+
+                <!-- Product stats -->
+                <div class="flex shrink-0 flex-row items-center gap-4 text-right md:flex-col md:items-end md:gap-1">
+                  <div class="flex flex-col md:items-end">
+                    <span class="text-[11px] uppercase tracking-wide text-subtle">Price</span>
+                    <span class="text-sm font-semibold text-ink">{{ product.RegularPrice | currency:'ZAR':'symbol':'1.2-2' }}</span>
                   </div>
-                  <!-- Quick Actions -->
-                  <div class="product-actions" (click)="$event.stopPropagation()">
-                    <div class="actions-dropdown" appDropdown>
-                      <button
-                        class="actions-trigger"
-                        [id]="'dropdown-' + product.Id"
-                        appDropdownToggle
-                        aria-expanded="false"
-                        >
-                        <i class="bi bi-three-dots-vertical"></i>
-                      </button>
-                      <ul class="dropdown-menu modern-dropdown" [attr.aria-labelledby]="'dropdown-' + product.Id">
-                        <li>
-                          <a class="dropdown-item" [routerLink]="'/store/admin/product/' + product.ProductId">
-                            <i class="bi bi-pencil"></i>
-                            <span>Edit Product</span>
-                          </a>
-                        </li>
-                        <li>
-                          <a class="dropdown-item" [href]="'/store/product/' + product.Slug" target="_blank">
-                            <i class="bi bi-eye"></i>
-                            <span>View Live</span>
-                          </a>
-                        </li>
-                        <li>
-                          <button class="dropdown-item" (click)="duplicateProduct(product)">
-                            <i class="bi bi-files"></i>
-                            <span>Duplicate</span>
-                          </button>
-                        </li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li>
-                          <button class="dropdown-item delete-item" (click)="deleteProduct(product)">
-                            <i class="bi bi-trash"></i>
-                            <span>Delete</span>
-                          </button>
-                        </li>
-                      </ul>
-                    </div>
+                  <div class="flex flex-col md:items-end">
+                    <span class="text-[11px] uppercase tracking-wide text-subtle">Created</span>
+                    <span class="text-xs text-foreground">{{ product.CreateDate | date:'MMM dd, yyyy' }}</span>
                   </div>
                 </div>
               </div>
-            }
-          </div>
-        }
 
-        <!-- Empty State -->
-        @if (!isLoading && (!products || products.length === 0)) {
-          <div class="empty-state">
-            <div class="empty-content">
-              <div class="empty-icon">
-                <i class="bi bi-box-seam"></i>
+              <!-- Quick actions -->
+              <div class="shrink-0" (click)="$event.stopPropagation()">
+                <div class="relative" appDropdown>
+                  <button
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-surface text-subtle hover:bg-background"
+                    [id]="'dropdown-' + product.Id"
+                    appDropdownToggle
+                    aria-expanded="false"
+                    >
+                    <i class="bi bi-three-dots-vertical"></i>
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end" [attr.aria-labelledby]="'dropdown-' + product.Id">
+                    <li>
+                      <a class="dropdown-item flex items-center gap-2" [routerLink]="'/store/admin/product/' + product.ProductId">
+                        <i class="bi bi-pencil"></i>
+                        <span>Edit Product</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item flex items-center gap-2" [href]="'/store/product/' + product.Slug" target="_blank">
+                        <i class="bi bi-eye"></i>
+                        <span>View Live</span>
+                      </a>
+                    </li>
+                    <li>
+                      <button class="dropdown-item flex items-center gap-2" (click)="duplicateProduct(product)">
+                        <i class="bi bi-files"></i>
+                        <span>Duplicate</span>
+                      </button>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                      <button class="dropdown-item flex items-center gap-2 text-status-danger" (click)="deleteProduct(product)">
+                        <i class="bi bi-trash"></i>
+                        <span>Delete</span>
+                      </button>
+                    </li>
+                  </ul>
+                </div>
               </div>
-              <h5 class="empty-title">No Products Found</h5>
-              <p class="empty-description">
-                Your product catalog is empty. Start building your inventory by adding your first product.
-              </p>
-              <a routerLink="/store/admin/product/add" class="btn btn-add-first">
-                <i class="bi bi-plus-lg me-2"></i>
-                Add Your First Product
-              </a>
             </div>
-          </div>
-        }
-      </div>
+          }
+        </div>
+      }
 
-      <!-- Modern Pagination -->
-      @if (!isLoading && products && products.length) {
-        <div class="pagination-container">
-          <div class="pagination-info">
-            <span class="pagination-text">
-              Showing <strong>{{ (currentPage - 1) * pageSize + 1 }}</strong> to
-              <strong>{{ (currentPage - 1) * pageSize + products.length }}</strong> of products
-            </span>
+      <!-- Empty state -->
+      @if (!isLoading && (!products || products.length === 0)) {
+        <div class="flex flex-col items-center gap-2 px-4 py-16 text-center">
+          <div class="mb-2 inline-flex h-14 w-14 items-center justify-center rounded-full border border-border bg-background text-2xl text-subtle">
+            <i class="bi bi-box-seam"></i>
           </div>
-          <nav class="pagination-nav" aria-label="Products pagination">
-            <ul class="pagination-modern">
-              <li class="page-item-modern" [class.disabled]="!hasPreviousPage">
-                <button class="page-link-modern" (click)="loadPreviousPage()" [disabled]="!hasPreviousPage">
-                  <i class="bi bi-chevron-left"></i>
-                  <span>Previous</span>
-                </button>
-              </li>
-              @for (page of getPageNumbers(); track page) {
-                <li
-                  class="page-item-modern"
-                  [class.active]="page === currentPage"
-                  >
-                  <button class="page-link-modern" (click)="goToPage(page)">{{ page }}</button>
-                </li>
-              }
-              <li class="page-item-modern" [class.disabled]="!hasNextPage">
-                <button class="page-link-modern" (click)="loadNextPage()" [disabled]="!hasNextPage">
-                  <span>Next</span>
-                  <i class="bi bi-chevron-right"></i>
-                </button>
-              </li>
-            </ul>
-          </nav>
+          <h5 class="m-0 text-base font-semibold text-ink">No Products Found</h5>
+          <p class="m-0 max-w-md text-sm text-subtle">
+            Your product catalog is empty. Start building your inventory by adding your first product.
+          </p>
+          <a routerLink="/store/admin/product/add" class="mt-2 inline-flex items-center gap-2 rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent no-underline hover:bg-accent-hover">
+            <i class="bi bi-plus-lg"></i>
+            Add Your First Product
+          </a>
         </div>
       }
     </div>
-  </section>
+
+    <!-- Pagination -->
+    @if (!isLoading && products && products.length) {
+      <div class="flex flex-col justify-between gap-2 border-t border-border px-3 py-3 sm:flex-row sm:items-center md:px-4">
+        <div class="text-xs text-subtle">
+          Showing <strong>{{ (currentPage - 1) * pageSize + 1 }}</strong> to
+          <strong>{{ (currentPage - 1) * pageSize + products.length }}</strong> of products
+        </div>
+        <nav aria-label="Products pagination">
+          <ul class="m-0 flex list-none items-center gap-1 p-0">
+            <li>
+              <button class="inline-flex items-center gap-1 rounded-md border border-border-strong px-2.5 py-1 text-sm text-foreground hover:bg-background disabled:opacity-40" (click)="loadPreviousPage()" [disabled]="!hasPreviousPage">
+                <i class="bi bi-chevron-left"></i>
+                <span class="hidden sm:inline">Previous</span>
+              </button>
+            </li>
+            @for (page of getPageNumbers(); track page) {
+              <li>
+                <button class="min-w-8 rounded-md border px-2.5 py-1 text-sm" [class.border-accent]="page === currentPage" [class.bg-accent]="page === currentPage" [class.text-on-accent]="page === currentPage" [class.font-semibold]="page === currentPage" [class.border-border-strong]="page !== currentPage" [class.text-foreground]="page !== currentPage" [class.hover:bg-background]="page !== currentPage" (click)="goToPage(page)">{{ page }}</button>
+              </li>
+            }
+            <li>
+              <button class="inline-flex items-center gap-1 rounded-md border border-border-strong px-2.5 py-1 text-sm text-foreground hover:bg-background disabled:opacity-40" (click)="loadNextPage()" [disabled]="!hasNextPage">
+                <span class="hidden sm:inline">Next</span>
+                <i class="bi bi-chevron-right"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    }
+  </div>
+</section>
