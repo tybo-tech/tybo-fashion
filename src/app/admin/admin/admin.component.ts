@@ -7,7 +7,6 @@ import { IMenu, IMenuGroup } from '../layout/menu.model';
 @Component({
     selector: 'app-admin',
     templateUrl: './admin.component.html',
-    styleUrls: ['./admin.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

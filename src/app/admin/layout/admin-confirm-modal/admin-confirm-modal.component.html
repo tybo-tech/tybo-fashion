@@ -1,18 +1,16 @@
 @if (ux && ux.Confirm && ux.Confirm.Show) {
-  <div class="modal d-block modal-backdrop-admin" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h6 class="modal-title">{{ (ux && ux.Confirm && ux.Confirm.Title) || "Please confirm" }}</h6>
-          <button type="button" class="btn-close" (click)="uxService.onConfirm(false)" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <p class="mb-0 small text-muted">{{ (ux && ux.Confirm && ux.Confirm.Message) || defaultConfirm }}</p>
-        </div>
-        <div class="modal-footer">
-          <button class="btn btn-outline-secondary btn-sm" (click)="uxService.onConfirm(false)">Cancel</button>
-          <button class="btn btn-primary btn-sm" (click)="uxService.onConfirm(true)">Confirm</button>
-        </div>
+  <div class="fixed inset-0 z-[1100] flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-md overflow-hidden rounded-xl bg-surface shadow-panel">
+      <div class="flex items-center justify-between border-b border-border px-4 py-3">
+        <h6 class="m-0 text-base font-semibold text-ink">{{ (ux && ux.Confirm && ux.Confirm.Title) || "Please confirm" }}</h6>
+        <button type="button" class="border-0 bg-transparent text-subtle hover:text-ink" (click)="uxService.onConfirm(false)" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="px-4 py-4">
+        <p class="m-0 text-sm text-foreground">{{ (ux && ux.Confirm && ux.Confirm.Message) || defaultConfirm }}</p>
+      </div>
+      <div class="flex justify-end gap-2 border-t border-border px-4 py-3">
+        <button class="rounded-md border border-border-strong px-3 py-1.5 text-sm font-medium text-foreground hover:bg-background" (click)="uxService.onConfirm(false)">Cancel</button>
+        <button class="rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="uxService.onConfirm(true)">Confirm</button>
       </div>
     </div>
   </div>

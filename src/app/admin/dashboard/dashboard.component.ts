@@ -8,7 +8,6 @@ import { UserService } from 'src/services/user.service';
 @Component({
     selector: 'app-dashboard',
     templateUrl: './dashboard.component.html',
-    styleUrls: ['./dashboard.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

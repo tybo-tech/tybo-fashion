@@ -1,16 +1,16 @@
-<nav class="admin-bottom-nav d-lg-none" aria-label="Primary">
-  <div class="d-grid grid-4">
-    <button type="button" class="nav-item-btn" [class.active]="isBottomActive('home')" (click)="goBottom('home')">
-      <span class="active-pill"><i class="bi bi-house"></i><span>Home</span></span>
+<nav class="fixed inset-x-0 bottom-0 z-[1090] bg-ink pb-[env(safe-area-inset-bottom,0px)] text-white/70 shadow-[0_-1px_0_rgba(255,255,255,0.06),0_-4px_16px_rgba(0,0,0,0.18)] lg:hidden" aria-label="Primary">
+  <div class="grid grid-cols-4">
+    <button type="button" class="flex min-h-11 flex-col items-center justify-center border-0 bg-transparent" [class.font-bold]="isBottomActive('home')" [class.text-accent]="isBottomActive('home')" (click)="goBottom('home')">
+      <span class="flex flex-col items-center gap-0.5 px-3.5 py-1"><i class="bi bi-house"></i><span>Home</span></span>
     </button>
-    <button type="button" class="nav-item-btn" [class.active]="isBottomActive('jobs')" (click)="goBottom('jobs')">
-      <span class="active-pill"><i class="bi bi-briefcase"></i><span>Jobs</span></span>
+    <button type="button" class="flex min-h-11 flex-col items-center justify-center border-0 bg-transparent" [class.font-bold]="isBottomActive('jobs')" [class.text-accent]="isBottomActive('jobs')" (click)="goBottom('jobs')">
+      <span class="flex flex-col items-center gap-0.5 px-3.5 py-1"><i class="bi bi-briefcase"></i><span>Jobs</span></span>
     </button>
-    <button type="button" class="nav-item-btn" [class.active]="isBottomActive('customers')" (click)="goBottom('customers')">
-      <span class="active-pill"><i class="bi bi-people"></i><span>Customers</span></span>
+    <button type="button" class="flex min-h-11 flex-col items-center justify-center border-0 bg-transparent" [class.font-bold]="isBottomActive('customers')" [class.text-accent]="isBottomActive('customers')" (click)="goBottom('customers')">
+      <span class="flex flex-col items-center gap-0.5 px-3.5 py-1"><i class="bi bi-people"></i><span>Customers</span></span>
     </button>
-    <button type="button" class="nav-item-btn" (click)="menuClick.emit()" aria-controls="adminOffcanvas">
-      <span class="active-pill"><i class="bi bi-list"></i><span>More</span></span>
+    <button type="button" class="flex min-h-11 flex-col items-center justify-center border-0 bg-transparent" (click)="menuClick.emit()" aria-controls="adminOffcanvas">
+      <span class="flex flex-col items-center gap-0.5 px-3.5 py-1"><i class="bi bi-list"></i><span>More</span></span>
     </button>
   </div>
 </nav>

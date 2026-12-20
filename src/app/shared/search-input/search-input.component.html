@@ -1,8 +1,8 @@
-<div class="input-group input-group-sm search-input">
-  <span class="input-group-text"><i class="bi bi-search"></i></span>
+<div class="flex w-full items-center overflow-hidden rounded-md border border-border-strong bg-surface">
+  <span class="flex items-center px-2.5 text-subtle"><i class="bi bi-search"></i></span>
   <input
     type="text"
-    class="form-control"
+    class="w-full min-w-0 border-0 bg-transparent px-1 py-1.5 text-sm text-foreground outline-none placeholder:text-subtle"
     [placeholder]="placeholder"
     [(ngModel)]="text"
     (input)="onInput()"

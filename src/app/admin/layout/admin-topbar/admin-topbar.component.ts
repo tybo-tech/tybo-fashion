@@ -4,7 +4,6 @@ import { Company } from 'src/models/Company';
 @Component({
     selector: 'app-admin-topbar',
     templateUrl: './admin-topbar.component.html',
-    styleUrls: ['./admin-topbar.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

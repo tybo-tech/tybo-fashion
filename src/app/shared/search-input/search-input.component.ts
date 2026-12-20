@@ -23,7 +23,6 @@ import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'app-search-input',
     templateUrl: './search-input.component.html',
-    styleUrls: ['./search-input.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule]
 })

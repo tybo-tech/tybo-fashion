@@ -1,27 +1,25 @@
 @if (user && user.Company) {
-  <div class="admin-workspace">
+  <div class="admin-workspace flex min-h-screen flex-col bg-background">
     <app-admin-topbar [company]="user.Company" (logout)="logout()"></app-admin-topbar>
-    <div class="admin-shell">
-      <div class="row g-0">
-        <!-- Sidebar desktop -->
-        <app-admin-sidebar
-          class="col-lg-2 d-none d-lg-block border-end bg-white admin-sidebar"
-          [menu]="menu"
-          [currentUrl]="currentUrl"
-          (logout)="logout()">
-        </app-admin-sidebar>
-        <!-- Main -->
-        <main class="col-12 col-lg-10">
-          <div class="admin-content p-3 p-md-4">
-            <router-outlet></router-outlet>
-          </div>
-        </main>
-      </div>
+    <div class="flex flex-1">
+      <!-- Sidebar desktop -->
+      <app-admin-sidebar
+        class="hidden w-64 shrink-0 border-r border-border bg-surface lg:block"
+        [menu]="menu"
+        [currentUrl]="currentUrl"
+        (logout)="logout()">
+      </app-admin-sidebar>
+      <!-- Main -->
+      <main class="min-w-0 flex-1">
+        <div class="px-3 pb-[calc(76px+env(safe-area-inset-bottom,0px))] pt-3 md:px-4 md:pt-4 lg:px-6 lg:pb-6 lg:pt-5">
+          <router-outlet></router-outlet>
+        </div>
+      </main>
     </div>
     @if (isMobileMenuOpen) {
       <div class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-labelledby="adminOffcanvasLabel">
         <div class="absolute inset-0 bg-black/40" (click)="isMobileMenuOpen = false"></div>
-        <div class="absolute inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col bg-surface shadow-xl">
+        <div class="absolute inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col bg-surface shadow-panel">
           <app-admin-offcanvas-nav
             class="flex h-full flex-col"
             [menu]="menu"

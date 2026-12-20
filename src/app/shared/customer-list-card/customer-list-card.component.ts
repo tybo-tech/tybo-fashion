@@ -11,8 +11,11 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'app-customer-list-card',
     templateUrl: './customer-list-card.component.html',
-    styleUrls: ['./customer-list-card.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
+    host: {
+        class:
+          'flex min-h-14 cursor-pointer items-center justify-between gap-3 border-b border-[#f2f2f2] px-3 py-2 transition-colors hover:bg-[#fafafa] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink',
+    },
     imports: []
 })
 export class CustomerListCardComponent {

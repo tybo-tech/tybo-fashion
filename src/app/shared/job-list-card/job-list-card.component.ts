@@ -14,8 +14,11 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'app-job-list-card',
     templateUrl: './job-list-card.component.html',
-    styleUrls: ['./job-list-card.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
+    host: {
+        class:
+          'flex min-h-[72px] cursor-pointer items-center justify-between gap-3 border-b border-[#f2f2f2] px-3 py-3.5 transition-colors hover:bg-[#fafafa] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink md:min-h-[76px] md:px-4 md:py-4',
+    },
     imports: [CommonModule]
 })
 export class JobListCardComponent {
@@ -55,28 +58,31 @@ export class JobListCardComponent {
 
   get badgeClass(): string {
     const map: Record<string, string> = {
-      'not started': 'bg-light text-dark',
-      'in progress': 'bg-dark-subtle text-dark',
-      'completed': 'bg-success-subtle text-success',
-      'complete': 'bg-success-subtle text-success',
-      'terminated': 'bg-danger-subtle text-danger',
-      'stuck': 'bg-warning-subtle text-dark',
-      'paused': 'bg-secondary-subtle text-dark',
+      'not started': 'border-border bg-background text-foreground',
+      'in progress': 'border-[#bae6fd] bg-[#e0f2fe] text-[#075985]',
+      'working on it': 'border-[#bae6fd] bg-[#e0f2fe] text-[#075985]',
+      'completed': 'border-[#bbf7d0] bg-[#dcfce7] text-[#166534]',
+      'complete': 'border-[#bbf7d0] bg-[#dcfce7] text-[#166534]',
+      'done': 'border-[#bbf7d0] bg-[#dcfce7] text-[#166534]',
+      'terminated': 'border-[#fecaca] bg-[#fee2e2] text-[#991b1b]',
+      'stuck': 'border-[#fde68a] bg-[#fef3c7] text-[#92400e]',
+      'paused': 'border-[#cbd5e1] bg-[#e2e8f0] text-[#334155]',
     };
-    return map[(this.status || '').toLowerCase()] || 'bg-light text-dark';
+    return map[(this.status || '').toLowerCase()] || 'border-border bg-background text-foreground';
   }
 
   // Chat-style presence dot on the icon avatar, colored by status.
   // Hidden for quiet statuses (not started / paused).
   get dotClass(): string {
     const map: Record<string, string> = {
-      'in progress': 'dot-in-progress',
-      'working on it': 'dot-in-progress',
-      'completed': 'dot-completed',
-      'complete': 'dot-completed',
-      'done': 'dot-completed',
-      'stuck': 'dot-stuck',
-      'terminated': 'dot-terminated',
+      'in progress': 'bg-teal-400',
+      'working on it': 'bg-teal-400',
+      'completed': 'bg-green-500',
+      'complete': 'bg-green-500',
+      'done': 'bg-green-500',
+      'stuck': 'bg-amber-500',
+      'terminated': 'bg-red-500',
+      'paused': 'bg-slate-400',
     };
     return map[(this.status || '').toLowerCase()] || '';
   }

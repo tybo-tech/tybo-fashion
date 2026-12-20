@@ -1,74 +1,65 @@
 @if (user) {
   <div>
     <!-- Welcome -->
-    <div class="py-4">
-      <h1 class="h5 mb-1">Welcome back, {{ user.Name }}</h1>
-      <p class="small text-muted mb-0">Here's what's happening with your business today.</p>
+    <div class="pb-4 pt-2">
+      <h1 class="m-0 text-lg font-semibold text-ink">Welcome back, {{ user.Name }}</h1>
+      <p class="mt-1 mb-0 text-sm text-subtle">Here's what's happening with your business today.</p>
     </div>
+
     <!-- Business overview -->
-    <div class="d-flex align-items-center justify-content-between mb-2">
-      <h2 class="admin-section-title"><i class="bi bi-graph-up-arrow"></i> Business overview</h2>
-      <p class="admin-section-sub d-none d-md-block">Key metrics at a glance</p>
+    <div class="mb-3 flex items-center justify-between">
+      <h2 class="m-0 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink">
+        <i class="bi bi-graph-up-arrow text-accent"></i> Business overview
+      </h2>
+      <p class="m-0 hidden text-xs text-subtle md:block">Key metrics at a glance</p>
     </div>
-    <div class="row g-3 mb-4">
+    <div class="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
       @for (card of cards; track card; let i = $index) {
-        <div class="col-6 col-md-4 col-xl-3">
-          <a [routerLink]="card.link" class="card h-100 border shadow-sm text-decoration-none">
-            <div class="card-body p-3 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between">
-                <span class="d-inline-flex align-items-center justify-content-center rounded-2 border icon-36" [ngClass]="i < 2 ? 'icon-accent' : 'bg-light'">
-                  <i class="bi" [ngClass]="getCardIcon(card.title)"></i>
-                </span>
-                <i class="bi bi-arrow-right small text-muted"></i>
-              </div>
-              <div>
-                <div class="h5 mb-0">{{ card.count | number }}</div>
-                <div class="small text-muted">{{ card.title }}</div>
-              </div>
-            </div>
-          </a>
-        </div>
+        <a [routerLink]="card.link" class="flex h-full flex-col gap-2 rounded-card border border-border bg-surface p-3 no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-panel">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-md border" [ngClass]="i < 2 ? 'border-accent/30 bg-accent-soft text-ink' : 'border-border bg-background text-foreground'">
+              <i class="bi" [ngClass]="getCardIcon(card.title)"></i>
+            </span>
+            <i class="bi bi-arrow-right text-xs text-subtle"></i>
+          </div>
+          <div>
+            <div class="text-lg font-semibold text-ink">{{ card.count | number }}</div>
+            <div class="text-xs text-subtle">{{ card.title }}</div>
+          </div>
+        </a>
       }
       @if (!cards.length) {
-        <div class="col-12">
-          <div class="card border shadow-sm">
-            <div class="card-body text-center py-4">
-              <div class="spinner-border spinner-border-sm text-secondary" role="status" aria-hidden="true"></div>
-              <div class="small text-muted mt-2">Loading overview…</div>
-            </div>
-          </div>
+        <div class="col-span-full rounded-card border border-border bg-surface p-6 text-center shadow-card">
+          <div class="mx-auto h-5 w-5 animate-spin rounded-full border-2 border-border border-t-foreground" role="status" aria-hidden="true"></div>
+          <div class="mt-2 text-xs text-subtle">Loading overview…</div>
         </div>
       }
     </div>
-    <!-- Job status — no real data feed yet; show neutral note instead of invented metrics -->
-    <div class="card border shadow-sm mb-4">
-      <div class="card-body p-3">
-        <div class="d-flex align-items-center justify-content-between mb-2">
-          <h2 class="admin-section-title"><i class="bi bi-kanban"></i> Jobs by status</h2>
-        </div>
-        <p class="small text-muted mb-0">Status breakdown will appear here once a live jobs feed is wired to the dashboard.</p>
+
+    <!-- Job status - no real data feed yet; neutral note instead of invented metrics -->
+    <div class="mb-6 rounded-card border border-border bg-surface p-3 shadow-card">
+      <div class="mb-2 flex items-center justify-between">
+        <h2 class="m-0 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink"><i class="bi bi-kanban text-accent"></i> Jobs by status</h2>
       </div>
+      <p class="m-0 text-sm text-subtle">Status breakdown will appear here once a live jobs feed is wired to the dashboard.</p>
     </div>
+
     <!-- Quick actions -->
-    <div class="mb-2">
-      <h2 class="admin-section-title"><i class="bi bi-lightning-charge"></i> Quick actions</h2>
+    <div class="mb-3">
+      <h2 class="m-0 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink"><i class="bi bi-lightning-charge text-accent"></i> Quick actions</h2>
     </div>
-    <div class="row g-3 mb-4">
+    <div class="mb-6 grid grid-cols-1 gap-3 md:grid-cols-3">
       @for (shortcut of shortcuts; track shortcut) {
-        <div class="col-12 col-md-4">
-          <button class="card border shadow-sm w-100 text-start h-100" (click)="navigateTo(shortcut.route)">
-            <div class="card-body p-3 d-flex align-items-center gap-3">
-              <span class="d-inline-flex align-items-center justify-content-center rounded-2 text-white flex-shrink-0 icon-36 bg-admin-primary">
-                <i class="bi" [ngClass]="getShortcutIcon(shortcut.label)"></i>
-              </span>
-              <span class="flex-grow-1">
-                <span class="d-block fw-semibold small">{{ shortcut.label }}</span>
-                <span class="small text-muted">{{ getShortcutDescription(shortcut.label) }}</span>
-              </span>
-              <i class="bi bi-chevron-right text-muted"></i>
-            </div>
-          </button>
-        </div>
+        <button class="flex h-full w-full items-center gap-3 rounded-card border border-border bg-surface p-3 text-left shadow-card transition hover:bg-background" (click)="navigateTo(shortcut.route)">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-ink text-on-brand">
+            <i class="bi" [ngClass]="getShortcutIcon(shortcut.label)"></i>
+          </span>
+          <span class="flex-1">
+            <span class="block text-sm font-semibold text-ink">{{ shortcut.label }}</span>
+            <span class="block text-xs text-subtle">{{ getShortcutDescription(shortcut.label) }}</span>
+          </span>
+          <i class="bi bi-chevron-right text-subtle"></i>
+        </button>
       }
     </div>
   </div>

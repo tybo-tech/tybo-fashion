@@ -1,22 +1,22 @@
-<header class="admin-topbar border-bottom bg-white sticky-top">
-  <div class="container-fluid px-3 px-lg-4 py-3 d-flex align-items-center justify-content-between gap-2">
-    <div class="d-flex align-items-center gap-2 flex-shrink-1 min-w-0">
-      <a class="d-flex align-items-center gap-2 text-decoration-none text-dark" routerLink="/store/admin">
-        <span class="d-inline-flex align-items-center justify-content-center rounded-2 text-white flex-shrink-0 icon-32 bg-admin-primary">
+<header class="sticky top-0 z-40 min-h-14 border-b border-border bg-surface">
+  <div class="flex items-center justify-between gap-2 px-3 py-3 lg:px-4">
+    <div class="flex min-w-0 items-center gap-2">
+      <a class="flex min-w-0 items-center gap-2 no-underline" routerLink="/store/admin">
+        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink text-on-brand">
           <i class="bi bi-shop"></i>
         </span>
-        <span class="d-flex flex-column min-w-0">
-          <span class="fw-semibold text-truncate fs-95 lh-1">{{ company?.Name }}</span>
-          <small class="text-muted fs-7">Admin</small>
+        <span class="flex min-w-0 flex-col">
+          <span class="truncate text-sm font-semibold leading-none text-ink">{{ company?.Name }}</span>
+          <small class="text-[11px] text-subtle">Admin</small>
         </span>
       </a>
     </div>
 
-    <div class="d-flex align-items-center gap-2">
-      <a class="btn btn-sm btn-outline-secondary d-none d-md-inline-flex align-items-center gap-1" [href]="storeUrl">
+    <div class="flex items-center gap-2">
+      <a class="hidden items-center gap-1 rounded-md border border-border-strong px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-background md:inline-flex" [href]="storeUrl">
         <i class="bi bi-box-arrow-up-right"></i> Store
       </a>
-      <button class="btn btn-sm btn-outline-secondary d-none d-lg-inline-flex" type="button" (click)="logout.emit()">
+      <button class="hidden rounded-md border border-border-strong px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-background lg:inline-flex" type="button" (click)="logout.emit()">
         <i class="bi bi-box-arrow-right me-1"></i> Logout
       </button>
     </div>

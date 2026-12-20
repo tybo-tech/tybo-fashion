@@ -4,7 +4,6 @@ import { IMenuGroup } from '../menu.model';
 @Component({
     selector: 'app-admin-sidebar',
     templateUrl: './admin-sidebar.component.html',
-    styleUrls: ['./admin-sidebar.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

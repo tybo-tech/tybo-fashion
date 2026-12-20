@@ -10,7 +10,6 @@ import { UserService } from 'src/services/user.service';
 @Component({
     selector: 'app-jobs',
     templateUrl: './jobs.component.html',
-    styleUrls: ['./jobs.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

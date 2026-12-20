@@ -9,7 +9,6 @@ import {
 @Component({
     selector: 'app-admin-nav-list',
     templateUrl: './admin-nav-list.component.html',
-    styleUrls: ['./admin-nav-list.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

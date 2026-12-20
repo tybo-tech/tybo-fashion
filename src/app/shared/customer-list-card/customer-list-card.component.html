@@ -1,22 +1,22 @@
-<div class="row-avatar">
-  <span class="avatar-icon d-flex align-items-center justify-content-center">
+<div class="shrink-0">
+  <span class="flex h-11 w-11 items-center justify-center rounded-full bg-[#f4f4f5] text-[1.1rem] text-[#5f6672]">
     <i class="bi bi-person"></i>
   </span>
 </div>
-<div class="row-main min-w-0">
-  <span class="row-title text-truncate">{{ name }}</span>
-  <span class="row-sub text-truncate">{{ hasPhone ? phone : 'No phone number' }}</span>
-  <span class="row-meta">
+<div class="flex min-w-0 flex-1 flex-col gap-1">
+  <span class="truncate text-base font-semibold leading-snug text-ink">{{ name }}</span>
+  <span class="truncate text-[13px] leading-snug text-subtle">{{ hasPhone ? phone : 'No phone number' }}</span>
+  <span class="mt-1 flex min-w-0 gap-1.5">
     @if (hasEmail) {
-      <span class="email-chip">
-        <i class="bi bi-envelope"></i>{{ email }}
+      <span class="inline-flex min-w-0 items-center gap-1.5 overflow-hidden text-ellipsis whitespace-nowrap rounded-full bg-[#eff6ff] px-2.5 py-1 text-[11.5px] font-medium leading-tight text-[#1d4ed8]">
+        <i class="bi bi-envelope shrink-0 text-xs"></i>{{ email }}
       </span>
     }
     @if (!hasEmail) {
-      <span class="no-contact">No email address</span>
+      <span class="text-[11.5px] text-[#b6bcc2]">No email address</span>
     }
   </span>
 </div>
-<div class="row-side">
-  <i class="bi bi-chevron-right text-muted small chevron"></i>
+<div class="flex shrink-0 items-center gap-2">
+  <i class="bi bi-chevron-right hidden text-xs text-subtle sm:inline"></i>
 </div>
