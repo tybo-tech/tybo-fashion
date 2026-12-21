@@ -1,6 +1,6 @@
 @if (category && !loading) {
   @if (company && company.Metadata) {
-    <main class="main p-0">
+    <main class="w-full">
       <app-list-bread
         [currentPage]="category.Name.length > 18 ? category.Name.substring(0, 18) + '...' : category.Name"
         [prevPage]="prevPage"
@@ -9,67 +9,52 @@
         (onDelete)="onDelete()"
         />
       @if (heroHeaderData && heroHeaderData.image) {
-        <app-hero-header
-          [data]="heroHeaderData"
-        ></app-hero-header>
+        <app-hero-header [data]="heroHeaderData"></app-hero-header>
       }
-      <section class="category-section fade-in mt-5 mb-5">
-        <div class="container">
-          <!-- Category Header with Admin Actions -->
-          <div class="d-flex justify-content-between align-items-center mb-4">
+      <section class="fade-in mb-5 mt-5">
+        <div class="w-full">
+          <!-- Category header with admin actions -->
+          <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h4 class="section-title mb-2">{{ category.Name }}</h4>
+              <h4 class="mb-2 text-lg font-semibold text-ink">{{ category.Name }}</h4>
               @if (category.Description) {
-                <p class="text-muted">{{ category.Description }}</p>
+                <p class="m-0 text-sm text-subtle">{{ category.Description }}</p>
               }
-              <small class="text-muted">
-                {{ category.Children?.length || 0 }} subcategories
-              </small>
+              <small class="text-subtle">{{ category.Children?.length || 0 }} subcategories</small>
             </div>
-            <div class="btn-group">
-              <button
-                class="btn btn-outline-primary"
-                (click)="openEditModal()"
-                [disabled]="loading">
+            <div class="flex flex-wrap gap-2">
+              <button class="inline-flex items-center gap-1 rounded-md border border-brand/40 px-3 py-1.5 text-sm font-medium text-brand hover:bg-brand/5 disabled:opacity-50" (click)="openEditModal()" [disabled]="loading">
                 <i class="bi bi-pencil"></i> Edit Category
               </button>
-              <button
-                class="btn btn-outline-secondary"
-                (click)="refreshCategory()"
-                [disabled]="loading">
+              <button class="inline-flex items-center gap-1 rounded-md border border-border-strong px-3 py-1.5 text-sm font-medium text-foreground hover:bg-background disabled:opacity-50" (click)="refreshCategory()" [disabled]="loading">
                 <i class="bi bi-arrow-clockwise"></i> Refresh
               </button>
             </div>
           </div>
-          <!-- Subcategories Section -->
+
+          <!-- Subcategories -->
           @if (category.Children && category.Children.length > 0) {
-            <div class="row">
-              <div class="col-12 mb-3">
-                <h6 class="text-muted">Subcategories</h6>
-              </div>
+            <div class="mb-3 text-xs font-semibold uppercase tracking-wide text-subtle">Subcategories</div>
+            <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
               @for (child of category.Children; track trackByCategory($index, child)) {
-                <div
-                  class="col-md-3 col-6 mb-3"
-                  >
-                  <app-category-card
-                    [isAdmin]="true"
-                    [category]="child"
-                    [slug]="category.Company?.Slug || ''"
-                    (onCategoryDeleted)="onCategoryDeleted($event)"
-                    (onCategoryUpdated)="onCategoryUpdated($event)"
-                  ></app-category-card>
-                </div>
+                <app-category-card
+                  [isAdmin]="true"
+                  [category]="child"
+                  [slug]="category.Company?.Slug || ''"
+                  (onCategoryDeleted)="onCategoryDeleted($event)"
+                  (onCategoryUpdated)="onCategoryUpdated($event)"
+                ></app-category-card>
               }
             </div>
           }
-          <!-- Empty State -->
+
+          <!-- Empty state -->
           @if (!category.Children || category.Children.length === 0) {
-            <div class="text-center py-5">
-              <i class="bi bi-folder2-open text-muted" style="font-size: 3rem;"></i>
-              <h5 class="mt-3">No Subcategories</h5>
-              <p class="text-muted">This category doesn't have any subcategories yet.</p>
-              <a class="btn btn-primary"           (click)=" initCategory()"
-                >
+            <div class="flex flex-col items-center gap-2 py-10 text-center">
+              <i class="bi bi-folder2-open text-4xl text-subtle"></i>
+              <h5 class="mt-3 mb-0 text-base font-semibold text-ink">No Subcategories</h5>
+              <p class="m-0 text-sm text-subtle">This category doesn't have any subcategories yet.</p>
+              <a class="mt-2 inline-flex items-center gap-1 rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="initCategory()">
                 <i class="bi bi-plus"></i> Add Subcategory
               </a>
             </div>
@@ -82,21 +67,19 @@
 
 <!-- Loading State -->
 @if (loading) {
-  <div class="loading-container text-center py-5">
-    <div class="spinner-border text-primary" role="status">
-      <span class="visually-hidden">Loading...</span>
-    </div>
-    <p class="mt-3">Loading category details...</p>
+  <div class="py-10 text-center">
+    <span class="mx-auto block h-7 w-7 animate-spin rounded-full border-2 border-border border-t-accent" role="status"></span>
+    <p class="mt-3 text-sm text-subtle">Loading category details...</p>
   </div>
 }
 
 <!-- Error State -->
 @if (!category && !loading) {
-  <div class="error-container text-center py-5">
-    <i class="bi bi-exclamation-triangle text-danger" style="font-size: 3rem;"></i>
-    <h5 class="mt-3">Category Not Found</h5>
-    <p class="text-muted">The category you're looking for doesn't exist or couldn't be loaded.</p>
-    <a class="btn btn-primary" [routerLink]="prevLink">
+  <div class="flex flex-col items-center gap-2 py-10 text-center">
+    <i class="bi bi-exclamation-triangle text-4xl text-status-danger"></i>
+    <h5 class="mt-3 mb-0 text-base font-semibold text-ink">Category Not Found</h5>
+    <p class="m-0 text-sm text-subtle">The category you're looking for doesn't exist or couldn't be loaded.</p>
+    <a class="mt-2 inline-flex items-center gap-1 rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover" [routerLink]="prevLink">
       <i class="bi bi-arrow-left"></i> Back to Categories
     </a>
   </div>
@@ -114,8 +97,6 @@
     submitButtonText="Update Category">
   </app-category-form>
 }
-
-
 
 <!-- Add Category Form -->
 @if (showAddCategoryModal && newCatergory) {

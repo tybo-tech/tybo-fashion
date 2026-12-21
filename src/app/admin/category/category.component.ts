@@ -9,7 +9,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-category',
     templateUrl: './category.component.html',
-    styleUrls: ['./category.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
