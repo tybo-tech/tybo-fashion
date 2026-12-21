@@ -6,7 +6,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-contact-us-modal',
     templateUrl: './contact-us-modal.component.html',
-    styleUrls: ['./contact-us-modal.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

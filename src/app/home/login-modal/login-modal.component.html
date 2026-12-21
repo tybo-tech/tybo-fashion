@@ -1,29 +1,18 @@
-<div class="app-overlay">
-  <div class="my-modal full-height">
+<div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+  <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
     <app-modal-header-home
       title="Login to your account"
       (onClose)="open('')"
       [show_x]="false"
       />
-    <div class="actions">
+    <div class="p-3">
       <form>
-        <app-input
-          label="Email"
-          type="email"
-          placeholder="Enter your email"
-          (inputChanged)="email = $event"
-          />
-
-        <app-input
-          label="Password"
-          type="password"
-          placeholder="Enter your password..."
-          (inputChanged)="password = $event"
-          />
-        <button type="submit" class="w-100 btn btn-dark mb-2" (click)="login()">
+        <app-input label="Email" type="email" placeholder="Enter your email" (inputChanged)="email = $event" />
+        <app-input label="Password" type="password" placeholder="Enter your password..." (inputChanged)="password = $event" />
+        <button type="submit" class="mb-2 w-full rounded-md bg-ink px-3 py-2 text-sm font-medium text-on-brand hover:opacity-90" (click)="login()">
           Login
         </button>
-        <button class="btn link-info" (click)="showRegister = true">
+        <button type="button" class="border-0 bg-transparent text-brand hover:underline" (click)="showRegister = true">
           <small> Don't have an account? Register </small>
         </button>
       </form>

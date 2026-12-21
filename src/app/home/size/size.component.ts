@@ -5,7 +5,6 @@ import { Product } from 'src/models/Product';
 @Component({
     selector: 'app-size',
     templateUrl: './size.component.html',
-    styleUrls: ['./size.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,6 +1,3 @@
 @if (errors && errors[key]) {
-  <small
-    class="d-block text-danger fade-in"
-    [innerHTML]="errors[key]"
-  ></small>
+  <small class="fade-in block text-xs text-status-danger" [innerHTML]="errors[key]"></small>
 }

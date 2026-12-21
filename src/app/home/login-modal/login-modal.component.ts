@@ -10,7 +10,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-login-modal',
     templateUrl: './login-modal.component.html',
-    styleUrls: ['./login-modal.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -3,7 +3,6 @@ import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from 
 @Component({
     selector: 'app-qty',
     templateUrl: './qty.component.html',
-    styleUrls: ['./qty.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

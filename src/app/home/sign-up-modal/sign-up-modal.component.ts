@@ -9,7 +9,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-sign-up-modal',
     templateUrl: './sign-up-modal.component.html',
-    styleUrls: ['./sign-up-modal.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,96 +1,46 @@
-<div class="app-overlay">
-  <div class="my-modal">
-    <div
-      class="d-flex align-items-center justify-content-between header w-100 mb-4"
-      >
-      <h4>Register your account.</h4>
-      <i class="bi bi-x-lg" (click)="open(UX_MODALS.login)"></i>
+<div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+  <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+    <div class="mb-4 flex w-full items-center justify-between border-b border-border px-4 py-3">
+      <h4 class="m-0 text-base font-semibold text-ink">Register your account.</h4>
+      <button type="button" class="border-0 bg-transparent text-subtle hover:text-ink" (click)="open(UX_MODALS.login)" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     </div>
-    <div class="actions">
+    <div class="p-4">
       <form>
-        <div class="form-group mb-3">
-          <label for="name" class="form-label">Your full name*</label>
-          <input
-            type="name"
-            class="form-control mb-3"
-            id="name"
-            placeholder="Enter your name"
-            [ngModelOptions]="{ standalone: true }"
-            [(ngModel)]="new_user.Name"
-            required
-            />
+        <div class="mb-3">
+          <label for="name" class="mb-1 block text-xs text-subtle">Your full name*</label>
+          <input type="text" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="name" placeholder="Enter your name" [ngModelOptions]="{ standalone: true }" [(ngModel)]="new_user.Name" required />
           @if (errors.name) {
-            <p
-              class="text-danger fade-in"
-              [innerHTML]="errors.name"
-            ></p>
+            <p class="fade-in text-xs text-status-danger" [innerHTML]="errors.name"></p>
           }
 
-          <label for="phone_number" class="form-label">Phone number</label>
-          <input
-            type="phone_number"
-            class="form-control mb-3"
-            id="phone_number"
-            placeholder="For example, 08012345678"
-            [ngModelOptions]="{ standalone: true }"
-            [(ngModel)]="new_user.PhoneNumber"
-            required
-            />
-
+          <label for="phone_number" class="mb-1 block text-xs text-subtle">Phone number</label>
+          <input type="tel" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="phone_number" placeholder="For example, 08012345678" [ngModelOptions]="{ standalone: true }" [(ngModel)]="new_user.PhoneNumber" required />
           @if (errors.phone_number) {
-            <p
-              class="text-danger fade-in"
-              [innerHTML]="errors.phone_number"
-            ></p>
+            <p class="fade-in text-xs text-status-danger" [innerHTML]="errors.phone_number"></p>
           }
-          <p class="text-info">
-            We will use your phone number to reach you about your order, when
-            necessary.
+          <p class="mb-3 text-xs text-brand">
+            We will use your phone number to reach you about your order, when necessary.
           </p>
-          <label for="email" class="form-label">Email*</label>
-          <input
-            type="email"
-            class="form-control mb-3"
-            id="email"
-            placeholder="Enter your email"
-            [ngModelOptions]="{ standalone: true }"
-            [(ngModel)]="new_user.Email"
-            required
-            />
-          @if (errors.email) {
-            <p
-              class="text-danger fade-in"
-              [innerHTML]="errors.email"
-            ></p>
-          }
 
-        </div>
-        <div class="form-group mb-4">
-          <label for="password" class="form-label">Password*</label>
-          <input
-            type="password"
-            class="form-control mb-0"
-            id="password"
-            [ngModelOptions]="{ standalone: true }"
-            placeholder="Enter your password"
-            [(ngModel)]="new_user.Password"
-            required
-            />
-          @if (errors.password) {
-            <p
-              class="text-danger fade-in"
-              [innerHTML]="errors.password"
-            ></p>
+          <label for="email" class="mb-1 block text-xs text-subtle">Email*</label>
+          <input type="email" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="email" placeholder="Enter your email" [ngModelOptions]="{ standalone: true }" [(ngModel)]="new_user.Email" required />
+          @if (errors.email) {
+            <p class="fade-in text-xs text-status-danger" [innerHTML]="errors.email"></p>
           }
         </div>
-        <button
-          type="submit"
-          class="w-100 btn btn-dark mb-2"
-          (click)="sign_up()"
-          >
+
+        <div class="mb-4">
+          <label for="password" class="mb-1 block text-xs text-subtle">Password*</label>
+          <input type="password" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="password" [ngModelOptions]="{ standalone: true }" placeholder="Enter your password" [(ngModel)]="new_user.Password" required />
+          @if (errors.password) {
+            <p class="fade-in text-xs text-status-danger" [innerHTML]="errors.password"></p>
+          }
+        </div>
+
+        <button type="submit" class="mb-2 w-full rounded-md bg-ink px-3 py-2 text-sm font-medium text-on-brand hover:opacity-90" (click)="sign_up()">
           Register
         </button>
-        <button class="btn link-info" (click)="open(UX_MODALS.login)">
+        <button type="button" class="border-0 bg-transparent text-brand hover:underline" (click)="open(UX_MODALS.login)">
           <small> Already have an account? Login </small>
         </button>
       </form>
