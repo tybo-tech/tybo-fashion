@@ -6,7 +6,6 @@ import { ShopService } from 'src/services/shop.service';
 @Component({
     selector: 'app-gallery-show-case-list',
     templateUrl: './gallery-show-case-list.component.html',
-    styleUrls: ['./gallery-show-case-list.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

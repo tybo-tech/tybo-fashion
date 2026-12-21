@@ -9,7 +9,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-reset-password',
     templateUrl: './reset-password.component.html',
-    styleUrls: ['./reset-password.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

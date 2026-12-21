@@ -1,32 +1,21 @@
-<section class="nav-section">
-  <div class="box">
-    <app-tui-nav [company]="company" [showBack]="true" />
-    <app-mobile-back
-      [text]="'Latest Products'"
-      [customLink]="'/' + (company?.Slug || 'zalou')"
-      />
-  </div>
+<section>
+  <app-tui-nav [company]="company" [showBack]="true" />
+  <app-mobile-back [text]="'Latest Products'" [customLink]="'/' + (company?.Slug || 'zalou')" />
 </section>
 @if (heroHeaderData && heroHeaderData.image) {
-  <app-hero-header
-    [data]="heroHeaderData"
-  ></app-hero-header>
+  <app-hero-header [data]="heroHeaderData"></app-hero-header>
 }
 <section>
-  <div class="box mt-5 p-3">
+  <div class="mx-auto mt-5 max-w-[1200px] p-3">
     @if (products && products.length) {
-      <div class="grid-4 p-2">
+      <div class="grid grid-cols-2 gap-3 p-2 md:grid-cols-4">
         @for (product of products; track product) {
-          <app-product-card
-            class="w-100 d-block"
-            [companySlug]="product.CompanyId"
-            [product]="product"
-            />
+          <app-product-card class="block w-full" [companySlug]="product.CompanyId" [product]="product" />
         }
       </div>
     }
   </div>
 </section>
 @if (company) {
-  <app-store-footer [company]="company"/>
+  <app-store-footer [company]="company" />
 }

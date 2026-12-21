@@ -9,7 +9,6 @@ import { ProductService } from 'src/services/product.service';
 @Component({
     selector: 'app-products-betta',
     templateUrl: './products-betta.component.html',
-    styleUrls: ['./products-betta.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

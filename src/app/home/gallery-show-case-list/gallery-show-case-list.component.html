@@ -1,14 +1,9 @@
-<section class="nav-section">
-  <div class="box">
-    <app-tui-nav [company]="company" [showBack]="true" />
-    <app-mobile-back
-      [text]="'Our work'"
-      [customLink]="company?.Slug || 'zalou'"
-      />
-  </div>
+<section>
+  <app-tui-nav [company]="company" [showBack]="true" />
+  <app-mobile-back [text]="'Our work'" [customLink]="company?.Slug || 'zalou'" />
 </section>
 <section>
-  <div class="box mt-5 p-3">
+  <div class="mx-auto mt-5 max-w-[1200px] p-3">
     @if (company) {
       <app-gallery-show-case [company]="company" [showMore]="false" />
     }
@@ -16,5 +11,7 @@
 </section>
 
 @if (loading) {
-  <div class="loading"></div>
+  <div class="py-16 text-center">
+    <span class="mx-auto block h-8 w-8 animate-spin rounded-full border-2 border-border border-t-foreground"></span>
+  </div>
 }
