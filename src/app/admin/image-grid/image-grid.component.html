@@ -1,28 +1,22 @@
-<div class="d-flex align-items-center justify-content-between  w-100">
-  <h6 class="mb-3">Images</h6>
+<div class="mb-2 flex w-full items-center justify-between">
+  <h6 class="mb-3 text-sm font-semibold text-ink">Images</h6>
 </div>
-<div class="image-grid">
+<div class="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
   @for (image of images; track image; let i = $index) {
-    <div class="image-container">
-      <div class="image">
-        <img
-          [src]="image"
-          [ngClass]="{ selected: selected === image }"
-          alt="Image {{ i + 1 }}"
-          (click)="toggleOptionsMenu(i)"
-          class="image-raised"
-          />
-        @if (showOptionsMenu && selectedImageIndex === i) {
-          <div
-            class="options-menu"
-            >
-            <ul>
-              <li (click)="setAsMainImage(image)">Set as Main Image</li>
-              <li (click)="removeImage(i)">Remove Image</li>
-            </ul>
-          </div>
-        }
-      </div>
+    <div class="relative">
+      <img
+        [src]="image"
+        [ngClass]="{ 'ring-2 ring-accent': selected === image }"
+        alt="Image {{ i + 1 }}"
+        (click)="toggleOptionsMenu(i)"
+        class="image-raised h-24 w-full cursor-pointer rounded-md border border-border object-cover"
+        />
+      @if (showOptionsMenu && selectedImageIndex === i) {
+        <ul class="absolute inset-x-1 top-1/2 z-10 -translate-y-1/2 list-none overflow-hidden rounded-md border border-border bg-surface p-0 text-xs shadow-panel">
+          <li class="cursor-pointer border-b border-border px-2 py-1.5 text-center text-foreground hover:bg-background" (click)="setAsMainImage(image)">Set as Main Image</li>
+          <li class="cursor-pointer px-2 py-1.5 text-center text-status-danger hover:bg-background" (click)="removeImage(i)">Remove Image</li>
+        </ul>
+      }
     </div>
   }
 </div>

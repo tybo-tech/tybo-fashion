@@ -3,7 +3,6 @@ import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from 
 @Component({
     selector: 'app-admin-input',
     templateUrl: './admin-input.component.html',
-    styleUrls: ['./admin-input.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

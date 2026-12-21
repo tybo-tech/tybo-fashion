@@ -4,7 +4,6 @@ import { IForm } from 'src/models/IForm';
 @Component({
     selector: 'app-form-modal',
     templateUrl: './form-modal.component.html',
-    styleUrls: ['./form-modal.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

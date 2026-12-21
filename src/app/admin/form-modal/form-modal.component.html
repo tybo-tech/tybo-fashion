@@ -1,13 +1,9 @@
 @if (form) {
-  <div class="app-overlay">
-    <div class="my-modal cloud full-height">
-      <app-admin-modal-header
-        [title]="form.title"
-        [show_x]="false"
-        (onClose)="onClose.emit()"
-        />
-      <div class="actions">
-        <div class="items">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+      <app-admin-modal-header [title]="form.title" [show_x]="false" (onClose)="onClose.emit()" />
+      <div class="p-3">
+        <div class="mb-3 flex flex-col gap-2">
           @for (item of form.items; track item) {
             <app-admin-input
               [label]="item.label"
@@ -20,7 +16,7 @@
               />
           }
         </div>
-        <button class="btn btn-primary w-100" (click)="submit()">
+        <button class="w-full rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="submit()">
           {{ form.submitText }}
         </button>
       </div>

@@ -3,7 +3,6 @@ import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from 
 @Component({
     selector: 'app-list-icon',
     templateUrl: './list-icon.component.html',
-    styleUrls: ['./list-icon.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

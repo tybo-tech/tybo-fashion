@@ -3,7 +3,6 @@ import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angul
 @Component({
     selector: 'app-float-add',
     templateUrl: './float-add.component.html',
-    styleUrls: ['./float-add.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

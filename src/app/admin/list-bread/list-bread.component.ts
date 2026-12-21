@@ -3,7 +3,6 @@ import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from 
 @Component({
     selector: 'app-list-bread',
     templateUrl: './list-bread.component.html',
-    styleUrls: ['./list-bread.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

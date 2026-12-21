@@ -4,7 +4,6 @@ import { IProductFilter } from 'src/models/IProductFilter';
 @Component({
     selector: 'app-filter-panel',
     templateUrl: './filter-panel.component.html',
-    styleUrls: ['./filter-panel.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

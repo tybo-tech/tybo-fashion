@@ -1,21 +1,18 @@
-<div class="d-flex justify-content-between gap-3 mb-4">
+<div class="mb-4 flex justify-between gap-3">
   <input
     type="search"
-    class="form-control"
+    class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
     placeholder="Search by name"
     [(ngModel)]="search"
     (input)="onSearch.emit(search)"
     />
-  <div class="d-flex gap-2">
+  <div class="flex shrink-0 gap-2">
     @if (addText) {
-      <button
-        class="btn btn-primary w-fit"
-        (click)="onAdd.emit()"
-        >
+      <button class="w-fit rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="onAdd.emit()">
         <i class="bi bi-plus"></i> {{ addText }}
       </button>
     }
-    <button class="btn btn-dark w-fit" (click)="showFilters = true">
+    <button class="w-fit rounded-md bg-ink px-3 py-2 text-sm text-on-brand hover:opacity-90" (click)="showFilters = true">
       <i class="bi bi-filter"></i>
     </button>
   </div>

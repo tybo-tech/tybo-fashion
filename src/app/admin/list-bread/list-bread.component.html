@@ -1,21 +1,23 @@
 <nav aria-label="breadcrumb" class="mb-2">
-  <ol class="breadcrumb small mb-2">
-    <li class="breadcrumb-item"><a routerLink="/store/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a></li>
+  <ol class="mb-2 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-subtle">
+    <li><a class="text-foreground no-underline hover:text-accent-hover" routerLink="/store/admin" routerLinkActive="text-ink" [routerLinkActiveOptions]="{exact: true}">Dashboard</a></li>
     @if (prevPage && prevLink) {
-      <li class="breadcrumb-item"><a [routerLink]="prevLink">{{ prevPage }}</a></li>
+      <li class="text-border-strong">/</li>
+      <li><a class="text-foreground no-underline hover:text-accent-hover" [routerLink]="prevLink">{{ prevPage }}</a></li>
     }
-    <li class="breadcrumb-item active" aria-current="page">{{ currentPage }}</li>
+    <li class="text-border-strong">/</li>
+    <li class="text-subtle" aria-current="page">{{ currentPage }}</li>
   </ol>
 </nav>
-<div class="d-flex align-items-center gap-2 mb-3 d-md-none">
-  <a class="btn btn-sm btn-light border" [routerLink]="prevLink || '/store/admin/'" aria-label="Back"><i class="bi bi-arrow-left"></i></a>
-  <span class="fw-semibold small">{{ currentPage }}</span>
+<div class="mb-3 flex items-center gap-2 md:hidden">
+  <a class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background text-ink hover:bg-surface" [routerLink]="prevLink || '/store/admin/'" aria-label="Back"><i class="bi bi-arrow-left"></i></a>
+  <span class="text-sm font-semibold text-ink">{{ currentPage }}</span>
   @if (showDelete) {
-    <button class="btn btn-sm btn-outline-danger ms-auto" (click)="onDelete.emit()" aria-label="Delete"><i class="bi bi-trash"></i></button>
+    <button class="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-md border border-status-danger/50 text-status-danger hover:bg-status-danger/5" (click)="onDelete.emit()" aria-label="Delete"><i class="bi bi-trash"></i></button>
   }
 </div>
 @if (showDelete) {
-  <div class="d-none d-md-flex justify-content-end mb-2">
-    <button class="btn btn-sm btn-outline-danger" (click)="onDelete.emit()"><i class="bi bi-trash me-1"></i> Delete</button>
+  <div class="mb-2 hidden justify-end md:flex">
+    <button class="inline-flex items-center gap-1 rounded-md border border-status-danger/50 px-3 py-1.5 text-sm font-medium text-status-danger hover:bg-status-danger/5" (click)="onDelete.emit()"><i class="bi bi-trash"></i> Delete</button>
   </div>
 }

@@ -3,7 +3,6 @@ import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from 
 @Component({
     selector: 'app-add-widget',
     templateUrl: './add-widget.component.html',
-    styleUrls: ['./add-widget.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

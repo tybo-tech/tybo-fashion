@@ -5,47 +5,44 @@
   placeholder="Choose file"
   multiple
   (change)="uploadFile(file.files, 0); file.value = ''"
-  style="display: none"
+  class="hidden"
   />
 
 @if (image && image.Url && image.Url.length) {
-  <div class="preview">
-    <img (click)="file.click()" [src]="image.Url" alt="" />
+  <div class="relative overflow-hidden rounded-lg border border-border">
+    <img (click)="file.click()" [src]="image.Url" alt="" class="h-40 w-full cursor-pointer object-cover" />
     @if (image && image.Url && image.Url.length) {
-      <div
-        (click)="showMenu = true"
-        class="link-dark delete"
-        >
+      <div (click)="showMenu = true" class="absolute right-2 top-2 cursor-pointer rounded-md bg-black/60 px-2 py-1 text-white">
         <i class="bi bi-three-dots"></i>
         @if (showMenu) {
-          <div class="_menu" (mouseleave)="showMenu = false">
-            <span (click)="makeMain()">Main image</span>
-            <span (click)="remove()">Delete file</span>
+          <div class="absolute right-0 top-full z-10 mt-1 w-36 overflow-hidden rounded-md border border-border bg-surface text-xs text-foreground shadow-panel" (mouseleave)="showMenu = false">
+            <button type="button" class="block w-full border-0 bg-transparent px-3 py-2 text-left hover:bg-background" (click)="makeMain()">Main image</button>
+            <button type="button" class="block w-full border-0 bg-transparent px-3 py-2 text-left text-status-danger hover:bg-background" (click)="remove()">Delete file</button>
           </div>
         }
       </div>
     }
     @if (loading) {
-      <span class="loader"></span>
+      <span class="absolute inset-0 flex items-center justify-center bg-white/60">
+        <span class="h-6 w-6 animate-spin rounded-full border-2 border-border border-t-foreground"></span>
+      </span>
     }
   </div>
 }
 
 @if (!image?.Url) {
-  <div class="no-image">
-    <i class="_upload bi bi-upload" (click)="file.click()" alt=""></i>
+  <div class="flex h-40 w-full items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-background">
+    <button type="button" class="border-0 bg-transparent text-2xl text-subtle hover:text-ink" (click)="file.click()" aria-label="Upload image"><i class="bi bi-upload"></i></button>
     @if (loading) {
-      <span class="loader"></span>
+      <span class="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-foreground"></span>
     }
   </div>
 }
 
 @if (error) {
-  <div class="upload-error" role="alert">
+  <div class="mt-2 flex items-center gap-2 rounded-md border border-status-danger/30 bg-status-danger/5 px-3 py-2 text-sm text-status-danger" role="alert">
     <i class="bi bi-exclamation-triangle"></i>
     <span>{{ error }}</span>
-    <button type="button" class="upload-error-dismiss" (click)="dismissError()" aria-label="Dismiss">
-      <i class="bi bi-x-lg"></i>
-    </button>
+    <button type="button" class="ml-auto border-0 bg-transparent text-status-danger" (click)="dismissError()" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
   </div>
 }

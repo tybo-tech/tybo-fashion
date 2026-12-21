@@ -19,7 +19,6 @@ const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 @Component({
     selector: 'app-image-widget',
     templateUrl: './image-widget.component.html',
-    styleUrls: ['./image-widget.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

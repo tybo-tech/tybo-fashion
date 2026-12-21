@@ -1,10 +1,10 @@
-<div class="form-group mb-3">
+<div class="mb-3">
   <div class="d-flex gap-2 align-items-center">
     <label
       *ngIf="label"
       [innerHtml]="label"
       [for]="id"
-      class="form-label m-0"
+      class="m-0 text-xs text-subtle"
     ></label>
     <i
       [ngClass]="is_password_visible ? 'bi bi-eye-slash' : 'bi bi-eye'"
@@ -17,7 +17,7 @@
       *ngSwitchCase="'email'"
       [ngModelOptions]="{ standalone: true }"
       type="email"
-      class="form-control mb-3"
+      class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
       [id]="id"
       [placeholder]="placeholder"
       [(ngModel)]="value"
@@ -28,7 +28,7 @@
       *ngSwitchCase="'time'"
       [ngModelOptions]="{ standalone: true }"
       type="time"
-      class="form-control mb-3"
+      class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
       [id]="id"
       [placeholder]="placeholder"
       [(ngModel)]="value"
@@ -39,7 +39,7 @@
       *ngSwitchCase="'date'"
       [ngModelOptions]="{ standalone: true }"
       type="date"
-      class="form-control mb-3"
+      class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
       [id]="id"
       [placeholder]="placeholder"
       [(ngModel)]="value"
@@ -50,7 +50,7 @@
     <input
       *ngSwitchCase="'password'"
       [type]="is_password_visible ? 'text' : 'password'"
-      class="form-control mb-0"
+      class="mb-0 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
       [id]="id"
       [placeholder]="placeholder"
       [(ngModel)]="value"
@@ -61,7 +61,7 @@
     <input
       *ngSwitchCase="'number'"
       type="number"
-      class="form-control mb-0"
+      class="mb-0 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
       [id]="id"
       [placeholder]="placeholder"
       [(ngModel)]="value"
@@ -73,7 +73,7 @@
     <input
       *ngSwitchDefault
       type="text"
-      class="form-control mb-3"
+      class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
       [id]="id"
       [placeholder]="placeholder"
       (change)="inputChanged.emit(value)"
@@ -83,7 +83,7 @@
 
     <textarea
       *ngSwitchCase="'textarea'"
-      class="form-control mb-3"
+      class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
       [id]="id"
       [placeholder]="placeholder"
       (change)="inputChanged.emit(value)"
@@ -95,7 +95,7 @@
       <!-- STRING OPTION SELECT-->
       <select
         *ngIf="options.length"
-        class="form-select mb-3"
+        class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
         [id]="id"
         (change)="inputChanged.emit(value)"
         [(ngModel)]="value"
@@ -111,7 +111,7 @@
       <!-- { Name: string, Value: any }[]  OPTION SELECT-->
       <select
         *ngIf="options_objects.length"
-        class="form-select mb-3"
+        class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
         [id]="id"
         (change)="optionsObjectChanged.emit(value)"
         [(ngModel)]="value"
@@ -134,7 +134,7 @@
     </ng-container>
 
     <i
-      class="bi bi-trash link-danger"
+      class="bi bi-trash cursor-pointer text-status-danger"
       *ngIf="show_delete"
       (click)="delete.emit()"
     ></i>

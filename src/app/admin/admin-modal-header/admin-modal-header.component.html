@@ -1,6 +1,6 @@
-<div class="d-flex align-items-center justify-content-between border-bottom p-3 bg-white">
-  <h6 class="mb-0 small fw-semibold">{{ title }}</h6>
-  <button type="button" class="btn btn-sm btn-light border" (click)="onClose.emit()" [attr.aria-label]="'Close ' + title">
+<div class="flex items-center justify-between border-b border-border bg-surface p-3">
+  <h6 class="m-0 text-sm font-semibold text-ink">{{ title }}</h6>
+  <button type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background text-ink hover:bg-surface" (click)="onClose.emit()" [attr.aria-label]="'Close ' + title">
     <i class="bi" [ngClass]="show_x ? 'bi-x-lg' : 'bi-arrow-left'"></i>
   </button>
 </div>

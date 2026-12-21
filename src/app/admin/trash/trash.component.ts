@@ -3,7 +3,6 @@ import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angul
 @Component({
     selector: 'app-trash',
     templateUrl: './trash.component.html',
-    styleUrls: ['./trash.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
