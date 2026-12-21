@@ -12,7 +12,6 @@ import { OtherInfoService } from 'src/services/other-info.service';
 @Component({
     selector: 'app-tui-occasions',
     templateUrl: './tui-occasions.component.html',
-    styleUrls: ['./tui-occasions.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

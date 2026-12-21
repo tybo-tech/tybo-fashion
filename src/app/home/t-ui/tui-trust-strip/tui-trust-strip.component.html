@@ -1,9 +1,9 @@
-<section class="trust">
-  <div class="container">
-    <ul class="trust__list">
+<section class="border-y border-border bg-background">
+  <div class="mx-auto max-w-[1200px] px-4 py-6">
+    <ul class="m-0 grid list-none grid-cols-2 gap-4 p-0 md:grid-cols-4">
       @for (point of points; track point) {
-        <li>
-          <i class="bi {{ point.icon }}"></i>
+        <li class="flex items-center gap-2 text-sm text-foreground">
+          <i class="bi {{ point.icon }} text-lg text-accent"></i>
           <span>{{ point.text }}</span>
         </li>
       }

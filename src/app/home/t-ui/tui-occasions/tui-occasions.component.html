@@ -1,33 +1,29 @@
 @if (occasions.length) {
-  <section class="occasions">
-    <div class="container">
-      <header class="occasions__header">
+  <section class="py-10">
+    <div class="mx-auto max-w-[1200px] px-4">
+      <header class="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 class="occasions__title">Shop by occasion</h2>
-          <p class="occasions__subtitle">
-            Real pieces made for life's biggest moments.
-          </p>
+          <h2 class="mb-1 text-2xl font-bold text-ink">Shop by occasion</h2>
+          <p class="m-0 text-sm text-subtle">Real pieces made for life's biggest moments.</p>
         </div>
-        <a routerLink="/home/occasions" class="occasions__link">
+        <a routerLink="/home/occasions" class="inline-flex items-center gap-1 text-sm font-semibold text-ink no-underline hover:text-accent-hover">
           View all occasions
           <i class="bi bi-arrow-right"></i>
         </a>
       </header>
-      <div class="occasions__rail">
+      <div class="flex gap-4 overflow-x-auto pb-2">
         @for (occasion of occasions; track occasion) {
-          <a
-            [routerLink]="occasion.Link"
-            class="occasion"
-            >
-            <span class="occasion__media">
+          <a [routerLink]="occasion.Link" class="group w-32 shrink-0 no-underline">
+            <span class="block overflow-hidden rounded-full border border-border">
               <img
                 [src]="occasion.ImageUrl"
                 [alt]="occasion.Name"
                 loading="lazy"
                 (error)="onImageError($event)"
+                class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105"
                 />
             </span>
-            <span class="occasion__name">{{ occasion.Name }}</span>
+            <span class="mt-2 block text-center text-xs font-medium text-ink">{{ occasion.Name }}</span>
           </a>
         }
       </div>

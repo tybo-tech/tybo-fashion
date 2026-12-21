@@ -7,7 +7,6 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 @Component({
     selector: 'app-tui-sell-cta',
     templateUrl: './tui-sell-cta.component.html',
-    styleUrls: ['./tui-sell-cta.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

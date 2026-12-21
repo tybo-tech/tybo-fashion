@@ -18,7 +18,6 @@ import { OtherInfoService } from 'src/services/other-info.service';
 @Component({
     selector: 'app-tui-home',
     templateUrl: './tui-home.component.html',
-    styleUrls: ['./tui-home.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

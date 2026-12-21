@@ -1,37 +1,33 @@
-<!-- This navigation component is under construction and will be replaced with a new design soon. -->
-<!-- <app-navigation /> -->
 <app-tui-nav />
-<main class="main p-0">
+<main>
   <!-- Editorial hero -->
-  <section class="hero">
-    <div class="hero__media">
+  <section class="relative isolate flex min-h-[70vh] items-center overflow-hidden">
+    <div class="absolute inset-0 -z-10">
       <picture>
-        <source
-          srcset="assets/images/tui/hero-tybo-fashion.webp"
-          type="image/webp"
-        />
+        <source srcset="assets/images/tui/hero-tybo-fashion.webp" type="image/webp" />
         <img
           src="assets/images/tui/hero-tybo-fashion.png"
           alt="Tybo Fashion — African designers' ready-to-wear and made-to-order pieces"
           fetchpriority="high"
+          class="h-full w-full object-cover"
         />
       </picture>
-      <div class="hero__scrim"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10"></div>
     </div>
 
-    <div class="container hero__content">
-      <p class="hero__eyebrow">South African Designers</p>
-      <h1 class="hero__title">Made in Africa.<br />Made for the moment.</h1>
-      <p class="hero__subtitle">
+    <div class="mx-auto w-full max-w-[1200px] px-4 py-24 md:py-32">
+      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent">South African Designers</p>
+      <h1 class="mb-4 max-w-3xl text-4xl font-extrabold leading-tight text-white md:text-6xl">Made in Africa.<br />Made for the moment.</h1>
+      <p class="mb-8 max-w-xl text-base text-white/80">
         Discover ready-to-wear and made-to-order fashion from independent South
         African designers.
       </p>
-      <div class="hero__actions">
-        <a routerLink="/home/products" class="btn btn-warning btn-lg text-dark">
-          <i class="bi bi-bag me-2"></i> Shop New In
+      <div class="flex flex-wrap gap-3">
+        <a routerLink="/home/products" class="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-on-accent no-underline hover:bg-accent-hover">
+          <i class="bi bi-bag"></i> Shop New In
         </a>
-        <a routerLink="/home/shops" class="btn btn-outline-light btn-lg">
-          <i class="bi bi-stars me-2"></i> Explore Designers
+        <a routerLink="/home/shops" class="inline-flex items-center gap-2 rounded-md border border-white/60 px-5 py-3 text-sm font-semibold text-white no-underline hover:bg-white/10">
+          <i class="bi bi-stars"></i> Explore Designers
         </a>
       </div>
     </div>
@@ -44,10 +40,7 @@
   <app-tui-occasions />
 
   <!-- Featured designer -->
-  <app-tui-featured-designer
-    [company]="featuredDesigner"
-    [products]="products"
-  />
+  <app-tui-featured-designer [company]="featuredDesigner" [products]="products" />
 
   <!-- Made for real moments (portfolio inspiration) -->
   <app-tui-moments [items]="galleryItems" [limit]="6" />

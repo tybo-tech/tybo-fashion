@@ -12,7 +12,6 @@ import { ProductService } from 'src/services/product.service';
 @Component({
     selector: 'app-tui-new-in',
     templateUrl: './tui-new-in.component.html',
-    styleUrls: ['./tui-new-in.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

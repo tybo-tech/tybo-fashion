@@ -5,7 +5,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-home',
     templateUrl: './home.component.html',
-    styleUrls: ['./home.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,50 +1,30 @@
 <router-outlet></router-outlet>
-<!-- <app-cart *ngIf="ux?.Modal === UX_MODALS.cart" />
-<app-delivery-method *ngIf="ux?.Modal === UX_MODALS.delivery_method" />
-<app-checkout-customer *ngIf="ux?.Modal === UX_MODALS.customer_contact" />
-<app-shipping-info *ngIf="ux?.Modal === UX_MODALS.shipping_info" />
-<app-login-modal *ngIf="ux?.Modal === UX_MODALS.login" />
-<app-verify-email *ngIf="ux?.Modal === UX_MODALS.verify" />
-<app-sign-up-modal *ngIf="ux?.Modal === UX_MODALS.register" />
-<app-forgot-password-modal *ngIf="ux?.Modal === UX_MODALS.forgot" />
-<app-payments *ngIf="ux?.Modal === UX_MODALS.payments" />
-<app-show-banking-details *ngIf="ux?.Modal === UX_MODALS.banking_details"/> -->
-
-<!--PROFILE -->
-<!-- <app-my-profile *ngIf="ux?.Modal === UX_MODALS.profile"/>
-<app-profile-contact *ngIf="ux?.Modal === UX_MODALS.profile_contact"/>
-<app-profile-password *ngIf="ux?.Modal === UX_MODALS.profile_password"/>
-<app-profile-address *ngIf="ux?.Modal === UX_MODALS.profile_address"/>
-<app-profile-orders *ngIf="ux?.Modal === UX_MODALS.profile_orders"/>
-<app-profile-order *ngIf="ux?.Modal === UX_MODALS.profile_order"/>
-<app-profile-measurements *ngIf="ux?.Modal === UX_MODALS.profile_measurements"/>
-<app-favourite *ngIf="ux?.Modal === UX_MODALS.favorites"/> -->
 
 @if (ux && ux.Toast && ux.Toast.Message) {
   <div
-    class="toast slide-from-top"
+    class="fixed right-3 top-3 z-[1200] w-80 max-w-[92vw] overflow-hidden rounded-lg border border-border bg-surface shadow-panel"
     role="alert"
     [ngClass]="ux.Toast.Classes"
     aria-live="assertive"
     aria-atomic="true"
     >
-    <div class="toast-header">
-      <strong class="me-auto">
+    <div class="flex items-center justify-between border-b border-border/60 px-3 py-2">
+      <strong class="text-sm font-semibold">
         <i class="bi bi-info-fill"></i> {{ ux.Toast.Title }}
       </strong>
       <button
         (click)="clearToast()"
         type="button"
-        class="btn-close"
+        class="border-0 bg-transparent opacity-70 hover:opacity-100"
         aria-label="Close"
-      ></button>
+      ><i class="bi bi-x-lg"></i></button>
     </div>
-    <div class="toast-body">
+    <div class="px-3 py-2 text-sm">
       {{ ux.Toast.Message }}
       @if (ux.Toast.Link) {
         <a
           [href]="ux.Toast.Link"
-          class="btn btn-dark w-fit btn-sm mt-2 d-block mb-2"
+          class="mt-2 mb-2 block w-fit rounded-md bg-ink px-3 py-1.5 text-sm font-medium text-on-brand"
           >
           {{ ux.Toast.LinkText }}
         </a>
@@ -59,7 +39,6 @@
 @if (ux?.Modal === UX_MODALS.favorites) {
   <app-favourite />
 }
-
 @if (ux?.Modal === UX_MODALS.profile) {
   <app-my-profile />
 }
@@ -79,7 +58,5 @@
   <app-profile-order />
 }
 @if (ux?.Modal === UX_MODALS.profile_measurements) {
-  <app-profile-measurements
-    />
+  <app-profile-measurements />
 }
-

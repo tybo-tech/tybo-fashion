@@ -9,7 +9,6 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 @Component({
     selector: 'app-tui-trust-strip',
     templateUrl: './tui-trust-strip.component.html',
-    styleUrls: ['./tui-trust-strip.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

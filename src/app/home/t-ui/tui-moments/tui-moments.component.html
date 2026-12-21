@@ -1,32 +1,30 @@
 @if (moments.length) {
-  <section class="moments">
-    <div class="container">
-      <header class="moments__header">
+  <section class="py-14">
+    <div class="mx-auto max-w-[1200px] px-4">
+      <header class="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 class="moments__title">Made for real moments</h2>
-          <p class="moments__subtitle">
+          <h2 class="mb-1 text-2xl font-bold text-ink">Made for real moments</h2>
+          <p class="m-0 max-w-2xl text-sm text-subtle">
             Matric dances, weddings, graduations and everything worth dressing up
             for. See it, then make it yours.
           </p>
         </div>
-        <a routerLink="/home/shops" class="moments__link">
+        <a routerLink="/home/shops" class="inline-flex items-center gap-1 text-sm font-semibold text-ink no-underline hover:text-accent-hover">
           Find a designer
           <i class="bi bi-arrow-right"></i>
         </a>
       </header>
-      <div class="moments__grid">
+      <div class="grid grid-cols-2 gap-3 md:grid-cols-3">
         @for (item of moments; track item) {
-          <a
-            [routerLink]="linkFor(item)"
-            class="moment"
-            >
+          <a [routerLink]="linkFor(item)" class="group relative block overflow-hidden rounded-lg bg-background">
             <img
               [src]="item.ImageUrl || item.ItemValue?.coverImage"
               [alt]="title(item)"
               loading="lazy"
               (error)="onImageError($event)"
+              class="aspect-[4/5] w-full object-cover transition duration-300 group-hover:scale-105"
               />
-            <span class="moment__label">{{ title(item) }}</span>
+            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 py-2 text-sm font-semibold text-white">{{ title(item) }}</span>
           </a>
         }
       </div>

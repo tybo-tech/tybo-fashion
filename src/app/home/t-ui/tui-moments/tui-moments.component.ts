@@ -12,7 +12,6 @@ import { OtherInfo } from 'src/models/other-info.model';
 @Component({
     selector: 'app-tui-moments',
     templateUrl: './tui-moments.component.html',
-    styleUrls: ['./tui-moments.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
