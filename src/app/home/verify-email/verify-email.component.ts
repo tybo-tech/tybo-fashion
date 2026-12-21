@@ -7,7 +7,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-verify-email',
     templateUrl: './verify-email.component.html',
-    styleUrls: ['./verify-email.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

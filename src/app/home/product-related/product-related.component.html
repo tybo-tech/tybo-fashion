@@ -1,36 +1,17 @@
 @if (product && product.Company && products.length) {
-  <div
-    class="px-0 border rounded-2 shadow-0"
-    >
-    <div class="card">
-      <div class="card-body">
-        <h4 class="card-title">You may also like these</h4>
-        @for (item of products; track item) {
-          <a
-            [href]="url(item)"
-            class="d-flex mb-3"
-            >
-            <a class="me-3">
-              <img
-                [src]="item.FeaturedImageUrl"
-                style="width: 96px; height: 96px"
-                class="img-md img-thumbnail"
-                />
-            </a>
-            <div class="info">
-              <a class="nav-link mb-1">
-                {{ item.Name }}
-              </a>
-              <strong class="text-dark">
-                {{ item.RegularPrice | currency : "R" }}
-              </strong>
-              <small class="d-block text-success type-stock">
-                {{item.IsJustInTime}}
-              </small>
-            </div>
-          </a>
-        }
-      </div>
+  <div class="rounded-lg border border-border bg-surface shadow-card">
+    <div class="p-4">
+      <h4 class="mb-3 text-base font-semibold text-ink">You may also like these</h4>
+      @for (item of products; track item) {
+        <a [href]="url(item)" class="mb-3 flex gap-3 no-underline">
+          <img [src]="item.FeaturedImageUrl" class="h-24 w-24 shrink-0 rounded-md border border-border object-cover" alt="" />
+          <div class="min-w-0">
+            <span class="mb-1 block truncate text-sm font-medium text-ink">{{ item.Name }}</span>
+            <strong class="text-sm text-ink">{{ item.RegularPrice | currency : "R" }}</strong>
+            <small class="block text-xs text-status-success">{{item.IsJustInTime}}</small>
+          </div>
+        </a>
+      }
     </div>
   </div>
 }

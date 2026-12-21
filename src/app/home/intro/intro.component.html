@@ -1,14 +1,11 @@
-<div class="intro-section">
-  <div class="image-section">
-    <img [src]="image" [alt]="heading" />
+<div class="grid items-center gap-8 py-8 md:grid-cols-2">
+  <div class="overflow-hidden rounded-xl border border-border bg-background">
+    <img [src]="image" [alt]="heading" class="h-full w-full object-cover" />
   </div>
-  <div class="text-section">
-    <h2>{{ heading }}</h2>
-    <p [innerHTML]="about" class="description"></p>
-    <a
-      class="btn btn-primary"
-      [routerLink]="'/home/collections/' + (company?.Slug || '')"
-    >
+  <div>
+    <h2 class="mb-3 text-2xl font-bold text-ink">{{ heading }}</h2>
+    <p [innerHTML]="about" class="mb-5 text-sm leading-relaxed text-subtle"></p>
+    <a class="inline-flex rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent no-underline hover:bg-accent-hover" [routerLink]="'/home/collections/' + (company?.Slug || '')">
       Explore Collections
     </a>
   </div>

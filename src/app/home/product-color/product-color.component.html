@@ -1,12 +1,10 @@
 @if (product) {
-  <div class="d-flex gap-2 align-items-center" >
+  <div class="flex items-center gap-2">
     @if (code) {
-      <span class="code" [style.background]="code"></span>
+      <span class="inline-block h-4 w-4 rounded-full border border-border" [style.background]="code"></span>
     }
     @if (name) {
-      <span>
-        {{ name }}
-      </span>
+      <span class="text-sm text-foreground">{{ name }}</span>
     }
   </div>
 }

@@ -4,7 +4,6 @@ import { Company } from 'src/models/Company';
 @Component({
     selector: 'app-slides',
     templateUrl: './slides.component.html',
-    styleUrls: ['./slides.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

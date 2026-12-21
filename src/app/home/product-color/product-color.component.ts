@@ -4,7 +4,6 @@ import { Product } from 'src/models/Product';
 @Component({
     selector: 'app-product-color',
     templateUrl: './product-color.component.html',
-    styleUrls: ['./product-color.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

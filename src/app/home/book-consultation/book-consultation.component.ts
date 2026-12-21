@@ -4,7 +4,6 @@ import { Company } from 'src/models/Company';
 @Component({
     selector: 'app-book-consultation',
     templateUrl: './book-consultation.component.html',
-    styleUrls: ['./book-consultation.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

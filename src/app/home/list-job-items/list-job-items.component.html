@@ -1,19 +1,16 @@
-<!-- Modern Customer Job Items List -->
 @if (job) {
-  <div class="customer-job-items">
-    <div class="items-list">
+  <div>
+    <div class="divide-y divide-border overflow-hidden rounded-md border border-border">
       @for (jobItem of job.JobItems; track jobItem) {
-        <div class="customer-job-item">
-          <div class="item-image">
-            <img [src]="jobItem.FeaturedImageUrl" [alt]="jobItem.ItemName" class="img-fluid" />
+        <div class="flex items-center gap-3 p-3">
+          <div class="h-14 w-14 shrink-0 overflow-hidden rounded-md border border-border bg-background">
+            <img [src]="jobItem.FeaturedImageUrl" [alt]="jobItem.ItemName" class="h-full w-full object-cover" />
           </div>
-          <div class="item-details">
-            <h6 class="item-name">
-              {{ jobItem.Quantity }} x {{ jobItem.ItemName.substring(0, 30) }}{{ jobItem.ItemName.length > 30 ? '...' : '' }}
-            </h6>
-            <div class="item-meta">
-              <span class="item-price">{{ jobItem.UnitPrice * jobItem.Quantity | currency : "ZAR" : "symbol" : "1.2-2" }}</span>
-              <span class="item-size">Size: {{ jobItem.Size }}</span>
+          <div class="min-w-0 flex-1">
+            <h6 class="m-0 truncate text-sm font-semibold text-ink">{{ jobItem.Quantity }} x {{ jobItem.ItemName.substring(0, 30) }}{{ jobItem.ItemName.length > 30 ? '...' : '' }}</h6>
+            <div class="mt-0.5 flex items-center gap-3 text-xs text-subtle">
+              <span class="font-medium text-ink">{{ jobItem.UnitPrice * jobItem.Quantity | currency : "ZAR" : "symbol" : "1.2-2" }}</span>
+              <span>Size: {{ jobItem.Size }}</span>
             </div>
           </div>
         </div>

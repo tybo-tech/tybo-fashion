@@ -1,26 +1,18 @@
 @if (items?.length) {
-  <div class="gallery-grid">
+  <div class="grid grid-cols-2 gap-3 md:grid-cols-3">
     @for (item of items; track item) {
-      <div class="gallery-card" [routerLink]="'/'+item.ItemCode">
-        <img
-          [src]="item.ImageUrl"
-          [alt]="item.Name"
-          loading="lazy"
-          onerror="this.src='assets/images/placeholder.png'"
-          />
-        <div class="info">
-          <h5 [innerHTML]="item.Name"></h5>
+      <a class="group block overflow-hidden rounded-lg border border-border bg-surface no-underline" [routerLink]="'/'+item.ItemCode">
+        <img [src]="item.ImageUrl" [alt]="item.Name" loading="lazy" onerror="this.src='assets/images/placeholder.png'" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105" />
+        <div class="p-2">
+          <h5 class="m-0 truncate text-sm font-semibold text-ink" [innerHTML]="item.Name"></h5>
           @if (item.Decription) {
-            <h6 [innerHTML]="item.Decription"></h6>
+            <h6 class="m-0 truncate text-xs text-subtle" [innerHTML]="item.Decription"></h6>
           }
         </div>
-      </div>
+      </a>
     }
   </div>
 }
-
 @if (company && showMore) {
-  <app-see-more
-    [url]="'/home/work-show-case/' + company.CompanyId + '/' + company.Slug"
-  ></app-see-more>
+  <app-see-more [url]="'/home/work-show-case/' + company.CompanyId + '/' + company.Slug"></app-see-more>
 }

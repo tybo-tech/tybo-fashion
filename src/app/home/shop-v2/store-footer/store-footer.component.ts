@@ -4,7 +4,6 @@ import { Company } from 'src/models/Company';
 @Component({
     selector: 'app-store-footer',
     templateUrl: './store-footer.component.html',
-    styleUrls: ['./store-footer.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -4,7 +4,6 @@ import { Testimonial } from 'src/models/Company';
 @Component({
     selector: 'app-shop-feedback',
     templateUrl: './shop-feedback.component.html',
-    styleUrls: ['./shop-feedback.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

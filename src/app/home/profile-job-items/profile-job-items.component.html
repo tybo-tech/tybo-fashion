@@ -1,9 +1,8 @@
-<!-- Modern Profile Job Items Container -->
 @if (job && job.JobItems) {
-  <div class="profile-job-items-container">
+  <div class="flex flex-col gap-2">
     @for (item of job.JobItems; track item) {
       <div>
-        <app-profile-job-item [jobItem]="item" [job]="job"/>
+        <app-profile-job-item [jobItem]="item" [job]="job" />
       </div>
     }
   </div>

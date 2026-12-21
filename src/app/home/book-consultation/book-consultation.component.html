@@ -1,27 +1,12 @@
 @if (company) {
-  <div class="app-overlay">
-    <div class="my-modal full-height">
-      <app-modal-header-home
-        [title]="'Consultation with ' + company.Name"
-        (onClose)="onClose.emit()"
-        [show_x]="false"
-        />
-      <div class="actions">
-        <h6>Chat with Us on WhatsApp!</h6>
-        <p>Customize your message and start chatting with us right away.</p>
-        <textarea
-          [(ngModel)]="message"
-          class="custom-textarea"
-          rows="4"
-          placeholder="Type your message here..."
-        ></textarea>
-        <a
-          class="btn btn-primary d-flex align-items-center gap-2 mt-3"
-          [href]="whatsappLink"
-          target="_blank"
-          rel="noopener noreferrer"
-          (click)="onClose.emit()"
-          >
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+      <app-modal-header-home [title]="'Consultation with ' + company.Name" (onClose)="onClose.emit()" [show_x]="false" />
+      <div class="p-3">
+        <h6 class="mb-1 text-sm font-semibold text-ink">Chat with Us on WhatsApp!</h6>
+        <p class="mb-3 text-sm text-subtle">Customize your message and start chatting with us right away.</p>
+        <textarea [(ngModel)]="message" class="min-h-[100px] w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" rows="4" placeholder="Type your message here..."></textarea>
+        <a class="mt-3 flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent no-underline hover:bg-accent-hover" [href]="whatsappLink" target="_blank" rel="noopener noreferrer" (click)="onClose.emit()">
           <i class="bi bi-whatsapp"></i> Send on WhatsApp
         </a>
       </div>

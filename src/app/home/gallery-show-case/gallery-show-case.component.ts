@@ -11,7 +11,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-gallery-show-case',
     templateUrl: './gallery-show-case.component.html',
-    styleUrls: ['./gallery-show-case.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

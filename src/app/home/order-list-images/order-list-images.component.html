@@ -1,5 +1,5 @@
-<div class="image-container">
+<div class="relative flex h-10 items-center">
   @for (url of imageUrls; track url; let i = $index) {
-    <img [src]="url" [style.left.px]="i * 15" alt="Image {{ i + 1 }}" />
+    <img [src]="url" [style.left.px]="i * 15" alt="Image {{ i + 1 }}" class="absolute h-10 w-10 rounded-full border-2 border-white object-cover" />
   }
 </div>

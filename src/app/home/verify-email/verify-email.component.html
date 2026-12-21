@@ -1,26 +1,16 @@
 @if (job) {
-  <div class="app-overlay">
-    <div class="my-modal">
-      <div class="d-flex align-items-center justify-content-between header w-100">
-        <h4>Verify Email</h4>
-        <i class="bi bi-x-lg" (click)="closeCart()"></i>
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="w-[90%] max-w-[500px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+      <div class="flex w-full items-center justify-between border-b border-border px-4 py-3">
+        <h4 class="m-0 text-base font-semibold text-ink">Verify Email</h4>
+        <button type="button" class="border-0 bg-transparent text-subtle hover:text-ink" (click)="closeCart()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
       </div>
-      <div class="actions">
-        <h5 class="mb-3 mt-4">Enter the verification code sent to your email.</h5>
-        <div class="form-group">
-          <label for="address">
-            We have sent a verification code to your email. Please enter it below.
-          </label>
-          <input
-            type="number"
-            class="form-control"
-            id="address"
-            placeholder="0000"
-            [(ngModel)]="verification_code"
-            />
-          <button class="w-100 mb-2 btn btn-dark" (click)="closeCart()">
-            Verify
-          </button>
+      <div class="p-4">
+        <h5 class="mb-3 mt-2 text-sm font-semibold text-ink">Enter the verification code sent to your email.</h5>
+        <div class="mb-3">
+          <label for="address" class="mb-2 block text-xs text-subtle">We have sent a verification code to your email. Please enter it below.</label>
+          <input type="number" class="mb-2 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="address" placeholder="0000" [(ngModel)]="verification_code" />
+          <button type="button" class="w-full rounded-md bg-ink px-3 py-2 text-sm font-medium text-on-brand hover:opacity-90" (click)="closeCart()">Verify</button>
         </div>
       </div>
     </div>
