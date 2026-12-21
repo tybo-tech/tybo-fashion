@@ -5,7 +5,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-cart-icon',
     templateUrl: './cart-icon.component.html',
-    styleUrls: ['./cart-icon.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

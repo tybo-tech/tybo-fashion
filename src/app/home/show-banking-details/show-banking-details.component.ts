@@ -11,7 +11,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-show-banking-details',
     templateUrl: './show-banking-details.component.html',
-    styleUrls: ['./show-banking-details.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

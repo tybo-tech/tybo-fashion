@@ -1,23 +1,20 @@
 @if (job) {
-  <div class="app-overlay">
-    <div class="my-modal">
-      <div class="d-flex align-items-center gap-3 header w-100">
-        <i class="bi bi-arrow-left" (click)="open(UX_MODALS.cart)"></i>
-        <h4>Checkout</h4>
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+      <div class="flex w-full items-center gap-3 border-b border-border px-4 py-3">
+        <button type="button" class="border-0 bg-transparent text-ink" (click)="open(UX_MODALS.cart)" aria-label="Back to cart"><i class="bi bi-arrow-left"></i></button>
+        <h4 class="m-0 text-base font-semibold text-ink">Checkout</h4>
       </div>
-      <div class="body">
+      <div class="p-3">
         <app-list-job-items [job]="job" />
       </div>
-      <div class="actions">
+      <div class="border-t border-border p-3">
         <app-order-total [job]="job" />
       </div>
-      <div class="actions">
-        <app-choose-delivery-method
-          [job]="job"
-          (deliveryMethodChanged)="job.Shipping = $event; update_delivery()"
-          />
+      <div class="border-t border-border p-3">
+        <app-choose-delivery-method [job]="job" (deliveryMethodChanged)="job.Shipping = $event; update_delivery()" />
       </div>
-      <div class="actions">
+      <div class="border-t border-border p-3">
         <app-customer-job-details [job]="job" />
       </div>
     </div>

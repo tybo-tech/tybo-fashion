@@ -5,7 +5,6 @@ import { JobService } from 'src/services/job.service';
 @Component({
     selector: 'app-order-summary',
     templateUrl: './order-summary.component.html',
-    styleUrls: ['./order-summary.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

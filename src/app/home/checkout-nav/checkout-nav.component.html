@@ -1,20 +1,16 @@
-<section class="border-bottom p-2 bg-white mb-4">
-  <div class="container">
-    <div class="d-flex align-items-center justify-content-between">
-      <div class="d-flex gap-2 align-items-center">
-        @if (settings.hideBack) {
-          <span></span>
+<section class="mb-4 border-b border-border bg-surface px-2 py-2">
+  <div class="mx-auto flex max-w-[1200px] items-center justify-between px-2">
+    <div class="flex items-center gap-2">
+      @if (settings.hideBack) {
+        <span></span>
+      }
+      <a [routerLink]="settings.back" class="text-ink">
+        @if (!settings.hideBack) {
+          <i class="bi bi-arrow-left"></i>
         }
-        <a [routerLink]="settings.back"
-          >@if (!settings.hideBack) {
-          <i
-            class="bi bi-arrow-left pointer text-dark"
-            ></i
-            >
-          }</a>
-          <h4 class="h4 p-2">{{ settings.title }}</h4>
-        </div>
-        <p>{{ settings.subTitle }}</p>
-      </div>
+      </a>
+      <h4 class="m-0 p-2 text-lg font-semibold text-ink">{{ settings.title }}</h4>
     </div>
-  </section>
+    <p class="m-0 text-sm text-subtle">{{ settings.subTitle }}</p>
+  </div>
+</section>

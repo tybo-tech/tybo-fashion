@@ -1,29 +1,14 @@
-
 @if (job && items.length) {
-  <label class="mb-2">Pay full amount or 50% deposit?</label>
-  <ul class="list-group">
+  <label class="mb-2 block text-sm font-medium text-ink">Pay full amount or 50% deposit?</label>
+  <ul class="m-0 mb-4 list-none overflow-hidden rounded-md border border-border p-0">
     @for (option of items; track option) {
-      <label
-        [for]="option.value"
-        class="list-group-item d-flex justify-content-between align-items-center pointer"
-        >
-        <div class="d-flex gap-2 align-items-center">
-          <input
-            class="form-check-input m-0"
-            type="radio"
-            name="PaymentMethod"
-            [id]="option.value"
-            (change)="update_delivery()"
-            [value]="option.value"
-            [(ngModel)]="job.PaymentMethod"
-            />
-          <span class="form-check-label">
-            {{ option.name }}
-          </span>
+      <label [for]="option.value" class="flex cursor-pointer items-center justify-between border-b border-border px-3 py-3 last:border-0 hover:bg-background">
+        <div class="flex items-center gap-2">
+          <input class="m-0 accent-[var(--accent)]" type="radio" name="PaymentMethod" [id]="option.value" (change)="update_delivery()" [value]="option.value" [(ngModel)]="job.PaymentMethod" />
+          <span class="text-sm text-foreground">{{ option.name }}</span>
         </div>
       </label>
     }
   </ul>
 }
-
-<app-show-banking-details/>
+<app-show-banking-details />

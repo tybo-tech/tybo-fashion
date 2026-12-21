@@ -7,7 +7,6 @@ import { environment } from 'src/environments/environment';
 @Component({
     selector: 'app-payfast',
     templateUrl: './payfast.component.html',
-    styleUrls: ['./payfast.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

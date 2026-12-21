@@ -5,7 +5,6 @@ import { Job } from 'src/models/job.model';
 @Component({
     selector: 'app-choose-delivery-method',
     templateUrl: './choose-delivery-method.component.html',
-    styleUrls: ['./choose-delivery-method.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

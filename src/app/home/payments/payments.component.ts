@@ -12,7 +12,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-payments',
     templateUrl: './payments.component.html',
-    styleUrls: ['./payments.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

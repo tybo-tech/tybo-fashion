@@ -1,6 +1,6 @@
-<div class="cart-icon pointer" (click)="uxService.show_cart_modal()">
-    <img src="assets/images/tui/shopping-cart-icon.svg" alt="" />
-    <span class="cart-count">
-      {{ cartCount }}
-    </span>
-  </div>
+<button type="button" class="relative inline-flex cursor-pointer items-center border-0 bg-transparent" (click)="uxService.show_cart_modal()" aria-label="Open cart">
+  <img src="assets/images/tui/shopping-cart-icon.svg" alt="" class="h-6 w-6" />
+  <span class="absolute -right-2 -top-2 rounded-full bg-accent px-1 text-[10px] font-semibold text-on-accent">
+    {{ cartCount }}
+  </span>
+</button>

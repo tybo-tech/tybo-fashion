@@ -9,7 +9,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-delivery-method',
     templateUrl: './delivery-method.component.html',
-    styleUrls: ['./delivery-method.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

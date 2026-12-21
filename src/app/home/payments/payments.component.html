@@ -1,4 +1,5 @@
 <app-checkout-nav [settings]="settings" />
+
 @if (showContactUs) {
   <app-contact-us-modal
     (closeModal)="showContactUs = false"
@@ -8,52 +9,40 @@
     [senderName]="user?.Name || ''"
     />
 }
+
 @if (job) {
   <section class="mt-4">
-    <div class="container pt-4">
+    <div class="mx-auto max-w-[1200px] px-4 pt-4">
       @if (isPaymentCancelled) {
-        <div class="alert alert-warning" role="alert">
-          <h4><i class="bi bi-exclamation-triangle"></i> Payment cancelled</h4>
-          <p>
+        <div class="mb-4 rounded-md border border-status-warning/40 bg-status-warning/10 p-4 text-sm text-foreground" role="alert">
+          <h4 class="mb-1 flex items-center gap-2 text-base font-semibold text-ink">
+            <i class="bi bi-exclamation-triangle text-status-warning"></i> Payment cancelled
+          </h4>
+          <p class="m-0">
             Your payment was cancelled. Please try again or
-            <a
-              (click)="showContactUs = true"
-              href="javascript:void(0)"
-              class="text-primary text-decoration-underline"
-              >
-              contact us
-            </a>
+            <a (click)="showContactUs = true" href="javascript:void(0)" class="text-brand underline">contact us</a>
             if you need help.
           </p>
         </div>
       }
-      <div class="checkout-section grid-2">
-        <div class="details">
-          <h5 class="mt-4">Payments</h5>
-          <app-choose-payment-amount
-            (deliveryMethodChanged)="payment_amount_changed($event)"
-            [job]="job"
-            />
+      <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_360px]">
+        <div>
+          <h5 class="mb-3 mt-4 text-base font-semibold text-ink">Payments</h5>
+          <app-choose-payment-amount (deliveryMethodChanged)="payment_amount_changed($event)" [job]="job" />
           <div class="mb-5"></div>
-          <app-choose-payment-method
-            (deliveryMethodChanged)="job.PaymentMethod = $event; update_cart()"
-            [job]="job"
-            />
-          <div class="actions mt-3 mb-5">
+          <app-choose-payment-method (deliveryMethodChanged)="job.PaymentMethod = $event; update_cart()" [job]="job" />
+          <div class="mb-5 mt-3">
             @if (is_payfast) {
               <app-payfast [job]="job" />
             }
             @if (is_bank) {
-              <button
-                (click)="placeOrder()"
-                class="w-100 btn btn-primary"
-                >
+              <button (click)="placeOrder()" class="flex w-full items-center justify-center gap-2 rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover">
                 Place order <i class="bi bi-check"></i>
               </button>
             }
           </div>
         </div>
-        <div class="summary" sty>
+        <div class="h-fit md:sticky md:top-20">
           <app-order-summary [job]="job" />
         </div>
       </div>
