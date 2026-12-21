@@ -9,7 +9,6 @@ interface NavItem {
 @Component({
     selector: 'app-navigation',
     templateUrl: './navigation.component.html',
-    styleUrls: ['./navigation.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -67,6 +67,6 @@
   position: sticky;
   top: $top;
   z-index: $z;
-  background: var(--admin-surface);
+  background: var(--surface, #fff);
   box-shadow: 0 10px 14px -14px rgba(15, 23, 42, 0.35);
 }

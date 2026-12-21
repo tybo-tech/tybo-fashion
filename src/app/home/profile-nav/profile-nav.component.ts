@@ -6,7 +6,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-profile-nav',
     templateUrl: './profile-nav.component.html',
-    styleUrls: ['./profile-nav.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,34 +1,28 @@
-<div class="menu-items">
+<div class="flex flex-col gap-1 p-2">
   @for (item of menu; track item) {
-    <div class="menu-item">
-      <i [ngClass]="item.icon"></i>
-      @if (!item.children) {
-        <a
-          [routerLink]="item.link"
-          routerLinkActive="active"
-          >{{ item.name }}</a
-          >
+    <div class="rounded-md">
+      <div class="flex items-center gap-2 px-2 py-1.5 text-sm text-foreground">
+        <i [ngClass]="item.icon" class="text-subtle"></i>
+        @if (!item.children) {
+          <a class="text-foreground no-underline hover:text-accent-hover" [routerLink]="item.link" routerLinkActive="font-semibold text-ink">{{ item.name }}</a>
         }
         @if (item.children) {
-          <a
-            >{{ item.name }}
-            @if (item.children) {
-              <div
-                class="sub-menu"
-                [ngClass]="{ show: item.show }"
-                >
-                @for (child of item.children; track child) {
-                  <div class="menu-item">
-                    <i [ngClass]="child.icon"></i>
-                    <a [routerLink]="child.link" routerLinkActive="active">{{
-                      child.name
-                    }}</a>
-                  </div>
-                }
-              </div>
-              }</a
-              >
-            }
-          </div>
+          <button type="button" class="flex flex-1 items-center justify-between border-0 bg-transparent text-left text-sm text-foreground hover:text-ink">
+            {{ item.name }}
+            <i class="bi bi-chevron-down text-xs"></i>
+          </button>
         }
       </div>
+      @if (item.children) {
+        <div class="ml-6 flex flex-col gap-1" [class.hidden]="!item.show">
+          @for (child of item.children; track child) {
+            <div class="flex items-center gap-2 px-2 py-1 text-sm">
+              <i [ngClass]="child.icon" class="text-subtle"></i>
+              <a class="text-foreground no-underline hover:text-accent-hover" [routerLink]="child.link" routerLinkActive="font-semibold text-ink">{{ child.name }}</a>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

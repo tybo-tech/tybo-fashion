@@ -8,7 +8,6 @@ import { UserService } from 'src/services/user.service';
 @Component({
     selector: 'app-phone-nav',
     templateUrl: './phone-nav.component.html',
-    styleUrls: ['./phone-nav.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

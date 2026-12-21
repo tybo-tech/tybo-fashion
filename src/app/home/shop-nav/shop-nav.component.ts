@@ -10,7 +10,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-shop-nav',
     templateUrl: './shop-nav.component.html',
-    styleUrls: ['./shop-nav.component.scss'],
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false

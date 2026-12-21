@@ -1,31 +1,16 @@
-<div class="main-nav">
-  <div
-    class="container w-100 d-flex align-items-center justify-content-between"
-    >
+<div class="border-b border-border bg-surface">
+  <div class="mx-auto flex w-full max-w-[1200px] items-center justify-between px-4 py-3">
     <app-logo />
-    <div class="nav-items d-flex gap-2">
-      <div class="d-flex align-items-center justify-end"></div>
-
+    <div class="flex items-center gap-2">
+      <div class="flex items-center justify-end"></div>
       @for (item of navItems; track item) {
-        <a
-          [routerLink]="item.link"
-          [routerLinkActive]="'active'"
-          [routerLinkActiveOptions]="{ exact: true }"
-          >{{ item.name }}</a
-          >
-        }
-      </div>
+        <a class="text-sm text-foreground no-underline hover:text-accent-hover" [routerLink]="item.link" [routerLinkActive]="'font-semibold text-ink'" [routerLinkActiveOptions]="{ exact: true }">{{ item.name }}</a>
+      }
     </div>
   </div>
+</div>
 
-  <app-phone-top-bar
-    [logo_url_to]="logo_url_to"
-    [logo_url]="logo_url"
-    (toggleNav)="nav_open = !nav_open"
-    />
-  @if (nav_open) {
-    <app-phone-nav
-      [navItems]="navItems"
-      (nav_closed)="nav_open = false"
-      />
-  }
+<app-phone-top-bar [logo_url_to]="logo_url_to" [logo_url]="logo_url" (toggleNav)="nav_open = !nav_open" />
+@if (nav_open) {
+  <app-phone-nav [navItems]="navItems" (nav_closed)="nav_open = false" />
+}

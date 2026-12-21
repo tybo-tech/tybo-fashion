@@ -6,7 +6,6 @@ import { HeroHeaderData } from 'src/models/HeroHeaderData';
 @Component({
     selector: 'app-hero-header',
     templateUrl: './hero-header.component.html',
-    styleUrls: ['./hero-header.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [CommonModule, RouterModule]
 })

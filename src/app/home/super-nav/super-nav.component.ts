@@ -3,7 +3,6 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 @Component({
     selector: 'app-super-nav',
     templateUrl: './super-nav.component.html',
-    styleUrls: ['./super-nav.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
