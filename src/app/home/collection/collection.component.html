@@ -1,33 +1,16 @@
-<section class="nav-section">
-  <div class="box">
-    <app-tui-nav [company]="company" [showBack]="true" />
-    <app-mobile-back
-      [text]="collectionId"
-      [showShare]="true"
-      (onShare)="onShare()"
-      [customLink]="'/home/collections/zalou/' + type"
-      />
-  </div>
+<section>
+  <app-tui-nav [company]="company" [showBack]="true" />
+  <app-mobile-back [text]="collectionId" [showShare]="true" (onShare)="onShare()" [customLink]="'/home/collections/zalou/' + type" />
 </section>
 
 <section>
-  <div class="box mt-5 p-3">
-    <!-- <h1 class="text-center page-title">
-    {{collectionId}}
-  </h1>
-  <p class="text-center max-600 mb-4">
-    Explore more products from this collection. Find the perfect piece for any
-  </p> -->
-  @if (products && products.length) {
-    <div class="grid-4 p-2">
-      @for (product of products; track product) {
-        <app-product-card
-          class="w-100 d-block"
-          [companySlug]="product.CompanyId"
-          [product]="product"
-          />
-      }
-    </div>
-  }
-</div>
+  <div class="mx-auto mt-5 max-w-[1200px] p-3">
+    @if (products && products.length) {
+      <div class="grid grid-cols-2 gap-3 p-2 md:grid-cols-4">
+        @for (product of products; track product) {
+          <app-product-card class="block w-full" [companySlug]="product.CompanyId" [product]="product" />
+        }
+      </div>
+    }
+  </div>
 </section>

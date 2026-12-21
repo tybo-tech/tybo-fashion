@@ -9,7 +9,6 @@ import { finalize, catchError, of } from 'rxjs';
 @Component({
     selector: 'app-category-section',
     templateUrl: './category-section.component.html',
-    styleUrls: ['./category-section.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [CategoryCardComponent, RouterModule, FormsModule]
 })

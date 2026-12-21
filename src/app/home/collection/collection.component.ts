@@ -11,7 +11,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-collection',
     templateUrl: './collection.component.html',
-    styleUrls: ['./collection.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

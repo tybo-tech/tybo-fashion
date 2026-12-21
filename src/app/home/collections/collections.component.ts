@@ -7,7 +7,6 @@ import { Category, CategoryService } from 'src/services/category.service';
 @Component({
     selector: 'app-collections',
     templateUrl: './collections.component.html',
-    styleUrls: ['./collections.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

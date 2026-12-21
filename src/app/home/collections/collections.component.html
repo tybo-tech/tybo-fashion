@@ -1,34 +1,23 @@
 @if (category && !loading) {
   @if (company && company.Metadata) {
-    <main class="main p-0">
-      <section class="nav-section">
-        <div class="box">
-          <app-tui-nav [company]="company" [showShare]="true" [showBack]="true" />
-        </div>
+    <main>
+      <section>
+        <app-tui-nav [company]="company" [showShare]="true" [showBack]="true" />
       </section>
       @if (heroHeaderData) {
         <app-mobile-back [text]="heroHeaderData.title" />
       }
       @if (heroHeaderData && heroHeaderData.image) {
-        <app-hero-header
-          [data]="heroHeaderData"
-        ></app-hero-header>
+        <app-hero-header [data]="heroHeaderData"></app-hero-header>
       }
-      <section class="category-section fade-in mt-5 mb-5">
-        <div class="container">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h6 class="section-title">{{ category.Name }}</h6>
+      <section class="fade-in mb-5 mt-5">
+        <div class="mx-auto max-w-[1200px] px-4">
+          <div class="mb-3 flex items-center justify-between">
+            <h6 class="m-0 text-sm font-semibold uppercase tracking-wide text-ink">{{ category.Name }}</h6>
           </div>
-          <div class="row">
+          <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
             @for (child of category.Children; track child) {
-              <div
-                class="col-md-3 col-6 mb-3"
-                >
-                <app-category-card
-                  [category]="child"
-                  [slug]="category.Company?.Slug || ''"
-                ></app-category-card>
-              </div>
+              <app-category-card [category]="child" [slug]="category.Company?.Slug || ''"></app-category-card>
             }
           </div>
         </div>
@@ -40,5 +29,7 @@
 
 <!-- Loading -->
 @if (loading) {
-  <div class="loading"></div>
+  <div class="py-16 text-center">
+    <span class="mx-auto block h-8 w-8 animate-spin rounded-full border-2 border-border border-t-foreground"></span>
+  </div>
 }

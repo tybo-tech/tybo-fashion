@@ -15,7 +15,6 @@ import { Product } from 'src/models/Product';
 @Component({
     selector: 'app-tui-featured-designer',
     templateUrl: './tui-featured-designer.component.html',
-    styleUrls: ['./tui-featured-designer.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

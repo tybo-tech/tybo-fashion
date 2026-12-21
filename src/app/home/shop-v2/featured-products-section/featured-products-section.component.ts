@@ -4,7 +4,6 @@ import { Product } from "src/models/Product";
 @Component({
     selector: 'app-featured-products-section',
     templateUrl: './featured-products-section.component.html',
-    styleUrls: ['./featured-products-section.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

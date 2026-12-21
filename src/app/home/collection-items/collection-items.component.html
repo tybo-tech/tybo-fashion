@@ -1,39 +1,27 @@
 @if (company) {
-  <div class="max-500">
+  <div class="mx-auto max-w-[900px]">
     <div class="mt-1 p-3">
-      <nav aria-label="breadcrumb ">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item">
-            <a [routerLink]="['/', company.Slug]">{{ company.Name }}</a>
-          </li>
-          <li class="breadcrumb-item">
-            <a [routerLink]="['/', company.Slug, 'collections']">Collections</a>
-          </li>
-          <li class="breadcrumb-item active" aria-current="page">
-            <small [innerHTML]="category"> </small>
-          </li>
+      <nav aria-label="breadcrumb">
+        <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-subtle">
+          <li><a class="text-foreground no-underline hover:text-accent-hover" [routerLink]="['/', company.Slug]">{{ company.Name }}</a></li>
+          <li class="text-border-strong">/</li>
+          <li><a class="text-foreground no-underline hover:text-accent-hover" [routerLink]="['/', company.Slug, 'collections']">Collections</a></li>
+          <li class="text-border-strong">/</li>
+          <li class="text-subtle" aria-current="page"><small [innerHTML]="category"></small></li>
         </ol>
       </nav>
     </div>
-    <h4 class="mt-0 p-3" [innerHTML]="category"></h4>
+    <h4 class="mt-0 p-3 text-lg font-semibold text-ink" [innerHTML]="category"></h4>
     @if (company && company.Products && company.Products.length) {
-      <div
-        class="collections"
-        >
+      <div class="grid grid-cols-2 gap-5 p-5">
         @for (product of company.Products; track product) {
-          <app-product-card
-            [product]="product"
-            [companySlug]="company.Slug"
-            class="product-card"
-            />
+          <app-product-card [product]="product" [companySlug]="company.Slug" class="w-full" />
         }
       </div>
     }
     @if (company && (!company.Products || company.Products.length)) {
-      <div
-        class="p-4"
-        >
-        <div class="alert alert-info">No products found in this category</div>
+      <div class="p-4">
+        <div class="rounded-md border border-status-info/30 bg-status-info/5 p-3 text-sm text-foreground">No products found in this category</div>
       </div>
     }
   </div>

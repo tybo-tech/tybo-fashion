@@ -1,61 +1,45 @@
 @if (company && name) {
-  <section class="designer">
-    <div class="container">
-      <div class="designer__grid">
+  <section class="py-14">
+    <div class="mx-auto max-w-[1200px] px-4">
+      <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
         <!-- Brand / editorial image -->
-        <div class="designer__media">
+        <div class="relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-background">
           @if (heroImage) {
-            <img
-              [src]="heroImage"
-              [alt]="name"
-              loading="lazy"
-              (error)="onImageError($event)"
-              />
+            <img [src]="heroImage" [alt]="name" loading="lazy" (error)="onImageError($event)" class="h-full w-full object-cover" />
           } @else {
-            <div class="designer__initial">{{ initial }}</div>
+            <div class="flex h-full items-center justify-center text-6xl font-bold text-border-strong">{{ initial }}</div>
           }
           @if (logo) {
-            <img
-              class="designer__badge"
-              [src]="logo"
-              [alt]="name + ' logo'"
-              loading="lazy"
-              (error)="onImageError($event)"
-              />
+            <img class="absolute bottom-3 left-3 h-12 w-12 rounded-full border border-border bg-white object-contain p-1" [src]="logo" [alt]="name + ' logo'" loading="lazy" (error)="onImageError($event)" />
           }
         </div>
         <!-- Story -->
-        <div class="designer__body">
-          <p class="designer__eyebrow">Meet the designer</p>
-          <h2 class="designer__name">{{ name }}</h2>
+        <div>
+          <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">Meet the designer</p>
+          <h2 class="mb-3 text-3xl font-extrabold text-ink">{{ name }}</h2>
           @if (about) {
-            <p class="designer__about">{{ about }}</p>
+            <p class="mb-4 text-sm leading-relaxed text-subtle">{{ about }}</p>
           }
-          <ul class="designer__meta">
+          <ul class="m-0 mb-6 flex list-none flex-wrap gap-4 p-0 text-sm text-foreground">
             @if (city) {
-              <li>
-                <i class="bi bi-geo-alt"></i> {{ city }}
-              </li>
+              <li class="flex items-center gap-1"><i class="bi bi-geo-alt text-accent"></i> {{ city }}</li>
             }
             @for (label of stockLabels; track label) {
-              <li>
-                <i class="bi bi-check2-circle"></i> {{ label }}
-              </li>
+              <li class="flex items-center gap-1"><i class="bi bi-check2-circle text-accent"></i> {{ label }}</li>
             }
           </ul>
-          <a [routerLink]="shopUrl" class="designer__cta">
+          <a [routerLink]="shopUrl" class="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-semibold text-on-brand no-underline hover:opacity-90">
             Shop {{ name }}
             <i class="bi bi-arrow-right"></i>
           </a>
         </div>
       </div>
+
       <!-- Selected pieces -->
       @if (selected.length) {
-        <div class="designer__products">
+        <div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
           @for (product of selected; track product) {
-            <app-tui-product-card
-              [product]="product"
-            ></app-tui-product-card>
+            <app-tui-product-card [product]="product"></app-tui-product-card>
           }
         </div>
       }

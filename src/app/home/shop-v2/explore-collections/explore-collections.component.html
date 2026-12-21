@@ -1,34 +1,18 @@
 @if (showBookConsultation && company) {
-  <app-book-consultation
-    [company]="company"
-    (onClose)="showBookConsultation = false"
-    />
+  <app-book-consultation [company]="company" (onClose)="showBookConsultation = false" />
 }
 @if (company && company.Metadata) {
-  <main class="main p-0">
-    <section class="nav-section">
-      <div class="box">
-        <app-tui-nav
-          [company]="company"
-          [showShare]="true"
-          [showBack]="true"
-          (onShare)="onShare()"
-          />
-      </div>
+  <main>
+    <section>
+      <app-tui-nav [company]="company" [showShare]="true" [showBack]="true" (onShare)="onShare()" />
     </section>
     @if (heroHeaderData && heroHeaderData.image) {
-      <app-hero-header
-        (showBookConsultation)="showBookConsultation = true"
-        [data]="heroHeaderData"
-      ></app-hero-header>
+      <app-hero-header (showBookConsultation)="showBookConsultation = true" [data]="heroHeaderData"></app-hero-header>
     }
-    <section class="fade-in mt-5 mb-5">
-      <div class="container">
+    <section class="fade-in mb-5 mt-5">
+      <div class="mx-auto max-w-[1200px] px-4">
         @for (category of categories; track category) {
-          <app-category-section
-            [category]="category"
-            [slug]="slug"
-            />
+          <app-category-section [category]="category" [slug]="slug" />
         }
       </div>
     </section>

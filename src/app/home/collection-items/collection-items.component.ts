@@ -7,7 +7,6 @@ import { UserService } from 'src/services/user.service';
 @Component({
     selector: 'app-collection-items',
     templateUrl: './collection-items.component.html',
-    styleUrls: ['./collection-items.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
