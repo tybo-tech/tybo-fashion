@@ -7,7 +7,6 @@ import { UserService } from 'src/services/user.service';
 @Component({
     selector: 'app-users',
     templateUrl: './users.component.html',
-    styleUrls: ['./users.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,12 +1,12 @@
 @if (user) {
-  <div class="app-overlay">
-    <div class="my-modal cloud full-height">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
       <app-admin-modal-header
         title="Add User"
         [show_x]="false"
         (onClose)="closed.emit()"
         />
-      <div class="actions">
+      <div class="p-3">
         <form>
           <app-admin-input
             label="Name"
@@ -44,7 +44,7 @@
             placeholder="**** **** ****"
             (inputChanged)="user.Password = $event"
             />
-          <button type="submit" class="w-100 btn btn-dark mb-2" (click)="save()">
+          <button type="submit" class="mb-2 w-full rounded-md bg-ink px-3 py-2 text-sm font-medium text-on-brand hover:opacity-90" (click)="save()">
             Update user
           </button>
         </form>

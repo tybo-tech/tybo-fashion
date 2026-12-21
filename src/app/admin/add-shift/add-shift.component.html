@@ -1,68 +1,56 @@
 @if (user && shift) {
-  <div class="app-overlay">
-    <div class="my-modal cloud full-height">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
       <app-admin-modal-header
         (onClose)="onClose.emit()"
         title="Capture a shift"
         />
-      <div class="actions">
-        <form class="row p-2">
-          <div class="col-6">
-            <app-admin-input
-              label="Type"
-              type="select"
-              [options]="shiftTypes"
-              [value]="shift.Type"
-              placeholder="Select shift type"
-              (inputChanged)="shift.Type = $event; dateChanged()"
-              />
-          </div>
-          <div class="col-6">
-            <app-admin-input
-              label="Shift Date"
-              type="date"
-              [value]="shift.ShiftDate"
-              placeholder="Date"
-              (inputChanged)="shift.ShiftDate = $event"
-              />
-          </div>
-          <div class="col-6">
-            <app-admin-input
-              label="Time In"
-              type="time"
-              [value]="shift.StartTime"
-              placeholder="Start Time"
-              (inputChanged)="shift.StartTime = $event"
-              />
-          </div>
-          <div class="col-6">
-            <app-admin-input
-              label="Time Out"
-              type="time"
-              [value]="shift.EndTime"
-              placeholder="End Time"
-              (inputChanged)="shift.EndTime = $event"
-              />
-          </div>
-          <div class="col-6">
-            <app-admin-input
-              label="Earnings"
-              type="number"
-              [value]="shift.Price"
-              placeholder="Price"
-              (inputChanged)="shift.Price = $event"
-              />
-          </div>
-          <div class="col-6">
-            <app-admin-input
-              label="Total Earnings"
-              type="number"
-              [value]="shift.TotalPrice"
-              placeholder="Total Price"
-              (inputChanged)="shift.TotalPrice = $event"
-              />
-          </div>
-          <div class="col-12">
+      <div class="p-2">
+        <form class="grid grid-cols-1 gap-2 p-2 sm:grid-cols-2">
+          <app-admin-input
+            label="Type"
+            type="select"
+            [options]="shiftTypes"
+            [value]="shift.Type"
+            placeholder="Select shift type"
+            (inputChanged)="shift.Type = $event; dateChanged()"
+            />
+          <app-admin-input
+            label="Shift Date"
+            type="date"
+            [value]="shift.ShiftDate"
+            placeholder="Date"
+            (inputChanged)="shift.ShiftDate = $event"
+            />
+          <app-admin-input
+            label="Time In"
+            type="time"
+            [value]="shift.StartTime"
+            placeholder="Start Time"
+            (inputChanged)="shift.StartTime = $event"
+            />
+          <app-admin-input
+            label="Time Out"
+            type="time"
+            [value]="shift.EndTime"
+            placeholder="End Time"
+            (inputChanged)="shift.EndTime = $event"
+            />
+          <app-admin-input
+            label="Earnings"
+            type="number"
+            [value]="shift.Price"
+            placeholder="Price"
+            (inputChanged)="shift.Price = $event"
+            />
+          <app-admin-input
+            label="Total Earnings"
+            type="number"
+            [value]="shift.TotalPrice"
+            placeholder="Total Price"
+            (inputChanged)="shift.TotalPrice = $event"
+            />
+          <div class="sm:col-span-2">
             <app-admin-input
               label="Notes"
               type="textarea"
@@ -71,11 +59,7 @@
               (inputChanged)="shift.Notes = $event"
               />
           </div>
-          <button
-            type="submit"
-            class="w-100 btn btn-dark mb-2 mt-2"
-            (click)="save()"
-            >
+          <button type="submit" class="mb-2 mt-2 w-full rounded-md bg-ink px-3 py-2 text-sm font-medium text-on-brand hover:opacity-90 sm:col-span-2" (click)="save()">
             Update
           </button>
         </form>

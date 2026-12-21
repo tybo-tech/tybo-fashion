@@ -4,7 +4,6 @@ import { initUserShift, User, UserShift } from 'src/models/user.model';
 @Component({
     selector: 'app-add-shift',
     templateUrl: './add-shift.component.html',
-    styleUrls: ['./add-shift.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
