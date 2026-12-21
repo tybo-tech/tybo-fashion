@@ -1,16 +1,11 @@
 @for (item of items; track item) {
-  <div class="">
-    <h5>
-      {{ item.ProductId }}
-    </h5>
-    <div class="images">
+  <div class="mb-6 rounded-card border border-border bg-surface p-4 shadow-card">
+    <h5 class="mb-3 text-sm font-semibold text-ink">{{ item.ProductId }}</h5>
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
       @for (img of item.Images; track img) {
-        <div class="image">
-          <img [src]="img" alt="" class="mb-3" loading="lazy" />
-          <button
-            class="btn btn-danger w-100"
-            (click)="deleteImage(item, img)"
-            >
+        <div class="overflow-hidden rounded-md border border-border">
+          <img [src]="img" alt="" class="mb-0 block h-32 w-full object-cover" loading="lazy" />
+          <button type="button" class="w-full border-0 bg-status-danger px-3 py-1.5 text-xs font-medium text-white hover:opacity-90" (click)="deleteImage(item, img)">
             Delete
           </button>
         </div>

@@ -6,7 +6,6 @@ import { ShopService } from 'src/services/shop.service';
 @Component({
     selector: 'app-super-company',
     templateUrl: './super-company.component.html',
-    styleUrls: ['./super-company.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

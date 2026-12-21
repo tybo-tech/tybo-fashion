@@ -1,42 +1,22 @@
 @if (company) {
   <section>
-    <div class="container">
-      <h1 class="mt-5 h4 ">
-        <i class="bi bi-building"></i> {{ company.Name }}
+    <div class="mx-auto max-w-[1200px] px-4">
+      <h1 class="mt-5 mb-2 flex items-center gap-2 text-lg font-semibold text-ink">
+        <i class="bi bi-building text-accent"></i> {{ company.Name }}
       </h1>
-      <p class="mb-4">
-        {{ company.Description }}
-      </p>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-body">
-        <h5 class="card-title
-        text-left">Contact Details</h5>
-            <p class="card-text">
-              <strong>Company Name:</strong> {{ company.Name }}
-            </p>
-            <p class="card-text">
-              <strong>Company Email:</strong> {{ company.Email }}
-            </p>
-            <p class="card-text">
-              <strong>Company Phone:</strong> {{ company.Phone }}
-            </p>
-          </div>
+      <p class="mb-4 text-sm text-subtle">{{ company.Description }}</p>
+      <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div class="rounded-card border border-border bg-surface p-4 shadow-card">
+          <h5 class="mb-3 text-sm font-semibold text-ink">Contact Details</h5>
+          <p class="mb-1 text-sm text-foreground"><strong class="text-ink">Company Name:</strong> {{ company.Name }}</p>
+          <p class="mb-1 text-sm text-foreground"><strong class="text-ink">Company Email:</strong> {{ company.Email }}</p>
+          <p class="mb-0 text-sm text-foreground"><strong class="text-ink">Company Phone:</strong> {{ company.Phone }}</p>
         </div>
-        <div class="card">
-          <div class="card-body">
-        <h5 class="card-title
-        text-left">Address</h5>
-            <p class="card-text">
-              <strong>Company Address:</strong> {{ company.AddressLine }}
-            </p>
-            <p class="card-text">
-              <strong>City:</strong> {{ company.City }}
-            </p>
-            <p class="card-text">
-              <strong>Postal Code:</strong> {{ company.PostalCode }}
-            </p>
-          </div>
+        <div class="rounded-card border border-border bg-surface p-4 shadow-card">
+          <h5 class="mb-3 text-sm font-semibold text-ink">Address</h5>
+          <p class="mb-1 text-sm text-foreground"><strong class="text-ink">Company Address:</strong> {{ company.AddressLine }}</p>
+          <p class="mb-1 text-sm text-foreground"><strong class="text-ink">City:</strong> {{ company.City }}</p>
+          <p class="mb-0 text-sm text-foreground"><strong class="text-ink">Postal Code:</strong> {{ company.PostalCode }}</p>
         </div>
       </div>
     </div>

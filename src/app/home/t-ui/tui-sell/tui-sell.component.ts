@@ -10,7 +10,6 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 @Component({
     selector: 'app-tui-sell',
     templateUrl: './tui-sell.component.html',
-    styleUrls: ['./tui-sell.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
