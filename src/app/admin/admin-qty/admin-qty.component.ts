@@ -3,7 +3,6 @@ import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy
 @Component({
     selector: 'app-admin-qty',
     templateUrl: './admin-qty.component.html',
-    styleUrls: ['./admin-qty.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

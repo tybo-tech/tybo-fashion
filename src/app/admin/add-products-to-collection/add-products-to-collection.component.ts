@@ -5,7 +5,6 @@ import { OtherInfo } from 'src/models/other-info.model';
 @Component({
     selector: 'app-add-products-to-collection',
     templateUrl: './add-products-to-collection.component.html',
-    styleUrls: ['./add-products-to-collection.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

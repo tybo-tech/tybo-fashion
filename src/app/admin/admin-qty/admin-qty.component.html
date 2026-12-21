@@ -1,8 +1,8 @@
-<!-- Modern Quantity Control -->
-<div class="modern-qty-control" [class]="'size-' + size" [class.disabled]="disabled">
+<!-- Quantity control -->
+<div class="inline-flex items-center overflow-hidden rounded-md border border-border-strong bg-surface" [class.opacity-50]="disabled">
   <button
     type="button"
-    class="qty-btn qty-decrement"
+    class="flex h-9 w-9 items-center justify-center border-0 bg-background text-ink hover:bg-border disabled:cursor-not-allowed disabled:opacity-40"
     [disabled]="!canDecrement"
     (click)="decrement()"
     title="Decrease quantity"
@@ -12,7 +12,7 @@
 
   <input
     type="number"
-    class="qty-input"
+    class="h-9 w-14 border-x border-border bg-surface text-center text-sm text-foreground outline-none"
     [value]="qty"
     [min]="min"
     [max]="max"
@@ -25,7 +25,7 @@
 
   <button
     type="button"
-    class="qty-btn qty-increment"
+    class="flex h-9 w-9 items-center justify-center border-0 bg-background text-ink hover:bg-border disabled:cursor-not-allowed disabled:opacity-40"
     [disabled]="!canIncrement"
     (click)="increment()"
     title="Increase quantity"

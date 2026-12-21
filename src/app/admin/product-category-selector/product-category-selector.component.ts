@@ -4,7 +4,6 @@ import { Category } from "src/services/category.service";
 @Component({
     selector: 'app-product-category-selector',
     templateUrl: './product-category-selector.component.html',
-    styleUrls: ['./product-category-selector.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

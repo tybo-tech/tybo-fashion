@@ -4,7 +4,6 @@ import { Job } from 'src/models/job.model';
 @Component({
     selector: 'app-admin-job-total',
     templateUrl: './admin-job-total.component.html',
-    styleUrls: ['./admin-job-total.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,25 +1,25 @@
 @if (job) {
-  <div class="d-flex flex-column gap-2">
-    <div class="d-flex justify-content-between small"><span class="text-muted">Subtotal</span><span class="fw-medium">{{ job.TotalCost - (job.ShippingPrice || 0) | currency:'ZAR':'symbol':'1.2-2' }}</span></div>
-    <div class="d-flex justify-content-between align-items-center small">
-      <span class="text-muted">{{ job.Shipping ? (job.Shipping | titlecase) + ' shipping' : 'Shipping' }}</span>
-      <span>
+  <div class="flex flex-col gap-2">
+    <div class="flex justify-between text-sm"><span class="text-subtle">Subtotal</span><span class="font-medium text-ink">{{ job.TotalCost - (job.ShippingPrice || 0) | currency:'ZAR':'symbol':'1.2-2' }}</span></div>
+    <div class="flex items-center justify-between text-sm">
+      <span class="text-subtle">{{ job.Shipping ? (job.Shipping | titlecase) + ' shipping' : 'Shipping' }}</span>
+      <span class="flex items-center gap-2">
         @if (job.Shipping) {
-          <span class="fw-medium">{{ job.ShippingPrice | currency:'ZAR':'symbol':'1.2-2' }}</span>
+          <span class="font-medium text-ink">{{ job.ShippingPrice | currency:'ZAR':'symbol':'1.2-2' }}</span>
         }
         @if (!job.Shipping) {
-          <button class="btn btn-sm btn-outline-primary py-1" (click)="showShipping.emit()"><i class="bi bi-plus-lg me-1"></i> Add shipping</button>
+          <button class="inline-flex items-center gap-1 rounded-md border border-brand/40 px-2 py-1 text-xs font-medium text-brand hover:bg-brand/5" (click)="showShipping.emit()"><i class="bi bi-plus-lg"></i> Add shipping</button>
         }
         @if (job.Shipping) {
-          <button class="btn btn-sm btn-outline-secondary ms-2 py-1" (click)="showShipping.emit()">Change</button>
+          <button class="rounded-md border border-border-strong px-2 py-1 text-xs font-medium text-foreground hover:bg-background" (click)="showShipping.emit()">Change</button>
         }
       </span>
     </div>
-    <div class="d-flex justify-content-between align-items-center border-top pt-2">
-      <span class="fw-semibold">Total</span><span class="fw-bold text-primary">{{ job.TotalCost | currency:'ZAR':'symbol':'1.2-2' }}</span>
+    <div class="flex items-center justify-between border-t border-border pt-2">
+      <span class="font-semibold text-ink">Total</span><span class="font-bold text-brand">{{ job.TotalCost | currency:'ZAR':'symbol':'1.2-2' }}</span>
     </div>
     @if (job.PaymentAmount === 'deposit') {
-      <div class="alert alert-warning py-2 small mb-0 d-flex justify-content-between"><span>Due today (50% deposit)</span><span class="fw-semibold">{{ job.TotalCost / 2 | currency:'ZAR':'symbol':'1.2-2' }}</span></div>
+      <div class="flex justify-between rounded-md border border-status-warning/30 bg-status-warning/10 px-3 py-2 text-sm text-foreground"><span>Due today (50% deposit)</span><span class="font-semibold">{{ job.TotalCost / 2 | currency:'ZAR':'symbol':'1.2-2' }}</span></div>
     }
   </div>
 }

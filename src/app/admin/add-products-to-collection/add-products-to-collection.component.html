@@ -1,29 +1,12 @@
 @if (category) {
-  <div class="app-overlay">
-    <div class="my-modal cloud full-height">
-      <app-admin-modal-header
-        [title]="'Products in (' + category.Name + ')'"
-        (onClose)="onClose.emit()"
-        />
-      <div class="actions">
-        <div class="p-1">
-          <div class="form-group">
-            <app-image-widget
-              [image_url]="category.ImageUrl"
-              (imageChangedEvent)="category.ImageUrl = $event"
-              />
-            <br />
-            <input
-              type="text"
-              id="newSetting"
-              class="form-control w-100"
-              [(ngModel)]="category.Name"
-              placeholder="Enter value here...."
-              appAutofocus
-              />
-            <br />
-            <button class="btn btn-primary w-100" (click)="save()">Save</button>
-          </div>
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+      <app-admin-modal-header [title]="'Products in (' + category.Name + ')'" (onClose)="onClose.emit()" />
+      <div class="p-2">
+        <div class="mb-3">
+          <app-image-widget [image_url]="category.ImageUrl" (imageChangedEvent)="category.ImageUrl = $event" />
+          <input type="text" id="newSetting" class="mt-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" [(ngModel)]="category.Name" placeholder="Enter value here...." appAutofocus />
+          <button class="mt-3 w-full rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="save()">Save</button>
         </div>
       </div>
     </div>

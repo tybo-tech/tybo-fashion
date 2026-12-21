@@ -4,7 +4,6 @@ import { UploadService } from 'src/services/upload.service';
 @Component({
     selector: 'app-upload-input',
     templateUrl: './upload-input.component.html',
-    styleUrls: ['./upload-input.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -4,14 +4,14 @@
     #file
     (change)="onFileChange(file.files)"
     accept="image/*"
-    style="display: none"
+    class="hidden"
     />
 
   @if (!imageKey || !parentItem[imageKey]) {
     <input
       type="text"
       (click)="file.click()"
-      class="pointer"
+      class="w-full cursor-pointer rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
       placeholder="Click here to upload"
       readonly
       />
@@ -21,26 +21,26 @@
       [src]="parentItem[imageKey]"
       [style.width.rem]="size"
       alt="Uploaded Image"
-      class="uploaded-image pointer"
+      class="cursor-pointer rounded-md border border-border object-cover"
       title="Click to upload"
       (click)="file.click()"
       />
   }
-  <div class="image-actions" style="width: 100%; display: flex">
-    <a (click)="view = !view"><i class="bi bi-eye"></i> View</a>
+  <div class="mt-1 flex w-full">
+    <button type="button" class="inline-flex items-center gap-1 border-0 bg-transparent text-xs text-brand hover:underline" (click)="view = !view"><i class="bi bi-eye"></i> View</button>
   </div>
   @if (view && imageKey && parentItem[imageKey]) {
-    <div (click)="closeModal($event)" class="image-view">
+    <div class="fixed inset-0 z-[1000] flex flex-col items-center justify-center gap-3 bg-black/60 p-4" (click)="closeModal($event)">
       <img
         [src]="parentItem[imageKey]"
         [style.width.%]="40"
         id="image-view"
         alt="Uploaded Image"
-        class="uploaded-image pointer"
+        class="cursor-pointer rounded-md border border-border bg-white object-cover"
         title="Click to upload"
         (click)="file.click()"
         />
-      <input type="text" class="form-control" [(ngModel)]="parentItem[imageKey]">
+      <input type="text" class="w-full max-w-md rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" [(ngModel)]="parentItem[imageKey]">
     </div>
   }
 </div>

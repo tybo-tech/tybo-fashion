@@ -4,7 +4,6 @@ import { IProductFilter } from 'src/models/IProductFilter';
 @Component({
     selector: 'app-product-filters-admin',
     templateUrl: './product-filters-admin.component.html',
-    styleUrls: ['./product-filters-admin.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
