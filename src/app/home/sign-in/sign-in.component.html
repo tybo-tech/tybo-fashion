@@ -1,58 +1,49 @@
-<section class="nav-section bg-white box-shadow">
-  <div class="box">
-    <app-tui-nav />
-  </div>
+<section class="border-b border-border bg-surface">
+  <app-tui-nav />
 </section>
-<main class="form-signin w-100 m-auto">
-  <form [formGroup]="signInForm" (ngSubmit)="login()">
-    <h1 class="h4">Login to your account</h1>
-    <p>Enter your email address and password to login to your account.</p>
-    <div class="form-floating mb-4">
+<main class="mx-auto w-full max-w-md px-4 py-10">
+  <form class="flex flex-col" [formGroup]="signInForm" (ngSubmit)="login()">
+    <h1 class="mb-1 text-xl font-bold text-ink">Login to your account</h1>
+    <p class="mb-6 text-sm text-subtle">Enter your email address and password to login to your account.</p>
+
+    <div class="mb-4">
+      <label for="name" class="mb-1 block text-xs text-subtle">Email address</label>
       <input
         type="text"
-        class="form-control"
+        class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-foreground outline-none focus:border-accent"
         id="name"
         placeholder="Email address"
         formControlName="email"
         required
       />
-      <label for="name">Email address</label>
     </div>
 
-    <div class="form-floating mb-1">
-      <i
-        class="bi see-pass"
-        (click)="seePass = !seePass"
-        [ngClass]="{ 'bi-eye': !seePass, 'bi-eye-slash': seePass }"
-      ></i>
+    <div class="relative mb-1">
+      <label for="password" class="mb-1 block text-xs text-subtle">Password</label>
       <input
         [type]="seePass ? 'text' : 'password'"
-        class="form-control"
+        class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 pr-10 text-sm text-foreground outline-none focus:border-accent"
         id="password"
         placeholder="Password"
         formControlName="password"
         required
       />
-      <label for="password">Password </label>
+      <button type="button" class="absolute bottom-3 right-3 border-0 bg-transparent text-subtle hover:text-ink" (click)="seePass = !seePass" [attr.aria-label]="seePass ? 'Hide password' : 'Show password'">
+        <i class="bi" [ngClass]="{ 'bi-eye': !seePass, 'bi-eye-slash': seePass }"></i>
+      </button>
     </div>
-    <div class="d-flex justify-content-end mb-4">
-      <small>
-        <a [routerLink]="['/home/forgot-password', returnTo]">
-          Forgot password?
-        </a>
-      </small>
+
+    <div class="mb-4 flex justify-end">
+      <a class="text-xs text-foreground hover:text-accent-hover" [routerLink]="['/home/forgot-password', returnTo]">
+        Forgot password?
+      </a>
     </div>
-    <button
-      type="submit"
-      class="btn btn-primary w-100"
-      [disabled]="signInForm.invalid"
-    >
+
+    <button type="submit" class="w-full rounded-md bg-accent px-3 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-50" [disabled]="signInForm.invalid">
       Login
     </button>
-    <a
-      [routerLink]="['/home/sign-up', returnTo]"
-      class="d-block mt-4 link-info"
-    >
+
+    <a class="mt-4 block text-sm text-brand hover:underline" [routerLink]="['/home/sign-up', returnTo]">
       Don't have an account? Register
     </a>
   </form>

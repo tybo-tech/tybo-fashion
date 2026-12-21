@@ -1,48 +1,34 @@
 @if (user) {
-  <div class="app-overlay">
-    <div class="my-modal full-height">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
       <app-modal-header-home
         title="My Profile"
         (onClose)="uxService.show_modal('')"
         [show_x]="false"
         />
-      <div class="actions">
-        <div class="p-2">
-          <p class="text-center h1">
-            <i class="bi bi-person user-icon"></i>
-          </p>
-          <h4 class="text-center">
-            {{ user.Name }}
-          </h4>
-          <p class="text-center small">
-            {{ user.Email }}
-          </p>
+      <div class="p-3">
+        <div class="py-4 text-center">
+          <i class="bi bi-person text-4xl text-brand"></i>
+          <h4 class="mt-2 mb-1 text-lg font-semibold text-ink">{{ user.Name }}</h4>
+          <p class="m-0 text-xs text-subtle">{{ user.Email }}</p>
         </div>
-        <ul class="list-group max-600 mb-3">
+        <ul class="mx-auto mb-3 max-w-[600px] list-none divide-y divide-border overflow-hidden rounded-md border border-border p-0">
           @for (item of menuItems; track item) {
             <li
               (click)="item.link && uxService.show_modal(item.link)"
-              class="link-dark list-group-item p-3 text-center lh-condensed"
+              class="flex cursor-pointer items-center justify-between px-4 py-3 hover:bg-background"
               >
-              <div>
-                <h6 class="my-0">
-                  {{ item.name }}
-                </h6>
-              </div>
+              <h6 class="m-0 text-sm font-medium text-ink">{{ item.name }}</h6>
               @if (item.count) {
-                <span class="text-muted"> {{ item.count }}</span>
+                <span class="text-xs text-subtle">{{ item.count }}</span>
               }
             </li>
           }
-          <li class="link-dark list-group-item p-3 text-center lh-condensed" (click)="logout()">
-            <div>
-              <h6 class="my-0">
-                Logout
-              </h6>
-            </div>
-          </ul>
-        </div>
+          <li class="cursor-pointer px-4 py-3 text-center hover:bg-background" (click)="logout()">
+            <h6 class="m-0 text-sm font-medium text-ink">Logout</h6>
+          </li>
+        </ul>
       </div>
     </div>
-  }
-
+  </div>
+}

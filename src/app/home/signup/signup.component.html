@@ -1,125 +1,72 @@
-<section class="nav-section bg-white box-shadow">
-  <div class="box">
-    <app-tui-nav />
-  </div>
+<section class="border-b border-border bg-surface">
+  <app-tui-nav />
 </section>
-<main class="form-signin w-100 m-auto">
-  <form>
-    <h1 class="h4">
+<main class="mx-auto w-full max-w-md px-4 py-10">
+  <form class="flex flex-col">
+    <h1 class="mb-1 text-xl font-bold text-ink">
       {{ isDesigner ? 'Register your fashion brand' : 'Register for an account' }}
     </h1>
     @if (isDesigner) {
-      <p>
+      <p class="mb-6 text-sm text-subtle">
         Create your designer account to get your own Tybo Fashion shop. You will
         manage products, customers, jobs and invoices from your dashboard.
       </p>
     }
     @if (!isDesigner) {
-      <p>
+      <p class="mb-6 text-sm text-subtle">
         Enter your full name, email address, and password to register for an
         account.
       </p>
     }
 
     @if (isDesigner) {
-      <div class="form-floating mb-4">
-        <input
-          type="text"
-          class="form-control"
-          id="shopName"
-          placeholder="Your shop name"
-          [(ngModel)]="new_user.CompanyName"
-          [ngModelOptions]="{ standalone: true }"
-          required
-          />
-        <label for="shopName">Your shop name</label>
+      <div class="mb-4">
+        <label for="shopName" class="mb-1 block text-xs text-subtle">Your shop name</label>
+        <input type="text" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-foreground outline-none focus:border-accent" id="shopName" placeholder="Your shop name" [(ngModel)]="new_user.CompanyName" [ngModelOptions]="{ standalone: true }" required />
         @if (errors.shop_name) {
-          <p class="text-danger fade-in">
-            {{ errors.shop_name }}
-          </p>
+          <p class="fade-in mt-1 text-xs text-status-danger">{{ errors.shop_name }}</p>
         }
       </div>
     }
 
-    <div class="form-floating mb-4">
-      <input
-        type="text"
-        class="form-control"
-        id="name"
-        placeholder="Your full name"
-        [(ngModel)]="new_user.Name"
-        [ngModelOptions]="{ standalone: true }"
-        required
-        />
-      <label for="name">Your full name</label>
+    <div class="mb-4">
+      <label for="name" class="mb-1 block text-xs text-subtle">Your full name</label>
+      <input type="text" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-foreground outline-none focus:border-accent" id="name" placeholder="Your full name" [(ngModel)]="new_user.Name" [ngModelOptions]="{ standalone: true }" required />
       @if (errors.name) {
-        <p class="text-danger fade-in">{{ errors.name }}</p>
+        <p class="fade-in mt-1 text-xs text-status-danger">{{ errors.name }}</p>
       }
     </div>
 
-    <div class="form-floating mb-4">
-      <input
-        type="text"
-        class="form-control"
-        id="email"
-        placeholder="Email address"
-        [(ngModel)]="new_user.Email"
-        [ngModelOptions]="{ standalone: true }"
-        required
-        />
-      <label for="email">Email address</label>
+    <div class="mb-4">
+      <label for="email" class="mb-1 block text-xs text-subtle">Email address</label>
+      <input type="text" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-foreground outline-none focus:border-accent" id="email" placeholder="Email address" [(ngModel)]="new_user.Email" [ngModelOptions]="{ standalone: true }" required />
       @if (errors.email) {
-        <p class="text-danger fade-in">
-          {{ errors.email }}
-        </p>
+        <p class="fade-in mt-1 text-xs text-status-danger">{{ errors.email }}</p>
       }
     </div>
 
-    <div class="form-floating mb-4">
-      <input
-        type="password"
-        class="form-control"
-        id="password"
-        placeholder="Password"
-        [(ngModel)]="new_user.Password"
-        [ngModelOptions]="{ standalone: true }"
-        required
-        />
-      <label for="password">Password</label>
+    <div class="mb-4">
+      <label for="password" class="mb-1 block text-xs text-subtle">Password</label>
+      <input type="password" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2.5 text-sm text-foreground outline-none focus:border-accent" id="password" placeholder="Password" [(ngModel)]="new_user.Password" [ngModelOptions]="{ standalone: true }" required />
       @if (errors.password) {
-        <p class="text-danger fade-in">
-          {{ errors.password }}
-        </p>
+        <p class="fade-in mt-1 text-xs text-status-danger">{{ errors.password }}</p>
       }
     </div>
 
-    <button
-      type="submit"
-      class="w-100 btn btn-primary mb-2"
-      (click)="sign_up()"
-      >
+    <button type="submit" class="mb-2 w-full rounded-md bg-accent px-3 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="sign_up()">
       {{ isDesigner ? 'Create my shop' : 'Register' }}
     </button>
-    <a
-      class="link-info d-block mt-4"
-      [routerLink]="['/home/sign-in', returnTo]"
-      >
+
+    <a class="mt-4 block text-sm text-brand hover:underline" [routerLink]="['/home/sign-in', returnTo]">
       Already have an account? Login
     </a>
     @if (isDesigner) {
-      <a
-        class="link-secondary d-block mt-2"
-        routerLink="/home/sign-up"
-        >
+      <a class="mt-2 block text-sm text-subtle hover:underline" routerLink="/home/sign-up">
         Want to shop instead? Create a customer account
       </a>
     }
     @if (!isDesigner) {
-      <a
-        class="link-secondary d-block mt-2"
-        [routerLink]="['/home/sign-up']"
-        [queryParams]="{ type: 'designer' }"
-        >
+      <a class="mt-2 block text-sm text-subtle hover:underline" [routerLink]="['/home/sign-up']" [queryParams]="{ type: 'designer' }">
         Are you a fashion designer? Start selling on Tybo Fashion
       </a>
     }
