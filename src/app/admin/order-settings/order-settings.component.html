@@ -1,10 +1,10 @@
 @if (company && company.Metadata) {
-  <div class="app-overlay">
-    <div class="my-modal my-modal cloud full-height">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
       <app-admin-modal-header title="Order settings" [show_x]="false" (onClose)="closed.emit()" />
-      <div class="actions">
+      <div class="p-3">
         <form (ngSubmit)="updated.emit(company)">
-          <div class="alert alert-light" role="alert">
+          <div class="mb-3 rounded-md border border-border bg-background p-3" role="alert">
             <app-admin-input
               label="Number of proccessing days"
               type="number"
@@ -12,13 +12,13 @@
               placeholder="Enter a number of days..."
               (inputChanged)="company.Metadata.ProccessingDays = $event"
               />
-            <small class="text-info d-block">
+            <small class="mt-1 block text-xs text-brand">
               The number of days it takes to process an order from the time it is
-              placed. This will also be used to calculate the estimated delivery &
+              placed. This will also be used to calculate the estimated delivery &amp;
               due date.
             </small>
           </div>
-          <div class="alert alert-light" role="alert">
+          <div class="mb-3 rounded-md border border-border bg-background p-3" role="alert">
             <app-admin-input
               label="Invoice announcement"
               type="textarea"
@@ -26,41 +26,30 @@
               placeholder="e.g. Thank you for shopping with us!"
               (inputChanged)="company.Metadata.InvoiceAnnouncement = $event"
               />
-            <small class="text-info d-block">
+            <small class="mt-1 block text-xs text-brand">
               This will be displayed on the invoice FOOTER as an announcement.
             </small>
           </div>
-          <div
-            class="alert alert-light"
-            role="alert"
-            >
-            <label for="">Invoice Notes</label>
+          <div class="mb-3 rounded-md border border-border bg-background p-3" role="alert">
+            <label class="mb-1 block text-xs text-subtle">Invoice Notes</label>
             @for (item of company.Metadata.InvoiceNotes; track item; let i = $index) {
               <app-admin-input
                 type="textarea"
                 [value]="item"
-                [show_delete] = "true"
+                [show_delete]="true"
                 (delete)="company.Metadata.InvoiceNotes?.splice(i, 1)"
                 placeholder="e.g. Please note that all sales are final."
                 (inputChanged)="setInvoiceNotes($event, i)"
                 />
             }
-            <button
-              type="button"
-              class="btn btn-link mt-2 mb-2"
-              (click)="company.Metadata.InvoiceNotes?.push('')"
-              >
+            <button type="button" class="mt-2 mb-2 border-0 bg-transparent text-sm font-medium text-brand hover:underline" (click)="company.Metadata.InvoiceNotes?.push('')">
               Add note
             </button>
-            <small class="text-info d-block">
+            <small class="mt-1 block text-xs text-brand">
               These notes will be displayed on the invoice as a list.
             </small>
           </div>
-          <button
-            type="submit"
-            class="w-100 btn btn-dark mb-2"
-            (click)="updated.emit(company)"
-            >
+          <button type="submit" class="mb-2 w-full rounded-md bg-ink px-3 py-2 text-sm font-medium text-on-brand hover:opacity-90" (click)="updated.emit(company)">
             Save
           </button>
         </form>

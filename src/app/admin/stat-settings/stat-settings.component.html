@@ -1,76 +1,37 @@
 @if (company && company.Metadata) {
-  <div class="app-overlay">
-    <div class="my-modal my-modal cloud full-height">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
       <app-admin-modal-header title="Our Stats" (onClose)="closed.emit()" />
-      <div class="actions">
+      <div class="p-3">
         <div>
           @for (stat of company.Metadata.Stat; track stat; let i = $index) {
-            <div
-              class="slide mb-4"
-              >
-              <div class="form-group">
-                <label for="statName{{ i }}">Name</label>
-                <input
-                  [(ngModel)]="stat.Name"
-                  type="text"
-                  class="form-control"
-                  id="statName{{ i }}"
-                  />
+            <div class="mb-4 rounded-md border border-border p-3">
+              <div class="mb-2">
+                <label for="statName{{ i }}" class="mb-1 block text-xs text-subtle">Name</label>
+                <input [(ngModel)]="stat.Name" type="text" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="statName{{ i }}" />
               </div>
-              <div class="row mt-3">
-                <div class="col-6">
-                  <div class="form-group">
-                    <label for="statCount{{ i }}">Count</label>
-                    <input
-                      [(ngModel)]="stat.Count"
-                      type="text"
-                      class="form-control"
-                      id="statCount{{ i }}"
-                      />
-                  </div>
+              <div class="mt-3 grid grid-cols-2 gap-3">
+                <div class="mb-2">
+                  <label for="statCount{{ i }}" class="mb-1 block text-xs text-subtle">Count</label>
+                  <input [(ngModel)]="stat.Count" type="text" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="statCount{{ i }}" />
                 </div>
-                <div class="col-6">
-                  <div class="form-group">
-                    <label for="statUnits{{ i }}">Units</label>
-                    <input
-                      [(ngModel)]="stat.Units"
-                      type="text"
-                      class="form-control"
-                      id="statUnits{{ i }}"
-                      />
-                  </div>
+                <div class="mb-2">
+                  <label for="statUnits{{ i }}" class="mb-1 block text-xs text-subtle">Units</label>
+                  <input [(ngModel)]="stat.Units" type="text" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="statUnits{{ i }}" />
                 </div>
               </div>
-              <button
-                type="button"
-                class="btn btn-danger mt-3"
-                (click)="removeStat(i)"
-                >
+              <button type="button" class="mt-3 rounded-md border border-status-danger/50 px-3 py-1.5 text-sm font-medium text-status-danger hover:bg-status-danger/5" (click)="removeStat(i)">
                 Remove Stat
               </button>
             </div>
           }
-          <br />
-          <br />
-          <div class="row">
-            <div class="col-6">
-              <button
-                type="button"
-                class="btn w-100 btn-primary"
-                (click)="addStat()"
-                >
-                Add Stat
-              </button>
-            </div>
-            <div class="col-6">
-              <button
-                type="submit"
-                class="w-100 btn btn-dark mb-2"
-                (click)="updated.emit(company)"
-                >
-                Update
-              </button>
-            </div>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <button type="button" class="w-full rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="addStat()">
+              Add Stat
+            </button>
+            <button type="submit" class="w-full rounded-md bg-ink px-3 py-2 text-sm font-medium text-on-brand hover:opacity-90" (click)="updated.emit(company)">
+              Update
+            </button>
           </div>
         </div>
       </div>

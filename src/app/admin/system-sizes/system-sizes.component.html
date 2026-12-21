@@ -1,50 +1,33 @@
 @if (item_data) {
-  <div class="app-overlay">
-    <div class="my-modal cloud full-height">
-      <app-admin-modal-header
-        title="System Measurements"
-        (onClose)="closed.emit()"
-        />
-      <div class="actions">
-        <div class="p-1">
-          <div class="list-group">
-            <div class="list-group-item">
-              <div class="d-flex justify-content-end">
-                <button class="btn btn-primary" (click)="show_add = !show_add">Add new</button>
-              </div>
-            </div>
-            @for (setting of item_data.ItemValue; track setting; let i = $index) {
-              <div
-                class="list-group-item"
-                >
-                <label
-                  class="form-check-label d-flex justify-content-between"
-                  [for]="'setting-' + i"
-                  >{{ setting }}
-                  <i (click)="delete_item(i)" class="bi bi-trash link-danger"></i>
-                </label>
-              </div>
-            }
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+      <app-admin-modal-header title="System Sizes" (onClose)="closed.emit()" />
+      <div class="p-3">
+        <div class="overflow-hidden rounded-md border border-border">
+          <div class="flex justify-end border-b border-border bg-background p-3">
+            <button class="rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="show_add = !show_add">Add new</button>
           </div>
+          @for (setting of item_data.ItemValue; track setting; let i = $index) {
+            <div class="border-b border-border p-3 last:border-0">
+              <label class="flex items-center justify-between text-sm text-foreground" [for]="'setting-' + i">
+                {{ setting }}
+                <button type="button" class="border-0 bg-transparent text-status-danger hover:opacity-70" (click)="delete_item(i)" aria-label="Delete size"><i class="bi bi-trash"></i></button>
+              </label>
+            </div>
+          }
         </div>
       </div>
     </div>
   </div>
 }
 
-
 @if (show_add) {
-  <div class="app-overlay">
-    <div class="my-modal cloud full-height">
-      <app-admin-modal-header
-        title="Add System Measurement"
-        [show_x]="false"
-        (onClose)="show_add = false"
-        />
-      <div class="actions">
-        <!-- Input -->
-        <input type="text" placeholder="e.g. Waist" [(ngModel)]="name" class="form-control mb-3 p-2">
-        <button class="btn btn-primary w-100" (click)="add()">Save</button>
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+      <app-admin-modal-header title="Add System Size" [show_x]="false" (onClose)="show_add = false" />
+      <div class="p-3">
+        <input type="text" placeholder="e.g. Waist" [(ngModel)]="name" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent">
+        <button class="w-full rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="add()">Save</button>
       </div>
     </div>
   </div>

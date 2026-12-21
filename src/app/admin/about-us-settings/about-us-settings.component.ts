@@ -5,7 +5,6 @@ import { initImage ,Image} from 'src/models/Image';
 @Component({
     selector: 'app-about-us-settings',
     templateUrl: './about-us-settings.component.html',
-    styleUrls: ['./about-us-settings.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

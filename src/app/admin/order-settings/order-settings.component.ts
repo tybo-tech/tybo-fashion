@@ -4,7 +4,6 @@ import { Company } from 'src/models/Company';
 @Component({
     selector: 'app-order-settings',
     templateUrl: './order-settings.component.html',
-    styleUrls: ['./order-settings.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

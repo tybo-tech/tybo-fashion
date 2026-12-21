@@ -4,7 +4,6 @@ import { Company } from 'src/models/Company';
 @Component({
     selector: 'app-socail-settings',
     templateUrl: './socail-settings.component.html',
-    styleUrls: ['./socail-settings.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

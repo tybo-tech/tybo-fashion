@@ -5,7 +5,6 @@ import { initImage,Image } from 'src/models/Image';
 @Component({
     selector: 'app-testimaonails-settings',
     templateUrl: './testimaonails-settings.component.html',
-    styleUrls: ['./testimaonails-settings.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

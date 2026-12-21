@@ -1,34 +1,33 @@
 @if (user && company && menuItems.length) {
   <div>
     <nav aria-label="breadcrumb">
-      <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a routerLink="/store/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a></li>
-        <li class="breadcrumb-item active" aria-current="page">
-          <small> Settings </small>
-        </li>
+      <ol class="mb-3 flex list-none items-center gap-2 p-0 text-xs text-subtle">
+        <li><a class="text-foreground no-underline hover:text-accent-hover" routerLink="/store/admin" routerLinkActive="text-ink" [routerLinkActiveOptions]="{exact: true}">Dashboard</a></li>
+        <li class="text-border-strong">/</li>
+        <li class="text-subtle" aria-current="page"><small>Settings</small></li>
       </ol>
     </nav>
-    <h4 class="d-flex justify-content-between align-items-center mb-3">
-      <span class="text-muted">Settings</span>
-    </h4>
+
+    <h4 class="mb-3 flex items-center justify-between text-lg font-semibold text-ink">Settings</h4>
+
     @for (group of menuItems; track group) {
-      <div class="item-group">
-        <h6 class="text-info">
+      <div class="mb-3 rounded-card border border-border bg-surface p-3">
+        <h6 class="mb-1 text-xs font-semibold uppercase tracking-wide text-brand">
           {{ group.name }}
         </h6>
         @for (item of group.items; track item) {
           <div
             (click)="modal = item.link || ''"
-            class="d-flex justify-content-between align-items-center item"
+            class="flex cursor-pointer items-center justify-between gap-2 rounded-md border-b border-border/60 px-2 py-2 text-sm text-foreground transition-colors last:border-0 hover:bg-background"
             >
-            <p class="my-0">
-              <span class="icon">
+            <p class="m-0 flex items-center">
+              <span class="mr-2.5 text-accent">
                 <i [ngClass]="item.icon"></i>
               </span>
               {{ item.name }}
             </p>
             @if (item.count) {
-              <span class="text-muted"> {{ item.count }}</span>
+              <span class="text-subtle">{{ item.count }}</span>
             }
           </div>
         }
@@ -38,83 +37,35 @@
 }
 
 @if (company && modal === 'contact') {
-  <app-company-contact-info
-    [company]="company"
-    (closed)="modal = ''"
-    (updated)="company = $event; save(); modal = ''"
-    />
+  <app-company-contact-info [company]="company" (closed)="modal = ''" (updated)="company = $event; save(); modal = ''" />
 }
-
 @if (company && modal === 'testimonials') {
-  <app-testimaonails-settings
-    [company]="company"
-    (closed)="modal = ''"
-    (updated)="company = $event; save(); modal = ''"
-    />
+  <app-testimaonails-settings [company]="company" (closed)="modal = ''" (updated)="company = $event; save(); modal = ''" />
 }
-
 @if (company && modal === 'banners') {
-  <app-banners-settings
-    [company]="company"
-    (closed)="modal = ''"
-    (updated)="company = $event; save(); modal = ''"
-    />
+  <app-banners-settings [company]="company" (closed)="modal = ''" (updated)="company = $event; save(); modal = ''" />
 }
-
 @if (company && modal === 'about') {
-  <app-about-us-settings
-    [company]="company"
-    (closed)="modal = ''"
-    (updated)="company = $event; save(); modal = ''"
-    />
+  <app-about-us-settings [company]="company" (closed)="modal = ''" (updated)="company = $event; save(); modal = ''" />
 }
-
 @if (company && modal === 'address') {
-  <app-company-address-settings
-    [company]="company"
-    (closed)="modal = ''"
-    (updated)="company = $event; save(); modal = ''"
-    />
+  <app-company-address-settings [company]="company" (closed)="modal = ''" (updated)="company = $event; save(); modal = ''" />
 }
-
 @if (company && modal === 'social') {
-  <app-socail-settings
-    [company]="company"
-    (closed)="modal = ''"
-    (updated)="company = $event; save(); modal = ''"
-    />
+  <app-socail-settings [company]="company" (closed)="modal = ''" (updated)="company = $event; save(); modal = ''" />
 }
-
 @if (company && modal === 'stat') {
-  <app-stat-settings
-    [company]="company"
-    (closed)="modal = ''"
-    (updated)="company = $event; save(); modal = ''"
-    />
+  <app-stat-settings [company]="company" (closed)="modal = ''" (updated)="company = $event; save(); modal = ''" />
 }
-
 @if (modal === 'measurements') {
-  <app-system-measurements
-    (closed)="modal = ''"
-    />
+  <app-system-measurements (closed)="modal = ''" />
 }
-
 @if (modal === 'order') {
-  <app-order-settings
-    [company]="company"
-    (closed)="modal = ''"
-    (updated)="company = $event; save(); modal = ''"
-    />
+  <app-order-settings [company]="company" (closed)="modal = ''" (updated)="company = $event; save(); modal = ''" />
 }
-
 @if (modal === 'sizes') {
   <app-system-sizes (closed)="modal = ''" />
 }
 @if (modal === 'branding') {
-  <app-branding
-    [company]="company"
-    (closed)="modal = ''"
-    (updated)="company = $event; save(); modal = ''"
-    (closed)="modal = ''"
-    />
+  <app-branding [company]="company" (closed)="modal = ''" (updated)="company = $event; save(); modal = ''" />
 }

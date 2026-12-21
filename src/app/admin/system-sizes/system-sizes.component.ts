@@ -12,7 +12,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-system-sizes',
     templateUrl: './system-sizes.component.html',
-    styleUrls: ['./system-sizes.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,17 +1,16 @@
 @if (company && company.Metadata) {
-  <div class="mt-5 max-50">
+  <div class="mt-5 max-w-[500px]">
     <nav aria-label="breadcrumb">
-      <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a routerLink="/store/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a></li>
-        <li class="breadcrumb-item active" aria-current="page">
-          <small> Settings </small>
-        </li>
+      <ol class="mb-3 flex list-none items-center gap-2 p-0 text-xs text-subtle">
+        <li><a class="text-foreground no-underline hover:text-accent-hover" routerLink="/store/admin" routerLinkActive="text-ink" [routerLinkActiveOptions]="{exact: true}">Dashboard</a></li>
+        <li class="text-border-strong">/</li>
+        <li class="text-subtle" aria-current="page"><small>Settings</small></li>
       </ol>
     </nav>
     <!-- Stats -->
-    <div class="mb-4">
-      <h2>Stats</h2>
+    <div class="mb-4 rounded-card border border-border bg-surface p-4 shadow-card">
+      <h2 class="m-0 text-base font-semibold text-ink">Stats</h2>
     </div>
-    <button type="button" class="btn btn-success" (click)="save()">Save</button>
+    <button type="button" class="rounded-md bg-status-success px-4 py-2 text-sm font-semibold text-white hover:opacity-90" (click)="save()">Save</button>
   </div>
 }

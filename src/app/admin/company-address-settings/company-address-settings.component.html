@@ -1,60 +1,28 @@
 @if (company) {
-  <div class="app-overlay">
-    <div class="my-modal my-modal cloud full-height">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
       <app-admin-modal-header title="Company address" (onClose)="closed.emit()" />
-      <div class="actions">
+      <div class="p-3">
         <form>
-          <div class="form-group mb-3">
-            <label for="email" class="form-label">Address Line 1</label>
-            <input
-              [ngModelOptions]="{ standalone: true }"
-              type="email"
-              class="form-control mb-3"
-              id="email"
-              [(ngModel)]="company.AddressLine"
-              required
-              />
+          <div class="mb-3">
+            <label for="address1" class="mb-1 block text-xs text-subtle">Address Line 1</label>
+            <input [ngModelOptions]="{ standalone: true }" type="text" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="address1" [(ngModel)]="company.AddressLine" required />
           </div>
-          <div class="form-group mb-3">
-            <label for="email" class="form-label">Address Line 2</label>
-            <input
-              [ngModelOptions]="{ standalone: true }"
-              type="email"
-              class="form-control mb-3"
-              id="email"
-              [(ngModel)]="company.AddressLine2"
-              required
-              />
+          <div class="mb-3">
+            <label for="address2" class="mb-1 block text-xs text-subtle">Address Line 2</label>
+            <input [ngModelOptions]="{ standalone: true }" type="text" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="address2" [(ngModel)]="company.AddressLine2" required />
           </div>
-          <div class="row">
-            <div class="form-group mb-3 col-6">
-              <label for="email" class="form-label">City</label>
-              <input
-                [ngModelOptions]="{ standalone: true }"
-                type="email"
-                class="form-control mb-3"
-                id="email"
-                [(ngModel)]="company.City"
-                required
-                />
+          <div class="grid grid-cols-2 gap-3">
+            <div class="mb-3">
+              <label for="city" class="mb-1 block text-xs text-subtle">City</label>
+              <input [ngModelOptions]="{ standalone: true }" type="text" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="city" [(ngModel)]="company.City" required />
             </div>
-            <div class="form-group mb-3 col-6">
-              <label for="email" class="form-label">Postal Code</label>
-              <input
-                [ngModelOptions]="{ standalone: true }"
-                type="email"
-                class="form-control mb-3"
-                id="email"
-                [(ngModel)]="company.PostalCode"
-                required
-                />
+            <div class="mb-3">
+              <label for="postal" class="mb-1 block text-xs text-subtle">Postal Code</label>
+              <input [ngModelOptions]="{ standalone: true }" type="text" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="postal" [(ngModel)]="company.PostalCode" required />
             </div>
           </div>
-          <button
-            type="submit"
-            class="w-100 btn btn-dark mb-2"
-            (click)="updated.emit(company)"
-            >
+          <button type="submit" class="mb-2 w-full rounded-md bg-ink px-3 py-2 text-sm font-medium text-on-brand hover:opacity-90" (click)="updated.emit(company)">
             Update
           </button>
         </form>

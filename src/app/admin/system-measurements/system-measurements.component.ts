@@ -19,7 +19,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-system-measurements',
     templateUrl: './system-measurements.component.html',
-    styleUrls: ['./system-measurements.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

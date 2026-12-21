@@ -1,66 +1,32 @@
 @if (company && company.Metadata) {
-  <div class="app-overlay">
-    <div class="my-modal my-modal cloud full-height">
-      <app-admin-modal-header
-        title="Company contact info"
-        (onClose)="closed.emit()"
-        />
-      <div class="actions">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+      <app-admin-modal-header title="Testimonials" (onClose)="closed.emit()" />
+      <div class="p-3">
         <div>
-          @for (
-            testimonial of company.Metadata.Testimonials; track
-            testimonial; let i = $index) {
-            <div
-              class="mb-3"
-              >
-              <div class="form-group">
-                <label for="testimonialName{{ i }}">Title</label>
-                <input
-                  [(ngModel)]="testimonial.Name"
-                  type="text"
-                  class="form-control"
-                  id="testimonialName{{ i }}"
-                  />
+          @for (testimonial of company.Metadata.Testimonials; track testimonial; let i = $index) {
+            <div class="mb-3 rounded-md border border-border p-3">
+              <div class="mb-2">
+                <label for="testimonialName{{ i }}" class="mb-1 block text-xs text-subtle">Title</label>
+                <input [(ngModel)]="testimonial.Name" type="text" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="testimonialName{{ i }}" />
               </div>
-              <div class="form-group">
-                <label for="testimonialImage{{ i }}">Image</label>
-                <!-- <app-upload-input [parentItem]="testimonial" imageKey="ImageUrl" /> -->
-                <app-image-widget
-                  [image]="getImage(testimonial.ImageUrl)"
-                  (imageChangedEvent)="testimonial.ImageUrl = $event"
-                  />
+              <div class="mb-2">
+                <label class="mb-1 block text-xs text-subtle" for="testimonialImage{{ i }}">Image</label>
+                <app-image-widget [image]="getImage(testimonial.ImageUrl)" (imageChangedEvent)="testimonial.ImageUrl = $event" />
               </div>
-              <div class="form-group">
-                <label for="testimonialText{{ i }}">Testimonial</label>
-                <textarea
-                  [(ngModel)]="testimonial.Testimonial"
-                  class="form-control"
-                  id="testimonialText{{ i }}"
-                ></textarea>
+              <div class="mb-2">
+                <label for="testimonialText{{ i }}" class="mb-1 block text-xs text-subtle">Testimonial</label>
+                <textarea [(ngModel)]="testimonial.Testimonial" class="min-h-[100px] w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="testimonialText{{ i }}"></textarea>
               </div>
-              <button
-                type="button"
-                class="btn btn-danger"
-                (click)="removeTestimonial(i)"
-                >
+              <button type="button" class="rounded-md border border-status-danger/50 px-3 py-1.5 text-sm font-medium text-status-danger hover:bg-status-danger/5" (click)="removeTestimonial(i)">
                 Remove Testimonial
               </button>
             </div>
           }
-          <button
-            type="button"
-            class="btn btn-primary"
-            (click)="addTestimonial()"
-            >
+          <button type="button" class="rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="addTestimonial()">
             Add Testimonial
           </button>
-          <br />
-          <br />
-          <button
-            type="submit"
-            class="w-100 btn btn-dark mb-2"
-            (click)="updated.emit(company)"
-            >
+          <button type="submit" class="mb-2 mt-3 w-full rounded-md bg-ink px-3 py-2 text-sm font-medium text-on-brand hover:opacity-90" (click)="updated.emit(company)">
             Update
           </button>
         </div>

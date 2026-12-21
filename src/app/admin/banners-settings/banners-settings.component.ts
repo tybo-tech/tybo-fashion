@@ -5,7 +5,6 @@ import { initImage, Image } from 'src/models/Image';
 @Component({
     selector: 'app-banners-settings',
     templateUrl: './banners-settings.component.html',
-    styleUrls: ['./banners-settings.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

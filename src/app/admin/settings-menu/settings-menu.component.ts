@@ -9,7 +9,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-settings-menu',
     templateUrl: './settings-menu.component.html',
-    styleUrls: ['./settings-menu.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,55 +1,22 @@
 @if (company) {
-  <div class="app-overlay">
-    <div class="my-modal my-modal cloud full-height">
-      <app-admin-modal-header
-        title="Company contact info"
-        (onClose)="closed.emit()"
-        />
-      <div class="actions">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+      <app-admin-modal-header title="Company contact info" (onClose)="closed.emit()" />
+      <div class="p-3">
         <form>
-          <div class="form-group mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input
-              [ngModelOptions]="{ standalone: true }"
-              type="email"
-              class="form-control mb-3"
-              id="email"
-              [(ngModel)]="company.Email"
-              required
-              />
+          <div class="mb-3">
+            <label for="contact-email" class="mb-1 block text-xs text-subtle">Email</label>
+            <input [ngModelOptions]="{ standalone: true }" type="email" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="contact-email" [(ngModel)]="company.Email" required />
           </div>
-          <div class="form-group mb-3">
-            <label for="email" class="form-label">Phone</label>
-            <input
-              [ngModelOptions]="{ standalone: true }"
-              type="email"
-              class="form-control mb-3"
-              id="email"
-              [(ngModel)]="company.Phone"
-              required
-              />
+          <div class="mb-3">
+            <label for="contact-phone" class="mb-1 block text-xs text-subtle">Phone</label>
+            <input [ngModelOptions]="{ standalone: true }" type="tel" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" id="contact-phone" [(ngModel)]="company.Phone" required />
           </div>
-          <hr>
-            <div class="form-group mb-3">
-              <label for="email" class="form-label">Phone</label>
-              <input
-                [ngModelOptions]="{ standalone: true }"
-                type="email"
-                class="form-control mb-3"
-                id="email"
-                [(ngModel)]="company.Phone"
-                required
-                />
-            </div>
-            <button
-              type="submit"
-              class="w-100 btn btn-dark mb-2"
-              (click)="updated.emit(company)"
-              >
-              Update
-            </button>
-          </form>
-        </div>
+          <button type="submit" class="mb-2 w-full rounded-md bg-ink px-3 py-2 text-sm font-medium text-on-brand hover:opacity-90" (click)="updated.emit(company)">
+            Update
+          </button>
+        </form>
       </div>
     </div>
-  }
+  </div>
+}
