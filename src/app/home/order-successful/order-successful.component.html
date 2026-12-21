@@ -1,69 +1,53 @@
 <app-checkout-nav [settings]="settings" />
 @if (order) {
-  <div class="container mt-5">
-    <div class="row justify-content-center">
-      <div class="col-md-8 text-center">
-        <div class="card shadow-sm border-0">
-          <div class="card-body">
-            <div class="my-4">
-              <i class="bi bi-check-circle text-success"></i>
-              <h2 class="mt-3 text-success">Thank You for Your Order!</h2>
-              <p class="lead">
-                Your order <strong>{{ order.JobNo }}</strong> has been placed
-                successfully.
-              </p>
-            </div>
-            <hr />
-            <div class="order-summary text-left">
-              <h4>Order Summary</h4>
-              <p><strong>Order Number:</strong> {{ order.JobNo }}</p>
-              <p>
-                <strong>Order Date:</strong>
-                {{ order.CreateDate | date : "fullDate" }}
-              </p>
-              <p>
-                <strong>Due Date:</strong> {{ order.DueDate | date : "fullDate" }}
-              </p>
-              <p>
-                <strong>Shipping:</strong> {{ order.Shipping }} (R{{
-                order.ShippingPrice
-                }})
-              </p>
-              <p><strong>Total Cost:</strong> R{{ order.TotalCost }}</p>
-            </div>
-            <hr />
-            <div class="order-items">
-              <h4 class="text-center">Items Ordered</h4>
-              <ul class="list-group">
-                @for (item of order.JobItems; track item) {
-                  <li class="list-group-item">
-                    <div class="row">
-                      <div class="col-2">
-                        <img
-                          [src]="item.FeaturedImageUrl"
-                          alt="{{ item.ItemName }}"
-                          class="img-fluid"
-                          />
-                      </div>
-                      <div class="col-10">
-                        <h6 class="mb-0">{{ item.ItemName }}</h6>
-                        <p class="p-0 m-0 d-flex gap-2">
-                          <small>Size: {{ item.Size }}</small>
-                          <small>Quantity: {{ item.Quantity }}</small>
-                        </p>
-                        <strong>Price:</strong> R{{ item.SubTotal }}
-                      </div>
-                    </div>
-                  </li>
-                }
-              </ul>
-            </div>
-            <hr />
-            <div class="alert alert-success mt-4">
-              <p>We've sent you a confirmation email with your order details.</p>
-            </div>
-            <a [href]="backUrl" class="btn btn-primary mt-3">Continue Shopping</a>
+  <div class="mx-auto max-w-[1200px] px-4 py-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <div class="overflow-hidden rounded-card border border-border bg-surface shadow-card">
+        <div class="p-4 md:p-6">
+          <div class="my-6">
+            <i class="bi bi-check-circle text-4xl text-status-success"></i>
+            <h2 class="mt-3 text-2xl font-bold text-status-success">Thank You for Your Order!</h2>
+            <p class="text-lg text-subtle">
+              Your order <strong class="text-ink">{{ order.JobNo }}</strong> has been placed successfully.
+            </p>
           </div>
+          <hr class="my-4 border-border" />
+          <div class="text-left">
+            <h4 class="mb-3 text-base font-semibold text-ink">Order Summary</h4>
+            <p class="mb-1 text-sm"><strong>Order Number:</strong> {{ order.JobNo }}</p>
+            <p class="mb-1 text-sm"><strong>Order Date:</strong> {{ order.CreateDate | date : "fullDate" }}</p>
+            <p class="mb-1 text-sm"><strong>Due Date:</strong> {{ order.DueDate | date : "fullDate" }}</p>
+            <p class="mb-1 text-sm"><strong>Shipping:</strong> {{ order.Shipping }} (R{{ order.ShippingPrice }})</p>
+            <p class="mb-1 text-sm"><strong>Total Cost:</strong> R{{ order.TotalCost }}</p>
+          </div>
+          <hr class="my-4 border-border" />
+          <div>
+            <h4 class="mb-3 text-center text-base font-semibold text-ink">Items Ordered</h4>
+            <ul class="m-0 list-none divide-y divide-border overflow-hidden rounded-md border border-border p-0">
+              @for (item of order.JobItems; track item) {
+                <li class="p-3">
+                  <div class="flex items-center gap-3 text-left">
+                    <div class="w-16 shrink-0">
+                      <img [src]="item.FeaturedImageUrl" alt="{{ item.ItemName }}" class="h-16 w-16 rounded-md border border-border object-cover" />
+                    </div>
+                    <div class="min-w-0">
+                      <h6 class="mb-0 truncate text-sm font-semibold text-ink">{{ item.ItemName }}</h6>
+                      <p class="m-0 flex gap-2 text-xs text-subtle">
+                        <small>Size: {{ item.Size }}</small>
+                        <small>Quantity: {{ item.Quantity }}</small>
+                      </p>
+                      <strong class="text-sm text-ink">Price:</strong> <span class="text-sm text-ink">R{{ item.SubTotal }}</span>
+                    </div>
+                  </div>
+                </li>
+              }
+            </ul>
+          </div>
+          <hr class="my-4 border-border" />
+          <div class="mt-4 rounded-md border border-status-success/30 bg-status-success/5 p-3 text-sm text-status-success">
+            <p class="m-0">We've sent you a confirmation email with your order details.</p>
+          </div>
+          <a [href]="backUrl" class="mt-3 inline-flex rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent no-underline hover:bg-accent-hover">Continue Shopping</a>
         </div>
       </div>
     </div>

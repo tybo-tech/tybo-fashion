@@ -1,74 +1,52 @@
 @if (galleryItem && !loading) {
-  <main class="main p-0">
-    <section class="nav-section">
-      <div class="box">
-        <app-tui-nav [showBack]="true" />
-      </div>
+  <main>
+    <section>
+      <app-tui-nav [showBack]="true" />
     </section>
     <app-mobile-back [text]="galleryItem.Name" />
     @if (galleryItem) {
-      <section class="product-section">
-        <div class="box">
-          <!-- <app-bread [links]="links" [currentPage]="product.Name" /> -->
-          <div class="spaced">
-            <div class="image-section fade-in">
-              <div class="product-images">
-                <i class="like share bi bi-share text-dark" (click)="onShare()"></i>
-                @for (item of galleryItem.ItemValue.Images; track item; let i = $index) {
-                  @if (index === i) {
-                    <img
-                      [src]="item"
-                      [alt]="galleryItem.Name + ' image ' + (i + 1)"
-                      [ngClass]="imageClass"
-                      />
-                  }
+      <section class="mx-auto max-w-[1200px] px-4 py-6">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div class="fade-in">
+            <div class="relative overflow-hidden rounded-lg border border-border bg-background">
+              <button type="button" class="absolute left-2 top-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm hover:bg-white" (click)="onShare()" aria-label="Share">
+                <i class="bi bi-share"></i>
+              </button>
+              @for (item of galleryItem.ItemValue.Images; track item; let i = $index) {
+                @if (index === i) {
+                  <img [src]="item" [alt]="galleryItem.Name + ' image ' + (i + 1)" [ngClass]="imageClass" class="aspect-square w-full object-cover" />
                 }
-                <div class="navigator">
-                  <i
-                    (click)="prevImage()"
-                    title="Previous Image"
-                    class="bi bi-chevron-left"
-                  ></i>
-                  <i
-                    (click)="nextImage()"
-                    title="Next Image"
-                    class="bi bi-chevron-right"
-                  ></i>
-                </div>
-              </div>
-              <div class="tiles">
-                <ng-container>
-                  @for (item of galleryItem.ItemValue.Images; track item; let i = $index) {
-                    <img
-                      [src]="item"
-                      [alt]="galleryItem.Name + ' image ' + (i + 1)"
-                      [ngClass]="{ 'active-tile': index === i }"
-                      (click)="index = i"
-                      />
-                  }
-                </ng-container>
+              }
+              <div class="absolute inset-x-2 top-1/2 flex -translate-y-1/2 justify-between">
+                <button type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm hover:bg-white" (click)="prevImage()" title="Previous Image" aria-label="Previous image">
+                  <i class="bi bi-chevron-left"></i>
+                </button>
+                <button type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm hover:bg-white" (click)="nextImage()" title="Next Image" aria-label="Next image">
+                  <i class="bi bi-chevron-right"></i>
+                </button>
               </div>
             </div>
-            <div class="hero-text">
-              <div>
-                <h1 class="mb-1" [innerHTML]="galleryItem.Name"></h1>
-              </div>
-              <hr style="margin: 0" />
-              <div class="d-flex gap-3 flex-wrap">
-                <div class="alert alert-warning p-4" role="alert">
-                  <p class="mb-2">
-                    We would love wo help you with you next outfit. Book a design
-                    consultation with us today.
-                  </p>
-                  <a
-                    class="btn btn-primary slide-from-left delay-0-3"
-                    (click)="showBookConsultation = true"
-                    >Chat with the fashion designer <i class="bi bi-whatsapp"></i
-                  ></a>
-                </div>
-              </div>
-              <div class="mb-4"></div>
+            <div class="mt-2 grid grid-cols-5 gap-2">
+              @for (item of galleryItem.ItemValue.Images; track item; let i = $index) {
+                <img [src]="item" [alt]="galleryItem.Name + ' image ' + (i + 1)" [ngClass]="{ 'ring-2 ring-accent': index === i }" (click)="index = i" class="aspect-square w-full cursor-pointer rounded-md border border-border object-cover" />
+              }
             </div>
+          </div>
+
+          <div>
+            <h1 class="mb-1 text-2xl font-bold text-ink" [innerHTML]="galleryItem.Name"></h1>
+            <hr class="my-4 border-border" />
+            <div class="flex flex-wrap gap-3">
+              <div class="w-full rounded-md border border-status-warning/40 bg-status-warning/10 p-4" role="alert">
+                <p class="mb-2 text-sm text-foreground">
+                  We would love to help you with your next outfit. Book a design consultation with us today.
+                </p>
+                <button type="button" class="slide-from-left delay-0-3 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="showBookConsultation = true">
+                  Chat with the fashion designer <i class="bi bi-whatsapp"></i>
+                </button>
+              </div>
+            </div>
+            <div class="mb-4"></div>
           </div>
         </div>
       </section>
@@ -80,8 +58,5 @@
   <app-loading></app-loading>
 }
 @if (showBookConsultation && company) {
-  <app-book-consultation
-    [company]="company"
-    (onClose)="showBookConsultation = false"
-    />
+  <app-book-consultation [company]="company" (onClose)="showBookConsultation = false" />
 }

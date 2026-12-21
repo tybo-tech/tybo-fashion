@@ -1,43 +1,30 @@
-<section class="nav-section">
-  <div class="box">
-    <app-tui-nav [showBack]="true" />
-  </div>
+<section>
+  <app-tui-nav [showBack]="true" />
 </section>
 
-<main class="main p-0">
-  <header class="occ-header">
-    <div class="container">
-      <p class="occ-header__eyebrow">Shop by occasion</p>
-      <h1 class="occ-header__title">{{ name || 'Occasion' }}</h1>
+<main>
+  <header class="border-b border-border bg-background px-4 py-10">
+    <div class="mx-auto max-w-[1200px]">
+      <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">Shop by occasion</p>
+      <h1 class="mb-2 text-3xl font-extrabold text-ink md:text-4xl">{{ name || 'Occasion' }}</h1>
       @if (!loading && items.length) {
-        <p class="occ-header__subtitle">
-          {{ items.length }} {{ items.length === 1 ? 'piece' : 'pieces' }} from
-          independent South African designers.
+        <p class="m-0 text-sm text-subtle">
+          {{ items.length }} {{ items.length === 1 ? 'piece' : 'pieces' }} from independent South African designers.
         </p>
       }
     </div>
   </header>
 
-  <div class="container occ-body">
+  <div class="mx-auto max-w-[1200px] px-4 py-8">
     @if (!loading && items.length) {
-      <div class="occ-grid">
+      <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
         @for (item of items; track item) {
-          <a
-            class="moment"
-            [routerLink]="linkFor(item)"
-            >
-            <img
-              [src]="item.ImageUrl || item.ItemValue?.coverImage"
-              [alt]="title(item)"
-              loading="lazy"
-              (error)="onImageError($event)"
-              />
-            <span class="moment__overlay">
-              <span class="moment__title">{{ title(item) }}</span>
+          <a class="group relative block overflow-hidden rounded-xl border border-border bg-background no-underline" [routerLink]="linkFor(item)">
+            <img [src]="item.ImageUrl || item.ItemValue?.coverImage" [alt]="title(item)" loading="lazy" (error)="onImageError($event)" class="aspect-[4/5] w-full object-cover transition duration-300 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 flex flex-col bg-gradient-to-t from-black/75 to-transparent px-3 py-3">
+              <span class="text-sm font-semibold text-white">{{ title(item) }}</span>
               @if (designerName(item)) {
-                <span class="moment__designer">
-                  {{ designerName(item) }}
-                </span>
+                <span class="text-xs text-white/75">{{ designerName(item) }}</span>
               }
             </span>
           </a>
@@ -46,18 +33,16 @@
     }
 
     @if (loading) {
-      <p class="occ-empty">Loading pieces…</p>
+      <p class="py-8 text-center text-sm text-subtle">Loading pieces…</p>
     }
     @if (!loading && notFound) {
-      <p class="occ-empty">
-        We couldn't find that occasion.
-        <a routerLink="/home/occasions">Browse all occasions</a>.
+      <p class="py-8 text-center text-sm text-subtle">
+        We couldn't find that occasion. <a routerLink="/home/occasions" class="text-brand hover:underline">Browse all occasions</a>.
       </p>
     }
     @if (!loading && !notFound && !items.length) {
-      <p class="occ-empty">
-        No pieces for this occasion yet. Explore our
-        <a routerLink="/home/shops">designers</a> instead.
+      <p class="py-8 text-center text-sm text-subtle">
+        No pieces for this occasion yet. Explore our <a routerLink="/home/shops" class="text-brand hover:underline">designers</a> instead.
       </p>
     }
   </div>

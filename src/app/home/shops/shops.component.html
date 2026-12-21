@@ -1,45 +1,36 @@
-<section class="nav-section">
-  <div class="box">
-    <app-tui-nav [showBack]="true" />
-  </div>
+<section>
+  <app-tui-nav [showBack]="true" />
 </section>
 
-<main class="main p-0">
-  <header class="shops-header">
-    <div class="container">
-      <p class="shops-header__eyebrow">Tybo Fashion</p>
-      <h1 class="shops-header__title">Explore Designers</h1>
-      <p class="shops-header__subtitle">
+<main>
+  <header class="border-b border-border bg-background px-4 py-12">
+    <div class="mx-auto max-w-[1200px]">
+      <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">Tybo Fashion</p>
+      <h1 class="mb-2 text-4xl font-extrabold text-ink">Explore Designers</h1>
+      <p class="m-0 max-w-2xl text-base text-subtle">
         Discover independent South African designers and their latest pieces.
       </p>
     </div>
   </header>
 
-  <div class="container shops-body">
+  <div class="mx-auto max-w-[1200px] px-4 py-10">
     @if (shops?.length) {
-      <div class="shops-grid">
+      <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
         @for (shop of shops; track shop) {
-          <a class="shop" [routerLink]="['/', shop.Slug]">
-            <img
-              [src]="shop.Dp || 'assets/images/placeholder.svg'"
-              [alt]="shop.Name"
-              loading="lazy"
-              (error)="onImageError($event)"
-              />
-            <h5 class="shop__name">{{ shop.Name }}</h5>
-            <span class="shop__link">Visit shop</span>
+          <a class="group block rounded-xl border border-border bg-surface p-3 text-center no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-panel" [routerLink]="['/', shop.Slug]">
+            <img [src]="shop.Dp || 'assets/images/placeholder.svg'" [alt]="shop.Name" loading="lazy" (error)="onImageError($event)" class="mx-auto mb-3 h-24 w-24 rounded-full border border-border object-cover" />
+            <h5 class="mb-1 truncate text-sm font-semibold text-ink">{{ shop.Name }}</h5>
+            <span class="text-xs font-medium text-accent">Visit shop</span>
           </a>
         }
       </div>
     }
 
     @if (!loaded) {
-      <p class="shops-empty">Loading designers…</p>
+      <p class="py-8 text-center text-sm text-subtle">Loading designers…</p>
     }
     @if (loaded && !shops?.length) {
-      <p class="shops-empty">
-        No designers are live just yet. Check back soon.
-      </p>
+      <p class="py-8 text-center text-sm text-subtle">No designers are live just yet. Check back soon.</p>
     }
   </div>
 </main>

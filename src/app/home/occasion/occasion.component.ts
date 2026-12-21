@@ -14,7 +14,6 @@ type OccasionItem = OtherInfo<IWorkGallery> & { Company?: any };
 @Component({
     selector: 'app-occasion',
     templateUrl: './occasion.component.html',
-    styleUrls: ['./occasion.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

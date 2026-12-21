@@ -10,7 +10,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-gallery-details',
     templateUrl: './gallery-details.component.html',
-    styleUrls: ['./gallery-details.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

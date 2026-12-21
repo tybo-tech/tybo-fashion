@@ -11,7 +11,6 @@ import { UserService } from 'src/services/user.service';
 @Component({
     selector: 'app-order-successful',
     templateUrl: './order-successful.component.html',
-    styleUrls: ['./order-successful.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
