@@ -1,22 +1,20 @@
 <app-list-bread currentPage="Work gallery" />
 
 @if (items) {
-  <div class="categories mt-3">
+  <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
     @for (category of items; track category) {
       <a
         [routerLink]="['/store/admin/edit-work-gallery', category.Id]"
-        class="category"
+        class="group overflow-hidden rounded-card border border-border bg-surface no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-panel"
         >
         @if (category.ImageUrl) {
-          <img [src]="category.ImageUrl" alt="" />
+          <img [src]="category.ImageUrl" alt="" class="h-40 w-full object-cover" />
         }
         @if (!category.ImageUrl) {
-          <div class="placeholder-image"></div>
+          <div class="flex h-40 w-full items-center justify-center bg-background text-subtle"><i class="bi bi-image text-2xl"></i></div>
         }
-        <div class="details">
-          <p class="text-muted h6">
-            {{ category.Name }}
-          </p>
+        <div class="p-3">
+          <p class="m-0 truncate text-sm font-semibold text-ink">{{ category.Name }}</p>
         </div>
       </a>
     }
@@ -28,5 +26,7 @@
   (add)="add($event)"
   />
 @if (loading) {
-  <div class="loading"></div>
+  <div class="py-8 text-center">
+    <span class="mx-auto block h-6 w-6 animate-spin rounded-full border-2 border-border border-t-foreground"></span>
+  </div>
 }

@@ -2,18 +2,17 @@
   <div>
     <app-list-bread
       currentPage="Edit work gallery"
-      prevPage="Users"
+      prevPage="Work gallery"
       [prevLink]="prevPage"
       [showDelete]="true"
       (onDelete)="onDelete()"
       />
-    <div class="header" (click)="show_modal = true">
-      <img [src]="workGallery.ImageUrl" alt="" />
-      <div class="details">
-        <h6 class="text-muted"
-        >{{ workGallery.Name }}</h6>
-        <div class="d-flex align-items-center gap-2 justify-content-between">
-          <a class="link-info"> <i class="bi bi-pencil"></i> Edit </a>
+    <div class="mt-3 cursor-pointer overflow-hidden rounded-card border border-border bg-surface shadow-card" (click)="show_modal = true">
+      <img [src]="workGallery.ImageUrl" alt="" class="h-44 w-full object-cover" />
+      <div class="p-3">
+        <h6 class="mb-1 truncate text-sm font-semibold text-ink">{{ workGallery.Name }}</h6>
+        <div class="flex items-center justify-between gap-2">
+          <a class="text-xs font-medium text-brand"> <i class="bi bi-pencil"></i> Edit </a>
         </div>
       </div>
     </div>
@@ -21,54 +20,29 @@
 }
 
 @if (show_modal && workGallery) {
-  <div class="app-overlay">
-    <div class="my-modal cloud full-height">
-      <app-admin-modal-header
-        [title]="'Edit work gallery'"
-        (onClose)="show_modal = false"
-        />
-      <div class="actions">
-        <div class="p-1">
-          <div class="from-group">
-            <app-image-grid
-              [images]="workGallery.ItemValue.Images || []"
-              [selected]="workGallery.ItemValue.coverImage"
-              (imageRemoved)="onImageRemoved($event)"
-              (imageSetAsMain)="onImageSetAsMain($event)"
-            ></app-image-grid>
-            <button
-              class="btn btn-light border border-dark mt-3"
-              (click)="showUpload = true"
-              type="button"
-              >
-              Upload Images
-            </button>
-          </div>
-          @if (showUpload) {
-            <app-upload
-              (closed)="showUpload = false"
-              (files)="fileUploaded($event)"
-              />
-          }
-          <div class="form-group">
-            <!-- <app-image-widget
-            [image_url]="workGallery.ImageUrl"
-            (imageChangedEvent)="workGallery.ImageUrl = $event"
-            />
-          <br /> -->
-          <input
-            type="text"
-            id="newSetting"
-            class="form-control w-100"
-            [(ngModel)]="workGallery.Name"
-            placeholder="Enter value here...."
-            appAutofocus
-            />
-          <br />
-          <button class="btn btn-primary w-100" (click)="save()">Save</button>
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+      <app-admin-modal-header [title]="'Edit work gallery'" (onClose)="show_modal = false" />
+      <div class="p-2">
+        <div class="mb-3">
+          <app-image-grid
+            [images]="workGallery.ItemValue.Images || []"
+            [selected]="workGallery.ItemValue.coverImage"
+            (imageRemoved)="onImageRemoved($event)"
+            (imageSetAsMain)="onImageSetAsMain($event)"
+          ></app-image-grid>
+          <button class="mt-3 inline-flex items-center gap-2 rounded-md border border-border-strong bg-background px-3 py-2 text-sm font-medium text-foreground hover:bg-surface" (click)="showUpload = true" type="button">
+            Upload Images
+          </button>
+        </div>
+        @if (showUpload) {
+          <app-upload (closed)="showUpload = false" (files)="fileUploaded($event)" />
+        }
+        <div class="mb-3">
+          <input type="text" id="newSetting" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" [(ngModel)]="workGallery.Name" placeholder="Enter value here...." appAutofocus />
+          <button class="mt-3 w-full rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="save()">Save</button>
         </div>
       </div>
     </div>
   </div>
-</div>
 }

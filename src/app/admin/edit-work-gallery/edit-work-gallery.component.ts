@@ -10,7 +10,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-edit-work-gallery',
     templateUrl: './edit-work-gallery.component.html',
-    styleUrls: ['./edit-work-gallery.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

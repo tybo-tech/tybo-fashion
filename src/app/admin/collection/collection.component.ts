@@ -8,7 +8,6 @@ import { OtherInfoService } from 'src/services/other-info.service';
 @Component({
     selector: 'app-collection',
     templateUrl: './collection.component.html',
-    styleUrls: ['./collection.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

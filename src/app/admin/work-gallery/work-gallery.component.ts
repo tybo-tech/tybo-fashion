@@ -14,7 +14,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-work-gallery',
     templateUrl: './work-gallery.component.html',
-    styleUrls: ['./work-gallery.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
