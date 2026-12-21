@@ -7,7 +7,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-select-job-shipping',
     templateUrl: './select-job-shipping.component.html',
-    styleUrls: ['./select-job-shipping.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

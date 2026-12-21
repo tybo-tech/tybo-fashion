@@ -1,16 +1,16 @@
 @if (job) {
-  <div class="_overlay">
-    <div class="_modal">
-      <div class="_header d-flex align-items-center justify-content-between">
-        <h2 class="h6 mb-0">Select shipping</h2>
-        <button class="btn btn-sm btn-light" (click)="onClose.emit()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="w-[90%] max-w-[500px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+      <div class="flex items-center justify-between border-b border-border px-4 py-3">
+        <h2 class="m-0 text-base font-semibold text-ink">Select shipping</h2>
+        <button class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background text-ink hover:bg-surface" (click)="onClose.emit()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
       </div>
-      <div class="_body p-3">
-        <div class="d-flex flex-column gap-2">
+      <div class="p-3">
+        <div class="flex flex-col gap-2">
           @for (option of shippingOptions; track option) {
-            <label class="d-flex align-items-center gap-2 border rounded-2 p-2 bg-light" [attr.for]="'ship-' + option.name">
-              <input class="form-check-input m-0" type="radio" name="delivery" [id]="'ship-' + option.name" (change)="update_delivery()" [value]="option.name.toLowerCase()" [(ngModel)]="job.Shipping">
-              <span class="small">{{ option.name }} — {{ option.price | currency:'ZAR':'symbol':'1.2-2' }}</span>
+            <label class="flex items-center gap-2 rounded-md border border-border bg-background p-2" [attr.for]="'ship-' + option.name">
+              <input class="m-0 accent-[var(--accent)]" type="radio" name="delivery" [id]="'ship-' + option.name" (change)="update_delivery()" [value]="option.name.toLowerCase()" [(ngModel)]="job.Shipping">
+              <span class="text-sm text-foreground">{{ option.name }} — {{ option.price | currency:'ZAR':'symbol':'1.2-2' }}</span>
             </label>
           }
         </div>

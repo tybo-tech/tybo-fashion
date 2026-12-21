@@ -10,7 +10,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-add-job',
     templateUrl: './add-job.component.html',
-    styleUrls: ['./add-job.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

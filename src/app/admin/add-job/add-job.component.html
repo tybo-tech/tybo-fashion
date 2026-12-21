@@ -1,24 +1,24 @@
 @if (job) {
-  <div class="app-overlay">
-    <div class="my-modal cloud full-height">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
       <app-admin-modal-header (onClose)="close()" title="Add job" />
-      <div class="actions">
+      <div class="p-3">
         <!-- Preselected customer: intentional confirmation before creating the job -->
         @if (preselectedCustomer && !creatingJob) {
-          <div class="preselect-confirm">
-            <h3>Create a job for {{ preselectedCustomer.CustomerName }}?</h3>
-            <p class="small text-muted mb-3">A new job will be created for this customer.</p>
-            <div class="d-flex gap-2 flex-wrap">
-              <button class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" (click)="selected(preselectedCustomer)">
+          <div class="rounded-md border border-border bg-background p-3">
+            <h3 class="mb-2 text-base font-semibold text-ink">Create a job for {{ preselectedCustomer.CustomerName }}?</h3>
+            <p class="mb-3 text-sm text-subtle">A new job will be created for this customer.</p>
+            <div class="flex flex-wrap gap-2">
+              <button class="inline-flex items-center gap-1 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="selected(preselectedCustomer)">
                 <i class="bi bi-plus-circle"></i> Create Job
               </button>
-              <button class="btn btn-outline-secondary btn-sm" (click)="close()">Cancel</button>
+              <button class="rounded-md border border-border-strong px-3 py-1.5 text-sm font-medium text-foreground hover:bg-surface" (click)="close()">Cancel</button>
             </div>
           </div>
         }
         <!-- Normal picker flow -->
         @if (!preselectedCustomer) {
-          <h3>Select or add a customer</h3>
+          <h3 class="mb-3 text-base font-semibold text-ink">Select or add a customer</h3>
           <app-customer-list-view
             (onSelect)="selected($event)"
             (onAdd)="selected($event)"
@@ -27,8 +27,8 @@
         }
         <!-- Visible busy state while a job is being created -->
         @if (creatingJob) {
-          <div class="creating-job d-flex align-items-center gap-2 text-muted small mt-2">
-            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          <div class="mt-2 flex items-center gap-2 text-sm text-subtle">
+            <span class="h-4 w-4 animate-spin rounded-full border-2 border-border border-t-foreground" role="status" aria-hidden="true"></span>
             <span>Creating job…</span>
           </div>
         }

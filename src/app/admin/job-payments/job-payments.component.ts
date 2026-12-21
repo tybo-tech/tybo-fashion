@@ -6,7 +6,6 @@ import { JobService } from 'src/services/job.service';
 @Component({
     selector: 'app-job-payments',
     templateUrl: './job-payments.component.html',
-    styleUrls: ['./job-payments.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
