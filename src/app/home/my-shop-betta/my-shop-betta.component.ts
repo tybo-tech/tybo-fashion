@@ -14,7 +14,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-my-shop-betta',
     templateUrl: './my-shop-betta.component.html',
-    styleUrls: ['./my-shop-betta.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

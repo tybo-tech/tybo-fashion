@@ -1,98 +1,73 @@
 @if (showBookConsultation && company) {
-  <app-book-consultation
-    [company]="company"
-    (onClose)="showBookConsultation = false"
-    />
+  <app-book-consultation [company]="company" (onClose)="showBookConsultation = false" />
 }
 @if (company && company.Metadata) {
-  <main class="main p-0">
-    <section class="nav-section">
-      <div class="box">
-        <app-tui-nav
-          [company]="company"
-          [showShare]="true"
-          [showBack]="true"
-          (onShare)="onShare()"
-          />
+  <main>
+    <section>
+      <app-tui-nav [company]="company" [showShare]="true" [showBack]="true" (onShare)="onShare()" />
+    </section>
+
+    @if (heroHeaderData && heroHeaderData.image) {
+      <app-hero-header (showBookConsultation)="showBookConsultation = true" [data]="heroHeaderData"></app-hero-header>
+    }
+
+    @if (company.RecentProducts && company.RecentProducts.length) {
+      <section class="py-8">
+        <div class="mx-auto max-w-[1200px] px-4">
+          <app-featured-products-section [products]="company.RecentProducts" [link]="'/home/products/' + slug" heading="New Arrivals" />
+        </div>
+      </section>
+    }
+    @if (company.PinnedProducts && company.PinnedProducts.length) {
+      <section class="py-8">
+        <div class="mx-auto max-w-[1200px] px-4">
+          <app-featured-products-section [products]="company.PinnedProducts" heading="📌Pinned items" />
+        </div>
+      </section>
+    }
+
+    <section class="py-6">
+      <div class="mx-auto max-w-[1200px] px-4">
+        @for (category of categories; track category) {
+          <app-category-section [category]="category" [slug]="slug" />
+        }
       </div>
     </section>
-    @if (heroHeaderData && heroHeaderData.image) {
-      <app-hero-header
-        (showBookConsultation)="showBookConsultation = true"
-        [data]="heroHeaderData"
-      ></app-hero-header>
+
+    @if (slides.length) {
+      <section class="slide-from-right delay-0-5 py-6">
+        <div class="mx-auto max-w-[1200px] px-4">
+          <app-slides [company]="company" />
+        </div>
+      </section>
     }
-    @if (company.RecentProducts && company.RecentProducts.length) {
-      <section>
-        <br>
-          <div class="container">
-            <app-featured-products-section
-              [products]="company.RecentProducts"
-              [link]="'/home/products/' + slug"
-              heading="New Arrivals"
-              />
-          </div>
-          <br />
-        </section>
-      }
-      @if (company.PinnedProducts && company.PinnedProducts.length) {
-        <section>
-          <div class="container">
-            <app-featured-products-section
-              [products]="company.PinnedProducts"
-              heading="📌Pinned items"
-              />
-          </div>
-          <br />
-        </section>
-      }
-      <section>
-        <div class="container">
-          @for (category of categories; track category) {
-            <app-category-section
-              [category]="category"
-              [slug]="slug"
-              />
-          }
+
+    <section class="slide-from-right delay-0-5 py-6">
+      <div class="mx-auto max-w-[1200px] px-4">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h6 class="m-0 text-sm font-semibold text-ink">Our work</h6>
+          <a class="inline-flex w-fit items-center gap-1 rounded-md bg-ink px-3 py-1.5 text-sm font-medium text-on-brand no-underline hover:opacity-90" [routerLink]="'/home/work-show-case/' + company.CompanyId + '/' + company.Slug">
+            See More <i class="bi bi-arrow-up-right-circle-fill"></i>
+          </a>
+        </div>
+        <app-gallery-show-case [company]="company" [pageSize]="4" />
+      </div>
+    </section>
+
+    <section class="p-4">
+      <div class="mx-auto max-w-[1200px]">
+        <app-intro [company]="company" />
+      </div>
+    </section>
+
+    @if (company.Metadata.Testimonials?.length) {
+      <section class="px-4 py-32">
+        <div class="mx-auto max-w-[1200px]">
+          <app-shop-feedback [testimonials]="company.Metadata.Testimonials" />
         </div>
       </section>
-      @if (slides.length) {
-        <section class="slide-from-right delay-0-5">
-          <div class="box">
-            <app-slides [company]="company" />
-          </div>
-        </section>
-      }
-      <section class="slide-from-right delay-0-5">
-        <div class="container">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h6 class="p-1">Our work</h6>
-            <a
-              class="btn btn-dark btn-sm w-fit"
-          [routerLink]="
-            '/home/work-show-case/' + company.CompanyId + '/' + company.Slug
-          "
-              >
-              See More <i class="bi bi-arrow-up-right-circle-fill"></i>
-            </a>
-          </div>
-          <app-gallery-show-case [company]="company" [pageSize]="4" />
-        </div>
-      </section>
-      <section class="p-4">
-        <div class="box">
-          <app-intro [company]="company" />
-        </div>
-      </section>
-      @if (company.Metadata.Testimonials?.length) {
-        <section
-          style="padding: 8rem 1rem"
-          >
-          <div class="box">
-            <app-shop-feedback [testimonials]="company.Metadata.Testimonials" />
-          </div>
-        </section>
-      }
-      <app-store-footer [company]="company" />
-    </main>
-  }
+    }
+
+    <app-store-footer [company]="company" />
+  </main>
+}

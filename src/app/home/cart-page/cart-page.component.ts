@@ -8,7 +8,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-cart-page',
     templateUrl: './cart-page.component.html',
-    styleUrls: ['./cart-page.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
