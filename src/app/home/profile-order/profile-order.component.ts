@@ -10,7 +10,6 @@ import { Constants } from 'src/constants/Constants';
 @Component({
     selector: 'app-profile-order',
     templateUrl: './profile-order.component.html',
-    styleUrls: ['./profile-order.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

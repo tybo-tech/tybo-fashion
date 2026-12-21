@@ -1,36 +1,18 @@
 @if (user) {
-  <div class="app-overlay">
-    <div class="my-modal full-height">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
       <app-modal-header-home
         title="Your contact info"
         (onClose)="uxService.show_modal(UX_MODALS.profile)"
         [show_x]="false"
         />
-      <div class="actions">
+      <div class="p-3">
         <form>
           <!-- Name -->
-          <app-input
-            label="Name"
-            type="text"
-            [value]="user.Name"
-            placeholder="Your name"
-            (inputChanged)="user.Name = $event"
-            />
-          <app-input
-            label="Email"
-            type="text"
-            [value]="user.Email"
-            placeholder="Email address"
-            (inputChanged)="user.Email = $event"
-            />
-          <app-input
-            label="Phone"
-            type="text"
-            [value]="user.PhoneNumber"
-            placeholder="Phone number"
-            (inputChanged)="user.PhoneNumber = $event"
-            />
-          <button type="submit" class="w-100 btn btn-dark mb-2" (click)="save(UX_MODALS.profile)">
+          <app-input label="Name" type="text" [value]="user.Name" placeholder="Your name" (inputChanged)="user.Name = $event" />
+          <app-input label="Email" type="text" [value]="user.Email" placeholder="Email address" (inputChanged)="user.Email = $event" />
+          <app-input label="Phone" type="text" [value]="user.PhoneNumber" placeholder="Phone number" (inputChanged)="user.PhoneNumber = $event" />
+          <button type="submit" class="mb-2 w-full rounded-md bg-ink px-3 py-2 text-sm font-medium text-on-brand hover:opacity-90" (click)="save(UX_MODALS.profile)">
             Update Contact Info
           </button>
         </form>

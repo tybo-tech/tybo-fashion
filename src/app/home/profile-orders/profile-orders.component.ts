@@ -9,7 +9,6 @@ import { Job } from 'src/models/job.model';
 @Component({
     selector: 'app-profile-orders',
     templateUrl: './profile-orders.component.html',
-    styleUrls: ['./profile-orders.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

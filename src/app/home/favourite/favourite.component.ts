@@ -6,7 +6,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-favourite',
     templateUrl: './favourite.component.html',
-    styleUrls: ['./favourite.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,36 +1,27 @@
 @if (user) {
-  <div class="app-overlay">
-    <div class="my-modal full-height">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
       <app-modal-header-home
         title="My orders"
         (onClose)="uxService.show_modal(UX_MODALS.profile)"
         [show_x]="false"
         />
-      <div class="actions">
+      <div class="p-3">
         @if (jobs) {
-          <ul class="list-group max-600 mb-3">
+          <ul class="mx-auto mb-3 max-w-[600px] list-none divide-y divide-border overflow-hidden rounded-md border border-border p-0">
             @for (order of jobs; track order) {
-              <li
-                class="link-dark list-group-item p-3 lh-condensed"
-                (click)="uxService.show_modal(UX_MODALS.profile_order,order.JobId)"
-                >
-                <div class="d-flex justify-content-between">
+              <li class="cursor-pointer px-4 py-3 hover:bg-background" (click)="uxService.show_modal(UX_MODALS.profile_order,order.JobId)">
+                <div class="flex justify-between gap-2">
                   <div>
-                    <h6 class="mb-0">{{ order.Metadata.InvoiceNo }}</h6>
-                    <small class="d-block text-muted">{{
-                      order.CreateDate | date
-                    }}</small>
+                    <h6 class="mb-0 text-sm font-semibold text-ink">{{ order.Metadata.InvoiceNo }}</h6>
+                    <small class="block text-xs text-subtle">{{ order.CreateDate | date }}</small>
                   </div>
                   @if (order.JobItems) {
-                    <app-order-list-images
-                      [imageUrls]="order.images || []"
-                      />
+                    <app-order-list-images [imageUrls]="order.images || []" />
                   }
                 </div>
                 @if (order.deliveryDate) {
-                  <small class="d-block text-success mt-2">
-                    Estimated delivery: {{ order.deliveryDate | date }}
-                  </small>
+                  <small class="mt-2 block text-xs text-status-success">Estimated delivery: {{ order.deliveryDate | date }}</small>
                 }
               </li>
             }

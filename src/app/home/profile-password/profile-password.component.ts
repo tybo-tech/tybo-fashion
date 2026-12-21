@@ -9,7 +9,6 @@ import { BaseProfileComponent } from '../BaseProfileComponent';
 @Component({
     selector: 'app-profile-password',
     templateUrl: './profile-password.component.html',
-    styleUrls: ['./profile-password.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

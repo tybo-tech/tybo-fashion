@@ -10,7 +10,6 @@ import { BaseProfileComponent } from '../BaseProfileComponent';
 @Component({
     selector: 'app-profile-measurements',
     templateUrl: './profile-measurements.component.html',
-    styleUrls: ['./profile-measurements.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

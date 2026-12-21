@@ -7,7 +7,6 @@ import { BaseProfileComponent } from '../BaseProfileComponent';
 @Component({
     selector: 'app-profile-address',
     templateUrl: './profile-address.component.html',
-    styleUrls: ['./profile-address.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
