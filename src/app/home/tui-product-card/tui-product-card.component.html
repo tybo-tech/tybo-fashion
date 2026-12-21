@@ -1,44 +1,27 @@
 @if (product) {
-  <a [href]="url" class="feed-card">
-    <div class="feed-card__media">
-      <img
-        [src]="image"
-        [alt]="name"
-        loading="lazy"
-        (error)="onImageError($event)"
-        />
-      <button
-        type="button"
-        class="feed-card__like"
-        [ngClass]="{ 'is-liked': liked }"
-        [attr.aria-label]="liked ? 'Remove from favourites' : 'Add to favourites'"
-        (click)="onLike($event)"
-        >
+  <a [href]="url" class="group block overflow-hidden rounded-lg border border-border bg-surface no-underline transition hover:shadow-panel">
+    <div class="relative aspect-[4/5] overflow-hidden bg-background">
+      <img [src]="image" [alt]="name" loading="lazy" (error)="onImageError($event)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+      <button type="button" class="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm hover:bg-white" [ngClass]="{ 'text-status-danger': liked }" [attr.aria-label]="liked ? 'Remove from favourites' : 'Add to favourites'" (click)="onLike($event)">
         <i [ngClass]="liked ? 'bi bi-heart-fill' : 'bi bi-heart'"></i>
       </button>
       @if (stockLabel) {
-        <span class="feed-card__stock">{{ stockLabel }}</span>
+        <span class="absolute left-2 top-2 rounded-full bg-ink/80 px-2 py-0.5 text-[10px] font-medium text-white">{{ stockLabel }}</span>
       }
     </div>
-    <div class="feed-card__body">
-      <h3 class="feed-card__name">{{ name }}</h3>
+    <div class="p-3">
+      <h3 class="m-0 truncate text-sm font-semibold text-ink">{{ name }}</h3>
       @if (designerName) {
-        <p class="feed-card__designer">{{ designerName }}</p>
+        <p class="m-0 mt-0.5 truncate text-xs text-subtle">{{ designerName }}</p>
       }
-      <p class="feed-card__price">
-        <span [ngClass]="oldPrice ? 'is-sale' : ''">{{
-          price | currency : "R" : "symbol" : "1.0-0"
-        }}</span>
+      <p class="m-0 mt-1 flex items-baseline gap-2">
+        <span class="text-sm font-semibold" [ngClass]="oldPrice ? 'text-status-danger' : 'text-ink'">{{ price | currency : "R" : "symbol" : "1.0-0" }}</span>
         @if (oldPrice) {
-          <del>{{
-            oldPrice | currency : "R" : "symbol" : "1.0-0"
-          }}</del>
+          <del class="text-xs text-subtle">{{ oldPrice | currency : "R" : "symbol" : "1.0-0" }}</del>
         }
       </p>
       @if (deposit > 0) {
-        <p class="feed-card__deposit">
-          Deposit {{ deposit | currency : "R" : "symbol" : "1.0-0" }}
-        </p>
+        <p class="m-0 text-[11px] text-subtle">Deposit {{ deposit | currency : "R" : "symbol" : "1.0-0" }}</p>
       }
     </div>
   </a>

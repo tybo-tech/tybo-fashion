@@ -13,7 +13,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-tui-nav',
     templateUrl: './tui-nav.component.html',
-    styleUrls: ['./tui-nav.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -17,7 +17,6 @@ import { Variation } from 'src/services/variation.service';
 @Component({
     selector: 'app-product-betta',
     templateUrl: './product-betta.component.html',
-    styleUrls: ['./product-betta.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

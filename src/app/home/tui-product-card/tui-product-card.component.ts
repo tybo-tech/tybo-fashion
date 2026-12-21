@@ -13,7 +13,6 @@ import { UserService } from 'src/services/user.service';
 @Component({
     selector: 'app-tui-product-card',
     templateUrl: './tui-product-card.component.html',
-    styleUrls: ['./tui-product-card.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
