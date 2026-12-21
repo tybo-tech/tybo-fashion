@@ -22,7 +22,6 @@ import { Category, CategoryService } from 'src/services/category.service';
 @Component({
     selector: 'app-discount',
     templateUrl: './discount.component.html',
-    styleUrls: ['./discount.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

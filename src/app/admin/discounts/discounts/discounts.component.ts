@@ -10,7 +10,6 @@ import { Discount, DiscountService } from 'src/services/discounts.service';
 @Component({
     selector: 'app-discounts',
     templateUrl: './discounts.component.html',
-    styleUrls: ['./discounts.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

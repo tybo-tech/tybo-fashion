@@ -1,75 +1,67 @@
-<div class="max-600">
+<div class="mx-auto max-w-[600px]">
   <app-list-bread currentPage="Discounts" />
-  <div class="d-flex justify-content-between gap-3 mb-4">
+  <div class="mb-4 flex justify-between gap-3">
     <input
       type="search"
-      class="form-control"
+      class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
       placeholder="Search by name"
       [(ngModel)]="searchQuery"
       />
-      <a class="btn btn-primary w-200px" routerLink="/store/admin/discount/add/new">
-        <i class="bi bi-plus"></i> Discount
-      </a>
-    </div>
-    @if (discounts) {
-      <div class="list-group w-auto">
-        @for (userItem of discounts; track userItem) {
-          <a
-            [routerLink]="['/store/admin/discount', userItem.Id, 'edit']"
-            class="list-group-item list-group-item-action align-items-center d-flex gap-3 py-3 my-card"
-            aria-current="true"
-            >
-            <i class="bi bi-breafcase"></i>
-            <div class="d-flex flex-wrap gap-2 w-100 justify-content-between">
-              <div>
-                <h6 class="mb-0">
-                  <!-- {{ discountTypesOptionMap[userItem.discountType] }} -->
-                </h6>
-                <p class="text-muted mb-0">
-                  @if (userItem.StartDate) {
-                    <small>
-                      <i class="bi bi-calendar"></i>
-                      {{ userItem.StartDate | date }}
-                      {{ userItem.StartTime }} -
-                      {{ userItem.EndDate | date }}
-                      {{ userItem.EndTime }}
-                    </small>
-                  }
-                </p>
-                <hr />
-                <p class="text-muted mb-0">
-                  @if (userItem.StartDate) {
-                    <small>
-                      <b>
-                        @if (userItem.DiscountType == 'Percentage') {
-                          <span>
-                            {{ userItem.DiscountValue }} % Off
-                          </span>
-                        }
-                        @if (userItem.DiscountType == 'Amount') {
-                          <span>
-                            {{ userItem.DiscountValue | currency : "R" }} Off
-                          </span>
-                        }
-                      </b>
-                    </small>
-                  }
-                </p>
-                <span class="badge text-bg-primary">{{ userItem.Method }}</span>
-              </div>
-              <small class="opacity-80 text-nowrap">
-                <b>
-                  <span class="text-success">{{ userItem.Name }}</span>
-                </b>
-              </small>
-            </div>
-          </a>
-        }
-      </div>
-    }
-    @if (showAddDiscount) {
-      <app-discount-add-modal
-        (onClose)="showAddDiscount = false"
-        />
-    }
+    <a class="inline-flex w-[200px] shrink-0 items-center justify-center gap-1 rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent no-underline hover:bg-accent-hover" routerLink="/store/admin/discount/add/new">
+      <i class="bi bi-plus"></i> Discount
+    </a>
   </div>
+
+  @if (discounts) {
+    <div class="overflow-hidden rounded-card border border-border bg-surface shadow-card">
+      @for (userItem of discounts; track userItem) {
+        <a
+          [routerLink]="['/store/admin/discount', userItem.Id, 'edit']"
+          class="flex items-center gap-3 border-b border-border px-3 py-3 no-underline transition-colors last:border-0 hover:bg-background"
+          aria-current="true"
+          >
+          <i class="bi bi-briefcase text-subtle"></i>
+          <div class="flex w-full flex-wrap justify-between gap-2">
+            <div class="min-w-0">
+              <h6 class="mb-0"></h6>
+              <p class="mb-0 text-subtle">
+                @if (userItem.StartDate) {
+                  <small>
+                    <i class="bi bi-calendar"></i>
+                    {{ userItem.StartDate | date }}
+                    {{ userItem.StartTime }} -
+                    {{ userItem.EndDate | date }}
+                    {{ userItem.EndTime }}
+                  </small>
+                }
+              </p>
+              <hr class="my-2 border-border" />
+              <p class="mb-0 text-subtle">
+                @if (userItem.StartDate) {
+                  <small>
+                    <b>
+                      @if (userItem.DiscountType == 'Percentage') {
+                        <span>{{ userItem.DiscountValue }} % Off</span>
+                      }
+                      @if (userItem.DiscountType == 'Amount') {
+                        <span>{{ userItem.DiscountValue | currency : "R" }} Off</span>
+                      }
+                    </b>
+                  </small>
+                }
+              </p>
+              <span class="mt-1 inline-flex items-center rounded-full border border-brand/30 bg-brand/5 px-2 py-0.5 text-[11px] font-medium text-brand">{{ userItem.Method }}</span>
+            </div>
+            <small class="whitespace-nowrap opacity-80">
+              <b><span class="text-status-success">{{ userItem.Name }}</span></b>
+            </small>
+          </div>
+        </a>
+      }
+    </div>
+  }
+
+  @if (showAddDiscount) {
+    <app-discount-add-modal (onClose)="showAddDiscount = false" />
+  }
+</div>

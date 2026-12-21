@@ -1,163 +1,73 @@
 @if (discount) {
-  <div class="max-600">
+  <div class="mx-auto max-w-[600px]">
     <app-list-bread
       [currentPage]="discountType"
       prevPage="Discounts"
       [prevLink]="prevPage"
       />
-    @if (discount) {
-      <div class="card mb-4">
-        <div class="card-header">
-          <h5 class="card-title m-0">Discount details</h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div
-              class="col-md-12"
-              >
-              <app-admin-input
-                label="Discount Title"
-                type="text"
-                [value]="discount.Name"
-                placeholder="Discount Title"
-                (inputChanged)="discount.Name = $event"
-                />
+    <div class="overflow-hidden rounded-card border border-border bg-surface shadow-card">
+      <div class="border-b border-border px-4 py-3">
+        <h5 class="m-0 text-sm font-semibold text-ink">Discount details</h5>
+      </div>
+      <div class="p-4">
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
+          <div class="md:col-span-12">
+            <app-admin-input label="Discount Title" type="text" [value]="discount.Name" placeholder="Discount Title" (inputChanged)="discount.Name = $event" />
+          </div>
+          <div class="md:col-span-12">
+            <app-admin-input label="Discount Type" type="select" [options]="discountTypesOptionsValueLabel" [value]="discount.DiscountType" placeholder="Select type" (inputChanged)="discount.DiscountType = $event" />
+          </div>
+          <div class="md:col-span-12">
+            <app-admin-input label="Collection" type="select" [options]="collectionsOptions" [value]="discount.CollectionId" placeholder="Select collection" (inputChanged)="discount.CollectionId = $event" />
+          </div>
+          <div class="md:col-span-12">
+            <app-admin-input label="Discount Code / Automatic" type="select" [options]="discountMethods" [value]="discount.Method" placeholder="Select role" (inputChanged)="discount.Method = $event" />
+          </div>
+          @if (discount.Method === 'Discount Code') {
+            <div class="md:col-span-6">
+              <app-admin-input label="Discount Code" type="text" [value]="discount.DiscountCode" placeholder="Discount Code" (inputChanged)="discount.DiscountCode = $event" />
             </div>
-            <div class="col-12">
-              <app-admin-input
-                label="Discount Type"
-                type="select"
-                [options]="discountTypesOptionsValueLabel"
-                [value]="discount.DiscountType"
-                placeholder="Select type"
-                (inputChanged)="discount.DiscountType = $event"
-                />
+          }
+          <div class="md:col-span-6">
+            <app-admin-input label="Usage Limit" type="number" [value]="discount.MaxUses" placeholder="Usage Limit" (inputChanged)="discount.MaxUses = $event" />
+          </div>
+          <div class="md:col-span-6">
+            <app-admin-input label="User Limit" type="number" [value]="discount.MaxUsesPerUser" placeholder="User Limit" (inputChanged)="discount.MaxUsesPerUser = $event" />
+          </div>
+          <div class="md:col-span-12">
+            <app-admin-input label="Amount / Percentage Off" type="select" [options]="discountValueTypes" [value]="discount.DiscountValueType" placeholder="Select role" (inputChanged)="discount.DiscountValueType = $event" />
+          </div>
+          @if (discount.DiscountType) {
+            <div class="md:col-span-12">
+              <app-admin-input [label]="'Discount Value (' + discount.DiscountType + ')'" type="number" [value]="discount.DiscountValue" placeholder="Discount Value" (inputChanged)="discount.DiscountValue = $event" />
             </div>
-            <div class="col-12">
-              <app-admin-input
-                label="Collection"
-                type="select"
-                [options]="collectionsOptions"
-                [value]="discount.CollectionId"
-                placeholder="Select collection"
-                (inputChanged)="discount.CollectionId= $event"
-                />
-            </div>
-            <div class="col-12">
-              <app-admin-input
-                label="Discount Code / Automatic"
-                type="select"
-                [options]="discountMethods"
-                [value]="discount.Method"
-                placeholder="Select role"
-                (inputChanged)="discount.Method = $event"
-                />
-            </div>
-            @if (discount.Method === 'Discount Code') {
-              <div
-                class="col-md-6"
-                >
-                <app-admin-input
-                  label="Discount Code"
-                  type="text"
-                  [value]="discount.DiscountCode"
-                  placeholder="Discount Code"
-                  (inputChanged)="discount.DiscountCode = $event"
-                  />
-              </div>
-            }
-            <div class="col-6">
-              <app-admin-input
-                label="Usage Limit"
-                type="number"
-                [value]="discount.MaxUses"
-                placeholder="Usage Limit"
-                (inputChanged)="discount.MaxUses = $event"
-                />
-            </div>
-            <div class="col-6">
-              <app-admin-input
-                label="User Limit"
-                type="number"
-                [value]="discount.MaxUsesPerUser"
-                placeholder="User Limit"
-                (inputChanged)="discount.MaxUsesPerUser = $event"
-                />
-            </div>
-            <div class="col-12">
-              <app-admin-input
-                label="Amount / Percentage Off"
-                type="select"
-                [options]="discountValueTypes"
-                [value]="discount.DiscountValueType"
-                placeholder="Select role"
-                (inputChanged)="discount.DiscountValueType = $event"
-                />
-            </div>
-            @if (discount.DiscountType) {
-              <div class="col-12">
-                <app-admin-input
-            [label]="
-              'Discount Value (' + discount.DiscountType + ')'
-            "
-                  type="number"
-                  [value]="discount.DiscountValue"
-                  placeholder="Discount Value"
-                  (inputChanged)="discount.DiscountValue = $event"
-                  />
-              </div>
-            }
-            <!-- startDate and endDate -->
-            <hr />
-            <h6 class="mt-3 mb-2">Discount Schedule.</h6>
-            <div class="col-6">
-              <app-admin-input
-                label="Start Date"
-                type="date"
-                [value]="discount.StartDate"
-                (inputChanged)="discount.StartDate = $event"
-                />
-            </div>
-            <div class="col-6">
-              <app-admin-input
-                label="Start Time"
-                type="time"
-                [value]="discount.StartTime"
-                (inputChanged)="discount.StartTime = $event"
-                />
-            </div>
-            <div class="col-6">
-              <app-admin-input
-                label="End Date"
-                type="date"
-                [value]="discount.EndDate"
-                (inputChanged)="discount.EndDate = $event"
-                />
-            </div>
-            <div class="col-6">
-              <app-admin-input
-                label="End Time"
-                type="time"
-                [value]="discount.EndTime"
-                (inputChanged)="discount.EndTime = $event"
-                />
-            </div>
-            <div class="card-footer">
-              <button
-                type="submit"
-                class="w-100 btn btn-dark mb-2 mt-2"
-                (click)="save()"
-                >
-                Save Discount
-              </button>
-              <!-- Delete Discount -->
-              <button type="submit" class="w-100 btn btn-danger" (click)="delete()">
-                Delete Discount
-              </button>
-            </div>
+          }
+
+          <!-- Schedule -->
+          <div class="md:col-span-12"><hr class="my-2 border-border" /></div>
+          <h6 class="mb-2 mt-1 text-sm font-semibold text-ink md:col-span-12">Discount Schedule.</h6>
+          <div class="md:col-span-6">
+            <app-admin-input label="Start Date" type="date" [value]="discount.StartDate" (inputChanged)="discount.StartDate = $event" />
+          </div>
+          <div class="md:col-span-6">
+            <app-admin-input label="Start Time" type="time" [value]="discount.StartTime" (inputChanged)="discount.StartTime = $event" />
+          </div>
+          <div class="md:col-span-6">
+            <app-admin-input label="End Date" type="date" [value]="discount.EndDate" (inputChanged)="discount.EndDate = $event" />
+          </div>
+          <div class="md:col-span-6">
+            <app-admin-input label="End Time" type="time" [value]="discount.EndTime" (inputChanged)="discount.EndTime = $event" />
           </div>
         </div>
       </div>
-    }
+      <div class="border-t border-border bg-background p-4">
+        <button type="submit" class="mb-2 mt-2 w-full rounded-md bg-ink px-3 py-2 text-sm font-medium text-on-brand hover:opacity-90" (click)="save()">
+          Save Discount
+        </button>
+        <button type="submit" class="w-full rounded-md bg-status-danger px-3 py-2 text-sm font-semibold text-white hover:opacity-90" (click)="delete()">
+          Delete Discount
+        </button>
+      </div>
+    </div>
   </div>
 }

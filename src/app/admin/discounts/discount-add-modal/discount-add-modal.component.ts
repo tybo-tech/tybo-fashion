@@ -18,7 +18,6 @@ import { Discount, DiscountService, initDiscount } from 'src/services/discounts.
 @Component({
     selector: 'app-discount-add-modal',
     templateUrl: './discount-add-modal.component.html',
-    styleUrls: ['./discount-add-modal.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
