@@ -10,7 +10,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-admin-select-size',
     templateUrl: './admin-select-size.component.html',
-    styleUrls: ['./admin-select-size.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

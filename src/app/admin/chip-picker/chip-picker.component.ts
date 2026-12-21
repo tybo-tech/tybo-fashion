@@ -11,7 +11,6 @@ import {
 @Component({
     selector: 'app-chip-picker',
     templateUrl: './chip-picker.component.html',
-    styleUrls: ['./chip-picker.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

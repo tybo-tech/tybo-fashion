@@ -1,14 +1,14 @@
-<div class="chip-wrapper mb-3">
-  <div class="d-flex justify-content-between align-items-center mb-2">
-    <label>{{ label }}</label>
-    <i class="bi bi-list" (click)="openPanel()" style="cursor: pointer"></i>
+<div class="mb-3">
+  <div class="mb-2 flex items-center justify-between">
+    <label class="text-xs text-subtle">{{ label }}</label>
+    <button type="button" class="border-0 bg-transparent text-subtle hover:text-ink" (click)="openPanel()" aria-label="Open picker"><i class="bi bi-list"></i></button>
   </div>
 
-  <div class="chip-input">
+  <div class="flex flex-wrap gap-2">
     @for (id of selected; track id) {
-      <span class="chip">
+      <span class="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs text-foreground">
         {{ getName(id) }}
-        <button (click)="remove(id)" style="margin-left: 12px; cursor: pointer">
+        <button type="button" class="border-0 bg-transparent text-subtle hover:text-status-danger" (click)="remove(id)" aria-label="Remove">
           <i class="bi bi-x"></i>
         </button>
       </span>
@@ -17,42 +17,24 @@
 </div>
 
 <!-- Panel -->
-
-<!-- Inside Panel -->
 @if (panelOpen) {
-  <div class="app-overlay">
-    <div class="my-modal cloud full-height">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
       <app-admin-modal-header [title]="label" (onClose)="closePanel()" />
       <div class="p-3">
-        <div class="d-flex">
-          <input
-            type="search"
-            class="form-control mb-3"
-            placeholder="Search..."
-            [(ngModel)]="search"
-            />
-        </div>
+        <input type="search" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" placeholder="Search..." [(ngModel)]="search" />
         <app-add-widget
           [title]="'Add New ' + label"
           placeholder="Enter new {{ label.toLowerCase() }}"
           saveText="Add"
           (add)="onNewItem($event)"
         ></app-add-widget>
-        <div class="wrapped">
+        <div class="flex flex-col gap-2">
           @for (opt of filteredOptions; track trackByOption($index, opt)) {
-            <div
-              class="d-flex gap-2 align-items-center form-control pointer mb-2 wrapped-item"
-              >
-              <input
-                type="checkbox"
-                [checked]="isChecked(opt.id)"
-                (change)="toggle(opt.id)"
-                id="{{ opt.id }}"
-                />
-              <label class="d-block w-100 pointer" for="{{ opt.id }}">{{
-                opt.name
-              }}</label>
-            </div>
+            <label class="flex cursor-pointer items-center gap-2 rounded-md border border-border px-3 py-2 text-sm hover:bg-background" [for]="opt.id">
+              <input type="checkbox" [checked]="isChecked(opt.id)" (change)="toggle(opt.id)" id="{{ opt.id }}" />
+              <span class="block w-full">{{ opt.name }}</span>
+            </label>
           }
         </div>
       </div>

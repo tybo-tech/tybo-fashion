@@ -1,101 +1,59 @@
 @if (jobItem) {
   <div
-    class="form-select"
-    style="height: 35px"
+    class="flex h-[35px] w-full cursor-pointer items-center justify-between rounded-md border border-border-strong bg-surface px-3 text-sm text-foreground"
     (click)="toggle_sizes()"
     >
     {{ size || "Select Size" }}
+    <i class="bi bi-chevron-down text-xs text-subtle"></i>
   </div>
 }
 
 @if (show_sizes && jobItem) {
-  <div class="app-overlay">
-    <div class="my-modal">
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
       <app-admin-modal-header title="Select Size" (onClose)="toggle_sizes()" />
-      @if (sizes && sizes.ItemValue && sizes.ItemValue) {
-        <div class="actions">
+      @if (sizes && sizes.ItemValue) {
+        <div class="p-3">
           @if (sizes.ItemValue.length) {
-            <div
-              class="d-flex gap-2 flex-wrap p-3 mb-3 align-items-center justify-content-center"
-              >
+            <div class="mb-3 flex flex-wrap items-center justify-center gap-2">
               @for (item of sizes.ItemValue; track item) {
                 <button
-                  class="btn btn-light shadow btn-light-picker"
-                  [ngClass]="{ active: size === item }"
+                  class="rounded-md border px-3 py-1.5 text-sm font-medium shadow-sm"
+                  [ngClass]="size === item ? 'border-accent bg-accent text-on-accent' : 'border-border bg-surface text-foreground hover:bg-background'"
                   (click)="size = item; selectSize.emit(item); toggle_sizes()"
                   >
                   {{ item }}
                 </button>
               }
               <!-- New size -->
-              <button
-                class="btn  shadow btn-success"
-                (click)="show_new_size = !show_new_size"
-                >
+              <button class="rounded-md bg-status-success px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:opacity-90" (click)="show_new_size = !show_new_size">
                 New Size
               </button>
             </div>
           }
+
           @if (show_new_size) {
-            <div class="app-overlay">
-              <div class="my-modal cloud full-height">
-                <app-admin-modal-header
-                  title="Adding new size..."
-                  [show_x]="false"
-                  (onClose)="show_new_size = false"
-                  />
-                <div class="actions">
-                  <!-- Input -->
-                  <input type="text" placeholder="e.g. XXL" [(ngModel)]="name" class="form-control mb-3 p-2">
-                  <button class="btn btn-primary w-100" (click)="addSize()" [disabled]="updating">
+            <div class="fixed inset-0 z-[1010] flex items-center justify-center bg-black/50">
+              <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+                <app-admin-modal-header title="Adding new size..." [show_x]="false" (onClose)="show_new_size = false" />
+                <div class="p-3">
+                  <input type="text" placeholder="e.g. XXL" [(ngModel)]="name" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent">
+                  <button class="w-full rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-50" (click)="addSize()" [disabled]="updating">
                     {{ updating ? 'Saving...' : 'Save' }}
                   </button>
                 </div>
               </div>
             </div>
           }
-          @if (sizes.ItemValue.length) {
-            <h6 class="text-center mb-3">Or</h6>
-          }
-          <!-- <button class="w-100 mb-2 btn btn-primary" (click)="show_measurements()">
-          Use Measurements
-        </button> -->
-        <button
-          class="w-100 mb-2 btn btn-primary"
-        (click)="
-          selectSize.emit('Measurements'); hide_measurements(); hide_sizes()
-        "
-          >
-          Use Measurements
-        </button>
-      </div>
-    }
-  </div>
-</div>
-}
 
-<!-- <div class="app-overlay" *ngIf="show_measurement && jobItem">
-<div class="my-modal cloud full-height">
-  <app-admin-modal-header
-    [show_x]="false"
-    title="Enter Measurements"
-      (onClose)="
-        show_measurement = !show_measurement; show_sizes = !show_measurement
-      "
-    />
-  <div class="actions">
-    <app-admin-measurements
-      [systemMeasurements]="systemMeasurements"
-      [measurements]="measurements"
-      (onCaptured)="measurements_captured($event)"
-      />
-    <h6 class="text-center mb-3" *ngIf="sizes.length">Or</h6>
-    <button
-      class="w-100 mb-2 btn btn-light"
-      (click)="selectSize.emit('Later'); hide_measurements(); hide_sizes()"
-      >
-      Capture measurements later
-    </button>
+          @if (sizes.ItemValue.length) {
+            <h6 class="mb-3 text-center text-xs uppercase tracking-wide text-subtle">Or</h6>
+          }
+          <button class="mb-2 w-full rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="selectSize.emit('Measurements'); hide_measurements(); hide_sizes()">
+            Use Measurements
+          </button>
+        </div>
+      }
+    </div>
   </div>
-</div>
-</div> -->
+}

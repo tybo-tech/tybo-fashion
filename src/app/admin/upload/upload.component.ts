@@ -6,7 +6,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-upload',
     templateUrl: './upload.component.html',
-    styleUrls: ['./upload.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

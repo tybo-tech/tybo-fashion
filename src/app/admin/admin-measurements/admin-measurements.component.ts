@@ -5,7 +5,6 @@ import { IMeasurement } from 'src/models/measurement.model';
 @Component({
     selector: 'app-admin-measurements',
     templateUrl: './admin-measurements.component.html',
-    styleUrls: ['./admin-measurements.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
