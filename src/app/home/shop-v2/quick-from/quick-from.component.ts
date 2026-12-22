@@ -8,7 +8,6 @@ import { AddModalService } from 'src/services/add.modal.service';
     imports: [CommonModule, FormsModule],
     selector: 'app-quick-from',
     templateUrl: './quick-from.component.html',
-    styleUrls: ['./quick-from.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     providers: [AddModalService]
 })

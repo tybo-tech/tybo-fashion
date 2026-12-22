@@ -1,62 +1,43 @@
-<div class="category-card-wrapper">
-  <a class="category-card" [routerLink]="isAdmin ? [] : homeUrl" [class.admin-mode]="isAdmin">
-    <div class="image-wrapper">
+<div>
+  <a class="group block overflow-hidden rounded-xl border border-border bg-surface no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-panel" [routerLink]="isAdmin ? [] : homeUrl">
+    <div class="relative aspect-[4/3] overflow-hidden bg-background">
       @if (category.ImageUrl) {
-        <img
-          [src]="category.ImageUrl || 'assets/images/placeholder.png'"
-          [alt]="category.Name"
-          />
+        <img [src]="category.ImageUrl || 'assets/images/placeholder.png'" [alt]="category.Name" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
       }
       @if (!category.ImageUrl) {
-        <div class="image-placeholder">
-          <p>
-            <i class="bi bi-image"></i>
-          </p>
-        </div>
+        <div class="flex h-full w-full items-center justify-center text-2xl text-subtle"><i class="bi bi-image"></i></div>
       }
     </div>
-    <div class="text-wrapper">
-      <h6>
+    <div class="p-3">
+      <h6 class="m-0 flex items-center justify-between gap-2 text-sm font-semibold text-ink">
         {{ category.Name }}
         @if (category.Discount) {
-          <span>
-            <span class="discount link-danger">
-              @if (category.Discount.DiscountValueType === 'Percentage') {
-                {{ category.Discount.DiscountValue }}% off
-              }
-            </span>
+          <span class="rounded-full bg-status-danger/10 px-2 py-0.5 text-[11px] font-medium text-status-danger">
+            @if (category.Discount.DiscountValueType === 'Percentage') {
+              {{ category.Discount.DiscountValue }}% off
+            }
           </span>
         }
       </h6>
       @if (category.CountProducts) {
-        <p>{{ category.CountProducts }} Products</p>
+        <p class="m-0 mt-1 text-xs text-subtle">{{ category.CountProducts }} Products</p>
       }
 
-      <!-- Admin Actions -->
+      <!-- Admin actions -->
       @if (isAdmin) {
-        <div class="admin-actions mt-3">
-          <div class="btn-group w-100" role="group">
-            <a
-              class="btn btn-outline-primary btn-sm"
-              [routerLink]="adminUrl"
-              (click)="$event.stopPropagation()"
-              >
-              <i class="bi bi-pencil"></i> Edit
-            </a>
-            <button
-              class="btn btn-outline-danger btn-sm"
-              (click)="deleteCategory($event)"
-              [disabled]="isDeleting"
-              >
-              @if (isDeleting) {
-                <span class="spinner-border spinner-border-sm me-1"></span>
-              }
-              @if (!isDeleting) {
-                <i class="bi bi-trash"></i>
-              }
-              Delete
-            </button>
-          </div>
+        <div class="mt-3 flex gap-2" (click)="$event.stopPropagation()">
+          <a class="inline-flex flex-1 items-center justify-center gap-1 rounded-md border border-brand/40 px-2 py-1.5 text-xs font-medium text-brand hover:bg-brand/5" [routerLink]="adminUrl">
+            <i class="bi bi-pencil"></i> Edit
+          </a>
+          <button type="button" class="inline-flex flex-1 items-center justify-center gap-1 rounded-md border border-status-danger/50 px-2 py-1.5 text-xs font-medium text-status-danger hover:bg-status-danger/5 disabled:opacity-50" (click)="deleteCategory($event)" [disabled]="isDeleting">
+            @if (isDeleting) {
+              <span class="h-3 w-3 animate-spin rounded-full border-2 border-status-danger/30 border-t-status-danger"></span>
+            }
+            @if (!isDeleting) {
+              <i class="bi bi-trash"></i>
+            }
+            Delete
+          </button>
         </div>
       }
     </div>

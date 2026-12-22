@@ -11,7 +11,6 @@ import { UxService } from 'src/services/ux.service';
 @Component({
     selector: 'app-checkout-customer',
     templateUrl: './checkout-customer.component.html',
-    styleUrls: ['./checkout-customer.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

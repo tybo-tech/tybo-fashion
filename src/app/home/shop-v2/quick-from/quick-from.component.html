@@ -1,84 +1,46 @@
-<div class="app-overlay"></div>
-
 @if (form) {
-  <div class="app-overlay">
-    <div class="my-modal cloud full-height">
-      <div class="modal-header d-flex justify-between align-items-center">
-        <h4 class="m-0">{{ form.title }}</h4>
+  <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+      <div class="flex items-center justify-between border-b border-border px-4 py-3">
+        <h4 class="m-0 text-base font-semibold text-ink">{{ form.title }}</h4>
         @if (show_x) {
-          <button
-            type="button"
-            class="btn-close"
-            (click)="onClose.emit()"
-          ></button>
+          <button type="button" class="border-0 bg-transparent text-subtle hover:text-ink" (click)="onClose.emit()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
         }
       </div>
-      <div class="modal-body">
+      <div class="p-4">
         @for (item of form.items; track item; let i = $index) {
-          <div class="form-group">
-            <label class="form-label mb-1">{{ item.label }}</label>
+          <div class="mb-3">
+            <label class="mb-1 block text-xs text-subtle">{{ item.label }}</label>
             @if (item.type === 'text' || item.type === 'email' || item.type === 'number') {
-              <input
-                class="form-control"
-                [type]="item.type"
-                [placeholder]="item.placeholder"
-                [(ngModel)]="item.value"
-                />
+              <input class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" [type]="item.type" [placeholder]="item.placeholder" [(ngModel)]="item.value" />
             }
             @if (item.type === 'password') {
-              <div class="input-group">
-                <input
-                  class="form-control"
-                  [type]="is_password_visible ? 'text' : 'password'"
-                  [placeholder]="item.placeholder"
-                  [(ngModel)]="item.value"
-                  />
-                <span
-                  class="input-group-text"
-                  role="button"
-                  (click)="is_password_visible = !is_password_visible"
-                  >
-                  <i
-                    [ngClass]="is_password_visible ? 'bi bi-eye-slash' : 'bi bi-eye'"
-                  ></i>
-                </span>
+              <div class="flex overflow-hidden rounded-md border border-border-strong bg-surface">
+                <input class="w-full border-0 bg-transparent px-3 py-2 text-sm text-foreground outline-none" [type]="is_password_visible ? 'text' : 'password'" [placeholder]="item.placeholder" [(ngModel)]="item.value" />
+                <button type="button" class="flex items-center border-0 bg-background px-3 text-subtle hover:text-ink" (click)="is_password_visible = !is_password_visible" [attr.aria-label]="is_password_visible ? 'Hide password' : 'Show password'">
+                  <i [ngClass]="is_password_visible ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+                </button>
               </div>
             }
             @if (item.type === 'textarea') {
-              <textarea
-                class="form-control"
-                [placeholder]="item.placeholder"
-                [(ngModel)]="item.value"
-              ></textarea>
+              <textarea class="min-h-[100px] w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" [placeholder]="item.placeholder" [(ngModel)]="item.value"></textarea>
             }
             @if (item.type === 'select') {
-              <select
-                class="form-select"
-                [(ngModel)]="item.value"
-                >
-                <option [value]="null" disabled selected>
-                  {{ item.placeholder }}
-                </option>
+              <select class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" [(ngModel)]="item.value">
+                <option [value]="null" disabled selected>{{ item.placeholder }}</option>
                 @for (opt of item.options; track opt) {
-                  <option [value]="opt.value">
-                    {{ opt.label }}
-                  </option>
+                  <option [value]="opt.value">{{ opt.label }}</option>
                 }
               </select>
             }
             @if (item.type === 'date' || item.type === 'time') {
-              <input
-                class="form-control"
-                [type]="item.type"
-                [placeholder]="item.placeholder"
-                [(ngModel)]="item.value"
-                />
+              <input class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" [type]="item.type" [placeholder]="item.placeholder" [(ngModel)]="item.value" />
             }
           </div>
         }
       </div>
-      <div class="modal-footer">
-        <button class="btn btn-primary w-100" (click)="submit()">
+      <div class="border-t border-border p-4">
+        <button type="button" class="w-full rounded-md bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="submit()">
           {{ form.submitText }}
         </button>
       </div>
