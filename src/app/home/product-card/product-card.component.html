@@ -6,7 +6,7 @@
       [ngClass]="
         liked
           ? 'bi bi-heart-fill like text-danger selected'
-          : 'bi bi-heart like text-dark'
+          : 'bi bi-heart like text-ink'
       "
         (click)="onLike($event)"
       ></i>
@@ -17,7 +17,7 @@
       [ngClass]="
         product.IsFeatured === 'Yes'
           ? 'bi bi-pin-angle-fill like text-danger selected'
-          : 'bi bi-pin-angle like text-dark'
+          : 'bi bi-pin-angle like text-ink'
       "
         (click)="onPin($event)"
       ></i>
@@ -31,16 +31,16 @@
       />
     <h6 [innerHTML]="product.Name"></h6>
     <h5>
-      <small [ngClass]="product.OldPrice ? 'text-danger' : 'text-muted'">
+      <small [ngClass]="product.OldPrice ? 'text-danger' : 'text-subtle'">
         {{ product.RegularPrice | currency : "R" }}
         @if (product.RegularPrice && !isAdminUser) {
-          <small class="text-muted d-block deposit-amount">
+          <small class="text-subtle block deposit-amount">
             Deposit: {{ deposit | currency : "R" }}
           </small>
         }
       </small>
       @if (product.OldPrice) {
-        <small class="text-muted">
+        <small class="text-subtle">
           <del>{{ product.OldPrice | currency : "R" }}</del>
         </small>
       }

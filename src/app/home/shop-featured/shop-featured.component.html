@@ -2,7 +2,7 @@
   <h4 class="section-title">Featured items</h4>
   @if (company && company.PinnedProducts) {
     <div
-      class="testimonials d-flex"
+      class="testimonials flex"
       >
       @for (product of company.PinnedProducts; track product) {
         <app-product-card
@@ -16,14 +16,14 @@
   <div class="p-2">
     <a
       [routerLink]="['/', $safeNavigationMigration(company?.Slug), 'collections']"
-      class="btn btn-dark w-100 mb-2 d-block"
+      class="btn btn-dark w-full mb-2 block"
       >
       Shop available designs
     </a>
     @if (company?.whatsappLink) {
       <a
         [href]="$safeNavigationMigration(company?.whatsappLink)"
-        class="btn btn-dark w-100 mb-2"
+        class="btn btn-dark w-full mb-2"
         >
         Book a consultation for your own design
       </a>

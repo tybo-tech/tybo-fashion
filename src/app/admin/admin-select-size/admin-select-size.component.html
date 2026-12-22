@@ -10,7 +10,7 @@
 
 @if (show_sizes && jobItem) {
   <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
-    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-surface shadow-panel">
       <app-admin-modal-header title="Select Size" (onClose)="toggle_sizes()" />
       @if (sizes && sizes.ItemValue) {
         <div class="p-3">
@@ -18,7 +18,7 @@
             <div class="mb-3 flex flex-wrap items-center justify-center gap-2">
               @for (item of sizes.ItemValue; track item) {
                 <button
-                  class="rounded-md border px-3 py-1.5 text-sm font-medium shadow-sm"
+                  class="rounded-md border px-3 py-1.5 text-sm font-medium shadow-card"
                   [ngClass]="size === item ? 'border-accent bg-accent text-on-accent' : 'border-border bg-surface text-foreground hover:bg-background'"
                   (click)="size = item; selectSize.emit(item); toggle_sizes()"
                   >
@@ -26,7 +26,7 @@
                 </button>
               }
               <!-- New size -->
-              <button class="rounded-md bg-status-success px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:opacity-90" (click)="show_new_size = !show_new_size">
+              <button class="rounded-md bg-status-success px-3 py-1.5 text-sm font-medium text-white shadow-card hover:opacity-90" (click)="show_new_size = !show_new_size">
                 New Size
               </button>
             </div>
@@ -34,7 +34,7 @@
 
           @if (show_new_size) {
             <div class="fixed inset-0 z-[1010] flex items-center justify-center bg-black/50">
-              <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+              <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-surface shadow-panel">
                 <app-admin-modal-header title="Adding new size..." [show_x]="false" (onClose)="show_new_size = false" />
                 <div class="p-3">
                   <input type="text" placeholder="e.g. XXL" [(ngModel)]="name" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent">

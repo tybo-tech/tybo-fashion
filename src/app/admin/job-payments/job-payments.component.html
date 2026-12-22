@@ -1,6 +1,6 @@
 @if (job) {
   <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
-    <div class="w-[90%] max-w-[500px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+    <div class="w-[90%] max-w-[500px] overflow-y-auto rounded-2xl bg-surface shadow-panel">
       <app-admin-modal-header title="Payment history" (onClose)="onClose.emit()"></app-admin-modal-header>
       <div class="p-3">
         @if (job.Metadata.payments?.length) {
@@ -36,7 +36,7 @@
 
 @if (show_add) {
   <div class="fixed inset-0 z-[1010] flex items-center justify-center bg-black/50">
-    <div class="w-[90%] max-w-[420px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+    <div class="w-[90%] max-w-[420px] overflow-y-auto rounded-2xl bg-surface shadow-panel">
       <app-admin-modal-header title="Capture payment" (onClose)="show_add = false"></app-admin-modal-header>
       <div class="p-3">
         <label class="mb-1 block text-xs text-subtle" for="pay-amount">Amount (ZAR)</label>

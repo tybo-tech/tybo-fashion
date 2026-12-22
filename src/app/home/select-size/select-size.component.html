@@ -18,7 +18,7 @@
       <div class="actions">
         @if (count_sizes) {
           <div
-            class="d-flex gap-2 flex-wrap p-3 mb-3 align-items-center justify-content-center"
+            class="flex gap-2 flex-wrap p-3 mb-3 items-center justify-center"
             >
             <!-- <button
             class="btn btn-light shadow btn-light-picker"
@@ -36,7 +36,7 @@
         <h6 class="text-center mb-3">Or</h6>
       }
       <button
-        class="w-100 mb-2 btn btn-primary"
+        class="w-full mb-2 btn btn-primary"
         (click)="
           show_measurement = !show_measurement; show_options = !show_measurement
         "
@@ -62,7 +62,7 @@
           <h6 class="text-center mb-3">Or</h6>
         }
         <button
-          class="w-100 mb-2 btn btn-primary"
+          class="w-full mb-2 btn btn-primary"
           (click)="show_measurement_later = true; show_measurement = false"
           >
           Submit your measurements later
@@ -89,7 +89,7 @@
           </div>
         }
         <button
-          class="w-100 mb-2 btn btn-primary"
+          class="w-full mb-2 btn btn-primary"
           (click)="confirm_later()"
           >
           Submit my measurements later

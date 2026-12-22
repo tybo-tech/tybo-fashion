@@ -11,7 +11,7 @@
             }
           </select>
           @if (unit_error) {
-            <small class="text-danger w-100 text-left">
+            <small class="text-danger w-full text-left">
               {{unit_error}}
             </small>
           }
@@ -31,7 +31,7 @@
               />
           </td>
           <td>
-            <div class="d-flex gap-1 align-items-center mb-3">
+            <div class="flex gap-1 items-center mb-3">
               <input
                 [ngModelOptions]="{ standalone: true }"
                 type="number"
@@ -60,7 +60,7 @@
         <td colspan="2" align="right" class="td">
           <button class="btn btn-primary" (click)="onDone()">Done</button>
           @if (values_error) {
-            <small class="text-danger d-block w-100 text-left">
+            <small class="text-danger block w-full text-left">
               {{values_error}}
             </small>
           }

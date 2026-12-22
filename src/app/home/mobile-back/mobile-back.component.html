@@ -2,13 +2,13 @@
   <a (click)="back()">
     <i class="bi bi-arrow-left"></i>
   </a>
-  <div class="d-flex gap-3 align-items-center">
+  <div class="flex gap-3 items-center">
     @if (text) {
       <p>
         {{ text }}
         @if (showShare) {
           <i
-            class="like share bi bi-share text-dark"
+            class="like share bi bi-share text-ink"
             (click)="onShare.emit()"
           ></i>
         }

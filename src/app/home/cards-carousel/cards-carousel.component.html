@@ -8,12 +8,12 @@
         >
         <img [src]="card.FeaturedImageUrl" alt="Card image" />
         <h3>{{ card.Name }}</h3>
-        <p class="d-flex gap-2">
-          <small [ngClass]="card.OldPrice ? 'text-danger' : 'text-muted'">
+        <p class="flex gap-2">
+          <small [ngClass]="card.OldPrice ? 'text-danger' : 'text-subtle'">
             {{ card.RegularPrice | currency : "R" }}
           </small>
           @if (card.OldPrice) {
-            <small class="text-muted">
+            <small class="text-subtle">
               <del>{{ card.OldPrice | currency : "R" }}</del>
             </small>
           }

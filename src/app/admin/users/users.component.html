@@ -196,7 +196,7 @@
   <!-- Add user modal -->
   @if (show_add && new_user) {
     <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
-      <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+      <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-surface shadow-panel">
         <app-admin-modal-header (onClose)="show_add = false" title="Add User" />
         <div class="p-2">
           <app-add-user

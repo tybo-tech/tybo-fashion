@@ -3,7 +3,7 @@
     <div class="col-12">
       <a
         [routerLink]="['/', company.Slug, 'collections']"
-        class="btn btn-dark w-100 mb-2"
+        class="btn btn-dark w-full mb-2"
         >
         Shop available designs
       </a>
@@ -11,7 +11,7 @@
     <div class="col-12">
       @if (company.whatsappLink) {
         <a [href]="company.whatsappLink"
-          class="btn btn-dark w-100 mb-2">
+          class="btn btn-dark w-full mb-2">
           Book a consultation for your own design
         </a>
       }

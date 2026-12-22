@@ -19,7 +19,7 @@
 <!-- Panel -->
 @if (panelOpen) {
   <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
-    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-surface shadow-panel">
       <app-admin-modal-header [title]="label" (onClose)="closePanel()" />
       <div class="p-3">
         <input type="search" class="mb-3 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent" placeholder="Search..." [(ngModel)]="search" />

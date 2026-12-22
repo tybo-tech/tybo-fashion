@@ -1,7 +1,7 @@
 @if (user) {
   <div class="user">
-    <h6 class="text-bold d-flex align-items-center justify-content-between">
-      <div class="d-flex gap-2">
+    <h6 class="text-bold flex items-center justify-between">
+      <div class="flex gap-2">
         <i class="bi bi-telephone-fill"></i>
         Contact info
       </div>
@@ -12,8 +12,8 @@
     <p>{{ user.PhoneNumber }}</p>
     @if (show_shipping) {
       <div class="mt-3 mb-2">
-        <h6 class="text-bold d-flex align-items-center justify-content-between">
-          <div class="d-flex gap-2">
+        <h6 class="text-bold flex items-center justify-between">
+          <div class="flex gap-2">
             <i class="bi bi-geo-alt-fill"></i>
             Shipping info
           </div>

@@ -1,23 +1,23 @@
 @if (product) {
-  <div class="d-flex gap-2 mt-1">
-    <p class="badge black text-bg-light">{{ product.IsJustInTime }}</p>
+  <div class="flex gap-2 mt-1">
+    <p class="badge black text-bg-background">{{ product.IsJustInTime }}</p>
     @if (product.IsFeatured === 'Yes') {
       <p
-        class="badge green text-bg-light"
+        class="badge green text-bg-background"
         >
         Featured
       </p>
     }
     @if (product.ShowOnline === '1') {
       <p
-        class="badge  text-bg-light"
+        class="badge  text-bg-background"
         >
         Shown
       </p>
     }
     @if (product.ShowOnline === '0') {
       <p
-        class="badge  text-bg-light grey"
+        class="badge  text-bg-background grey"
         >
         Hidden
       </p>

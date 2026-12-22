@@ -1,5 +1,5 @@
 <div
-  class="form-control d-flex flex-wrap gap-2"
+  class="form-control flex flex-wrap gap-2"
   (click)="show_modal = !show_modal"
   >
   @if (selectedSettings.length) {
@@ -33,7 +33,7 @@
                 <input
                   type="checkbox"
                   [id]="'setting-' + i"
-                  class="form-check-input me-2"
+                  class="form-check-input mr-2"
                   [(ngModel)]="setting.selected"
                   />
                 {{ setting.name }}
@@ -41,7 +41,7 @@
             }
           </div>
           <hr />
-          <div class="d-flex justify-content-end gap-2">
+          <div class="flex justify-end gap-2">
             <button class="btn btn-light" (click)="toogleAdd()">Add new</button>
             <button class="btn btn-primary" (click)="onDone()">Done</button>
           </div>
@@ -61,12 +61,12 @@
             <input
               type="text"
               id="newSetting"
-              class="form-control w-100"
+              class="form-control w-full"
               [(ngModel)]="newSetting"
               placeholder="Enter value here...."
               appAutofocus
               />
-            <button class="btn btn-primary w-100" (click)="doneAdding()">
+            <button class="btn btn-primary w-full" (click)="doneAdding()">
               Done
             </button>
           </div>

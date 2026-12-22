@@ -1,7 +1,7 @@
 @if (products) {
   <div class="grid-4 fade-in">
     @for (product of products; track product) {
-      <app-product-card class="w-100 d-block"
+      <app-product-card class="w-full block"
         [companySlug]="product.CompanyId"
         [product]="product"
       ></app-product-card>

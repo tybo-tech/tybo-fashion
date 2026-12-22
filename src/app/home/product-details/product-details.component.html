@@ -14,17 +14,17 @@
           </aside>
           <main class="col-12">
             <div class="ps-lg-3">
-              <h4 class="title text-dark mt-3">
+              <h4 class="title text-ink mt-3">
                 {{ product.Name }}
               </h4>
-              <div class="d-flex flex-row my-3">
-                <!-- <div class="text-warning mb-1 me-2">
+              <div class="flex flex-row my-3">
+                <!-- <div class="text-warning mb-1 mr-2">
                 <i class="bi bi-star-fill"></i>
                 <i class="bi bi-star-fill"></i>
                 <i class="bi bi-star-fill"></i>
                 <i class="bi bi-star-fill"></i>
                 <i class="bi bi-star-half"></i>
-                <span class="ms-1"> 4.5 </span>
+                <span class="ml-1"> 4.5 </span>
               </div> -->
               @if (!isCustom) {
                 <span class="h5">
@@ -39,7 +39,7 @@
               @if (!isCustom) {
                 <span
                   style="font-size: 11px; top: 3px; position: relative"
-                  class="text-success ms-2"
+                  class="text-success ml-2"
                   >
                   {{ product.StockType }}
                 </span>
@@ -47,7 +47,7 @@
               @if (isCustom) {
                 <span
                   style="font-size: 11px; top: 3px; position: relative"
-                  class="text-success ms-2"
+                  class="text-success ml-2"
                   >
                   CUSTOM DESIGN
                 </span>
@@ -81,7 +81,7 @@
           <hr />
           <div class="row mb-4">
             <!-- <div class="col-md-4 col-6" *ngIf="product.Sizes.length">
-            <label class="mb-2 d-block">Size</label>
+            <label class="mb-2 block">Size</label>
             <app-select-size
               [product]="product"
               [size]="size"
@@ -91,7 +91,7 @@
           </div> -->
           @if (!isCustom) {
             <div class="col-md-4 col-6 mb-3">
-              <label class="mb-2 d-block">Quantity</label>
+              <label class="mb-2 block">Quantity</label>
               <app-main-qty
                 [qty]="quantity"
                 (qtyChange)="quantity = $event"
@@ -103,9 +103,9 @@
         @if (!isCustom) {
           <button
             (click)="addToCart(product)"
-            class="btn btn-primary shadow-0 p-3 w-100 mb-2"
+            class="btn btn-primary shadow-0 p-3 w-full mb-2"
             >
-            <i class="me-1 bi bi-bag"></i> Add to cart
+            <i class="mr-1 bi bi-bag"></i> Add to cart
           </button>
         }
         @if (isCustom) {
@@ -114,25 +114,25 @@
         @if (isCustom && whatsappLink) {
           <a
             [href]="whatsappLink"
-            class="btn btn-primary shadow-0 p-3 w-100 mb-2"
+            class="btn btn-primary shadow-0 p-3 w-full mb-2"
             >
-            <i class="me-1 bi bi-whatsapp"></i> Contact Designer
+            <i class="mr-1 bi bi-whatsapp"></i> Contact Designer
           </a>
         }
         @if (!liked) {
           <a
             (click)="on_like()"
-            class="btn btn-light border border-secondary p-3 w-100 mb-2 icon-hover px-3"
+            class="btn btn-light border border-secondary p-3 w-full mb-2 icon-hover px-3"
             >
-            <i class="me-1 bi bi-heart"></i> Save
+            <i class="mr-1 bi bi-heart"></i> Save
           </a>
         }
         @if (liked) {
           <a
             (click)="on_like()"
-            class="btn btn-light border border-secondary p-3 w-100 mb-2 icon-hover px-3"
+            class="btn btn-light border border-secondary p-3 w-full mb-2 icon-hover px-3"
             >
-            <i class="me-1 bi bi-heart-fill text-danger"></i> Saved
+            <i class="mr-1 bi bi-heart-fill text-danger"></i> Saved
           </a>
         }
       </div>
@@ -160,7 +160,7 @@
     aria-atomic="true"
     >
     <div class="toast-header">
-      <strong class="me-auto">
+      <strong class="mr-auto">
         <i class="bi bi-info-fill"></i> Please fix the following
       </strong>
       <button

@@ -1,7 +1,7 @@
 @if (user) {
   <div class="app-overlay">
     <div class="my-modal">
-      <div class="d-flex align-items-center justify-content-between header w-100">
+      <div class="flex items-center justify-between header w-full">
         <h4>Shipping info</h4>
         <i class="bi bi-x-lg" (click)="close()"></i>
       </div>
@@ -52,7 +52,7 @@
                 />
             </div>
           </div>
-          <button class="w-100 mb-2 btn btn-dark" (click)="save()">
+          <button class="w-full mb-2 btn btn-dark" (click)="save()">
             Save & Continue
           </button>
         </div>

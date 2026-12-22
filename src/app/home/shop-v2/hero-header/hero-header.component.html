@@ -5,7 +5,7 @@
     <p class="mx-auto mb-8 max-w-[800px] text-[1.1rem]" [innerHTML]="data.description"></p>
     @if (data.slug) {
       <div class="mt-8 flex flex-wrap justify-center gap-4">
-        <a class="slide-from-left delay-0-2 inline-flex items-center gap-2 rounded-md bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-background" [routerLink]="'/home/collections/' + data.slug">
+        <a class="slide-from-left delay-0-2 inline-flex items-center gap-2 rounded-md bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-background" [routerLink]="'/home/collections/' + data.slug">
           Explore Collections <i class="bi bi-arrow-up-right-circle-fill"></i>
         </a>
         <a class="slide-from-left delay-0-3 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover" (click)="showBookConsultation.emit(true)">

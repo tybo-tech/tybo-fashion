@@ -1,9 +1,9 @@
-<div class="chat-stage d-flex align-items-center justify-content-center">
+<div class="chat-stage flex items-center justify-center">
   <div class="phone-shell">
-    <div class="phone-screen d-flex flex-column">
+    <div class="phone-screen flex flex-col">
 
       <!-- Top bar -->
-      <div class="top-bar d-flex align-items-center justify-content-between">
+      <div class="top-bar flex items-center justify-between">
         <button type="button" class="icon-btn" aria-label="Search">
           <i class="bi bi-search"></i>
         </button>
@@ -13,10 +13,10 @@
       </div>
 
       <!-- Tabs -->
-      <div class="tab-switch mx-auto d-flex">
+      <div class="tab-switch mx-auto flex">
         <button
           type="button"
-          class="tab-pill flex-fill"
+          class="tab-pill flex-1"
           [class.is-active]="activeTab === 'chats'"
           (click)="setTab('chats')"
           >
@@ -24,7 +24,7 @@
         </button>
         <button
           type="button"
-          class="tab-pill flex-fill"
+          class="tab-pill flex-1"
           [class.is-active]="activeTab === 'friends'"
           (click)="setTab('friends')"
           >
@@ -33,7 +33,7 @@
       </div>
 
       <!-- Chat list -->
-      <ul class="chat-list list-unstyled flex-grow-1">
+      <ul class="chat-list list-unstyled grow">
         @for (chat of chats; track chat) {
           <li>
             <app-chat-card
@@ -48,7 +48,7 @@
       </ul>
 
       <!-- Bottom nav -->
-      <nav class="bottom-nav d-flex align-items-center justify-content-between">
+      <nav class="bottom-nav flex items-center justify-between">
         <button type="button" class="icon-btn" [class.is-active]="activeNav === 'discover'" (click)="setNav('discover')" aria-label="Discover">
           <i class="bi bi-lightbulb"></i>
         </button>
@@ -58,7 +58,7 @@
         <button type="button" class="icon-btn" [class.is-active]="activeNav === 'add'" (click)="setNav('add')" aria-label="New">
           <i class="bi bi-plus-circle"></i>
         </button>
-        <button type="button" class="nav-fab d-flex align-items-center justify-content-center" [class.is-active]="activeNav === 'chats'" (click)="setNav('chats')" aria-label="Chats">
+        <button type="button" class="nav-fab flex items-center justify-center" [class.is-active]="activeNav === 'chats'" (click)="setNav('chats')" aria-label="Chats">
           <i class="bi bi-chat-dots"></i>
         </button>
         <button type="button" class="icon-btn" [class.is-active]="activeNav === 'apps'" (click)="setNav('apps')" aria-label="Apps">

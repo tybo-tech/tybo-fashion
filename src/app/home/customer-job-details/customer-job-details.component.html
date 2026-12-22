@@ -5,12 +5,12 @@
         <p>Please login or register to continue</p>
         <div class="row">
           <div class="col-6">
-            <button class="w-100 btn btn-primary" (click)="open(UX_MODALS.login)">
+            <button class="w-full btn btn-primary" (click)="open(UX_MODALS.login)">
               Login
             </button>
           </div>
           <div class="col-6">
-            <button class="w-100 btn btn-dark" (click)="open(UX_MODALS.register)">
+            <button class="w-full btn btn-dark" (click)="open(UX_MODALS.register)">
               Register
             </button>
           </div>
@@ -22,7 +22,7 @@
         <app-view-user-contact [user]="user" [show_shipping]="true" />
       }
       <br />
-      <button class="w-100 btn btn-primary" (click)="open(UX_MODALS.payments)">
+      <button class="w-full btn btn-primary" (click)="open(UX_MODALS.payments)">
         Continue to payments
       </button>
     }

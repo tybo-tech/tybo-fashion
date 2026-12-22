@@ -21,7 +21,7 @@
 
 @if (show_modal && workGallery) {
   <div class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
-    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-white shadow-panel">
+    <div class="h-[90vh] w-[90%] max-w-[600px] overflow-y-auto rounded-2xl bg-surface shadow-panel">
       <app-admin-modal-header [title]="'Edit work gallery'" (onClose)="show_modal = false" />
       <div class="p-2">
         <div class="mb-3">

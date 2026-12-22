@@ -8,10 +8,10 @@
         <!-- Images -->
         <div class="fade-in">
           <div class="relative overflow-hidden rounded-lg border border-border bg-background">
-            <button type="button" class="absolute left-2 top-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm hover:bg-white" (click)="onLike()" [attr.aria-label]="liked ? 'Remove from favourites' : 'Add to favourites'">
+            <button type="button" class="absolute left-2 top-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-ink shadow-card hover:bg-surface" (click)="onLike()" [attr.aria-label]="liked ? 'Remove from favourites' : 'Add to favourites'">
               <i [ngClass]="liked ? 'bi bi-heart-fill text-status-danger' : 'bi bi-heart'"></i>
             </button>
-            <button type="button" class="absolute left-12 top-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm hover:bg-white" (click)="onShare()" aria-label="Share">
+            <button type="button" class="absolute left-12 top-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-ink shadow-card hover:bg-surface" (click)="onShare()" aria-label="Share">
               <i class="bi bi-share"></i>
             </button>
             @for (item of product.Images; track item; let i = $index) {
@@ -20,10 +20,10 @@
               }
             }
             <div class="absolute inset-x-2 top-1/2 flex -translate-y-1/2 justify-between">
-              <button type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm hover:bg-white" (click)="prevImage()" title="Previous Image" aria-label="Previous image">
+              <button type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-ink shadow-card hover:bg-surface" (click)="prevImage()" title="Previous Image" aria-label="Previous image">
                 <i class="bi bi-chevron-left"></i>
               </button>
-              <button type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm hover:bg-white" (click)="nextImage()" title="Next Image" aria-label="Next image">
+              <button type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-ink shadow-card hover:bg-surface" (click)="nextImage()" title="Next Image" aria-label="Next image">
                 <i class="bi bi-chevron-right"></i>
               </button>
             </div>

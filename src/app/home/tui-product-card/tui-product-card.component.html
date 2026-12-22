@@ -2,7 +2,7 @@
   <a [href]="url" class="group block overflow-hidden rounded-lg border border-border bg-surface no-underline transition hover:shadow-panel">
     <div class="relative aspect-[4/5] overflow-hidden bg-background">
       <img [src]="image" [alt]="name" loading="lazy" (error)="onImageError($event)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-      <button type="button" class="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm hover:bg-white" [ngClass]="{ 'text-status-danger': liked }" [attr.aria-label]="liked ? 'Remove from favourites' : 'Add to favourites'" (click)="onLike($event)">
+      <button type="button" class="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-surface/90 text-ink shadow-card hover:bg-surface" [ngClass]="{ 'text-status-danger': liked }" [attr.aria-label]="liked ? 'Remove from favourites' : 'Add to favourites'" (click)="onLike($event)">
         <i [ngClass]="liked ? 'bi bi-heart-fill' : 'bi bi-heart'"></i>
       </button>
       @if (stockLabel) {

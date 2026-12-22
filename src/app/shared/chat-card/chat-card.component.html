@@ -1,10 +1,10 @@
-<div class="avatar-wrap position-relative">
+<div class="avatar-wrap relative">
   <img class="avatar" [src]="avatar" [alt]="name" />
   @if (online) {
     <span class="presence-dot"></span>
   }
 </div>
-<div class="chat-meta flex-grow-1 ms-3">
+<div class="chat-meta grow ml-3">
   <p class="chat-name mb-0">{{ name }}</p>
   <p class="chat-preview mb-0">{{ message }}</p>
 </div>

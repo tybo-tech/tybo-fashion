@@ -11,7 +11,7 @@
           class="carousel-item"
           [ngClass]="{ active: i === 0 }"
           >
-          <img [src]="item.Image" class="d-block w-100" alt="Slide image" />
+          <img [src]="item.Image" class="block w-full" alt="Slide image" />
         </a>
       }
     </div>
@@ -22,7 +22,7 @@
         data-bs-slide="prev"
         >
         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
+        <span class="sr-only">Previous</span>
       </button>
     }
     @if (company.Metadata.Slides.length > 1) {
@@ -32,7 +32,7 @@
         data-bs-slide="next"
         >
         <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
+        <span class="sr-only">Next</span>
       </button>
     }
   </div>
