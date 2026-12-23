@@ -1,20 +1,25 @@
 @if (product) {
-  <a [href]="url" class="group block overflow-hidden rounded-lg border border-border bg-surface no-underline transition hover:shadow-panel">
-    <div class="relative aspect-[4/5] overflow-hidden bg-background">
+  <article class="group flex flex-col overflow-hidden rounded-lg border border-border bg-surface transition hover:shadow-panel">
+    <a [href]="url" class="relative block aspect-[4/5] overflow-hidden bg-background">
       <img [src]="image" [alt]="name" loading="lazy" (error)="onImageError($event)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-      <button type="button" class="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-surface/90 text-ink shadow-card hover:bg-surface" [ngClass]="{ 'text-status-danger': liked }" [attr.aria-label]="liked ? 'Remove from favourites' : 'Add to favourites'" (click)="onLike($event)">
+      <button type="button" class="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm hover:bg-white" [ngClass]="{ 'text-status-danger': liked }" [attr.aria-label]="liked ? 'Remove from favourites' : 'Add to favourites'" (click)="onLike($event)">
         <i [ngClass]="liked ? 'bi bi-heart-fill' : 'bi bi-heart'"></i>
       </button>
       @if (stockLabel) {
         <span class="absolute left-2 top-2 rounded-full bg-ink/80 px-2 py-0.5 text-[10px] font-medium text-white">{{ stockLabel }}</span>
       }
-    </div>
-    <div class="p-3">
-      <h3 class="m-0 truncate text-sm font-semibold text-ink">{{ name }}</h3>
-      @if (designerName) {
-        <p class="m-0 mt-0.5 truncate text-xs text-subtle">{{ designerName }}</p>
+    </a>
+    <div class="flex flex-1 flex-col gap-1 p-3">
+      @if (designerName && storeUrl) {
+        <a [href]="storeUrl" class="inline-flex w-fit items-center gap-1.5 rounded-full bg-background px-2 py-0.5 text-[11px] font-medium text-subtle no-underline hover:text-ink">
+          <i class="bi bi-shop text-[10px]"></i>
+          {{ designerName }}
+        </a>
       }
-      <p class="m-0 mt-1 flex items-baseline gap-2">
+      <h3 class="m-0 truncate text-sm font-semibold">
+        <a [href]="url" class="text-ink no-underline hover:text-accent-hover">{{ name }}</a>
+      </h3>
+      <p class="m-0 mt-0.5 flex items-baseline gap-2">
         <span class="text-sm font-semibold" [ngClass]="oldPrice ? 'text-status-danger' : 'text-ink'">{{ price | currency : "R" : "symbol" : "1.0-0" }}</span>
         @if (oldPrice) {
           <del class="text-xs text-subtle">{{ oldPrice | currency : "R" : "symbol" : "1.0-0" }}</del>
@@ -24,5 +29,5 @@
         <p class="m-0 text-[11px] text-subtle">Deposit {{ deposit | currency : "R" : "symbol" : "1.0-0" }}</p>
       }
     </div>
-  </a>
+  </article>
 }

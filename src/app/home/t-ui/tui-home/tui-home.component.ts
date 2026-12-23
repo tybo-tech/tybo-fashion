@@ -28,6 +28,7 @@ export class TuiHomeComponent implements OnInit {
 
   featuredDesigner?: Company;
   galleryItems: OtherInfo<IWorkGallery>[] = [];
+  designers: Company[] = [];
 
   constructor(
     private productService: ProductService,
@@ -37,6 +38,15 @@ export class TuiHomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadFeed();
+    this.loadDesigners();
+  }
+
+  /** Store discovery rail: every card is one tap from the store profile. */
+  private loadDesigners(): void {
+    this.shopService.active().subscribe({
+      next: (companies) => (this.designers = (companies || []).slice(0, 8)),
+      error: () => (this.designers = []),
+    });
   }
 
   private loadFeed(): void {

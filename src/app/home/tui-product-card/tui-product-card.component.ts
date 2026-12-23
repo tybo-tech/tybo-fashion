@@ -72,4 +72,12 @@ export class TuiProductCardComponent implements OnInit {
     const slug = this.product?.Slug || this.product?.ProductId;
     return `/product/${slug}`;
   }
+
+  /** Store profile URL - the second, independent link on every card. */
+  get storeUrl(): string {
+    const slug = ((this.product as HomeProduct)?.Designer?.Slug || '')
+      .toString()
+      .trim();
+    return slug ? '/' + slug : '';
+  }
 }

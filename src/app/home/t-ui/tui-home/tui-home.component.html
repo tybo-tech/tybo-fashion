@@ -1,7 +1,7 @@
 <app-tui-nav />
 <main>
   <!-- Editorial hero -->
-  <section class="relative isolate flex min-h-[70vh] items-center overflow-hidden">
+  <section class="relative isolate flex min-h-[52vh] items-center overflow-hidden">
     <div class="absolute inset-0 -z-10">
       <picture>
         <source srcset="assets/images/tui/hero-tybo-fashion.webp" type="image/webp" />
@@ -15,9 +15,9 @@
       <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10"></div>
     </div>
 
-    <div class="mx-auto w-full max-w-[1200px] px-4 py-24 md:py-32">
+    <div class="mx-auto w-full max-w-[1200px] px-4 py-16 md:py-24">
       <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent">South African Designers</p>
-      <h1 class="mb-4 max-w-3xl text-4xl font-extrabold leading-tight text-white md:text-6xl">Made in Africa.<br />Made for the moment.</h1>
+      <h1 class="mb-4 max-w-3xl text-hero font-extrabold leading-[1.05] tracking-tight text-white">Made in Africa.<br />Made for the moment.</h1>
       <p class="mb-8 max-w-xl text-base text-white/80">
         Discover ready-to-wear and made-to-order fashion from independent South
         African designers.
@@ -38,6 +38,36 @@
 
   <!-- Shop by occasion (cross-designer, from the occasion index) -->
   <app-tui-occasions />
+
+  <!-- Stores to discover: profile-first rail -->
+  @if (designers.length) {
+    <section class="py-10">
+      <div class="mx-auto max-w-[1200px] px-4">
+        <header class="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent">Stores to discover</p>
+            <h2 class="m-0 text-h2 font-bold text-ink">Independent designers</h2>
+          </div>
+          <a routerLink="/home/shops" class="inline-flex items-center gap-1 text-sm font-semibold text-ink no-underline hover:text-accent-hover">
+            All designers <i class="bi bi-arrow-right"></i>
+          </a>
+        </header>
+        <div class="flex gap-4 overflow-x-auto pb-2">
+          @for (designer of designers; track designer) {
+            <a [routerLink]="['/', designer.Slug]" class="group w-40 shrink-0 rounded-xl border border-border bg-surface p-3 text-center no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-panel">
+              @if (designer.Dp) {
+                <img [src]="designer.Dp" [alt]="designer.Name" loading="lazy" class="mx-auto mb-2 h-16 w-16 rounded-full border border-border object-cover" />
+              } @else {
+                <span class="mx-auto mb-2 flex h-16 w-16 items-center justify-center rounded-full border border-border bg-background text-lg font-semibold text-subtle">{{ designer.Name?.charAt(0) }}</span>
+              }
+              <span class="block truncate text-sm font-semibold text-ink">{{ designer.Name }}</span>
+              <span class="mt-1 block text-[11px] font-medium text-accent">Visit store</span>
+            </a>
+          }
+        </div>
+      </div>
+    </section>
+  }
 
   <!-- Featured designer -->
   <app-tui-featured-designer [company]="featuredDesigner" [products]="products" />
