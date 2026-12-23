@@ -8,16 +8,19 @@ import {
 } from '@angular/core';
 
 /**
- * Dependency-free replacement for Bootstrap's dropdown plugin.
+ * Dependency-free dropdown (no Bootstrap JS or CSS required).
  *
- * Keeps Bootstrap's CSS (`.dropdown-menu.show`) while Bootstrap's JS bundle
- * is being removed. Outside clicks and Escape close the menu.
+ * The menu and its items get Tailwind utilities from this directive, so
+ * templates only need the structural hooks:
  *
- * Usage:
- *   <div class="dropdown" appDropdown>
+ *   <div appDropdown>
  *     <button appDropdownToggle>Open</button>
- *     <ul class="dropdown-menu">...</ul>
+ *     <ul appDropdownMenu>
+ *       <li><a class="dropdown-item">Item</a></li>
+ *     </ul>
  *   </div>
+ *
+ * Outside clicks and Escape close the menu.
  */
 @Directive({
   selector: '[appDropdown]',
@@ -29,10 +32,32 @@ export class DropdownDirective implements AfterViewInit, OnDestroy {
   private toggle?: HTMLElement;
   private isOpen = false;
 
+  private static readonly MENU_CLASSES = [
+    'absolute', 'right-0', 'z-50', 'mt-1', 'min-w-40', 'rounded-md',
+    'border', 'border-border', 'bg-surface', 'p-1', 'shadow-panel', 'hidden',
+  ];
+  private static readonly ITEM_CLASSES = [
+    'block', 'w-full', 'rounded', 'px-3', 'py-2', 'text-left', 'text-sm',
+    'text-foreground', 'no-underline', 'hover:bg-background',
+  ];
+
   ngAfterViewInit(): void {
     const el = this.host.nativeElement;
-    this.menu = el.querySelector<HTMLElement>('.dropdown-menu') ?? undefined;
-    this.toggle = el.querySelector<HTMLElement>('[appDropdownToggle]') ?? undefined;
+    this.menu =
+      el.querySelector<HTMLElement>('[appDropdownMenu], .dropdown-menu') ?? undefined;
+    this.toggle =
+      el.querySelector<HTMLElement>('[appDropdownToggle]') ?? undefined;
+
+    if (this.menu) {
+      this.menu.classList.add(...DropdownDirective.MENU_CLASSES);
+      this.menu
+        .querySelectorAll<HTMLElement>('.dropdown-item')
+        .forEach((item) => item.classList.add(...DropdownDirective.ITEM_CLASSES));
+      this.menu
+        .querySelectorAll<HTMLElement>('.dropdown-divider')
+        .forEach((divider) => divider.classList.add('my-1', 'border-border'));
+    }
+
     document.addEventListener('click', this.onDocumentClick);
   }
 
@@ -65,7 +90,7 @@ export class DropdownDirective implements AfterViewInit, OnDestroy {
 
   private setOpen(open: boolean): void {
     this.isOpen = open;
-    if (this.menu) this.menu.classList.toggle('show', open);
+    if (this.menu) this.menu.classList.toggle('hidden', !open);
     if (this.toggle) this.toggle.setAttribute('aria-expanded', String(open));
   }
 }

@@ -1,54 +1,51 @@
 @if (product) {
-  <a [href]="url" class="product-card link-dark">
-    <!-- We only show the heart icon if the user is not an admin -->
-    @if (!isAdminUser) {
-      <i
-      [ngClass]="
-        liked
-          ? 'bi bi-heart-fill like text-danger selected'
-          : 'bi bi-heart like text-ink'
-      "
-        (click)="onLike($event)"
-      ></i>
-    }
-    <!-- We show the PIN icon if the user is an admin -->
-    @if (isAdminUser) {
-      <i
-      [ngClass]="
-        product.IsFeatured === 'Yes'
-          ? 'bi bi-pin-angle-fill like text-danger selected'
-          : 'bi bi-pin-angle like text-ink'
-      "
-        (click)="onPin($event)"
-      ></i>
-    }
-    <img
-      [src]="product.FeaturedImageUrl"
-      class=""
-      [alt]="product.Name"
-      loading="lazy"
-      (error)="onImageError($event)"
-      />
-    <h6 [innerHTML]="product.Name"></h6>
-    <h5>
-      <small [ngClass]="product.OldPrice ? 'text-danger' : 'text-subtle'">
-        {{ product.RegularPrice | currency : "R" }}
-        @if (product.RegularPrice && !isAdminUser) {
-          <small class="text-subtle block deposit-amount">
-            Deposit: {{ deposit | currency : "R" }}
-          </small>
-        }
-      </small>
-      @if (product.OldPrice) {
-        <small class="text-subtle">
-          <del>{{ product.OldPrice | currency : "R" }}</del>
-        </small>
+  <a [href]="url" class="group block overflow-hidden rounded-lg border border-border bg-surface no-underline">
+    <div class="relative aspect-[4/5] overflow-hidden bg-background">
+      <!-- Heart for shoppers, pin for admins -->
+      @if (!isAdminUser) {
+        <button
+          type="button"
+          class="absolute right-2 top-2 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 shadow-sm hover:bg-white"
+          (click)="onLike($event)"
+          [attr.aria-label]="liked ? 'Remove from favourites' : 'Add to favourites'"
+        >
+          <i [ngClass]="liked ? 'bi bi-heart-fill text-status-danger' : 'bi bi-heart text-ink'"></i>
+        </button>
       }
-    </h5>
-    @if (stockLabel) {
-      <div class="type-stock">
-        {{ stockLabel }}
-      </div>
-    }
+      @if (isAdminUser) {
+        <button
+          type="button"
+          class="absolute right-2 top-2 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 shadow-sm hover:bg-white"
+          (click)="onPin($event)"
+          [attr.aria-label]="product.IsFeatured === 'Yes' ? 'Unpin product' : 'Pin product'"
+        >
+          <i [ngClass]="product.IsFeatured === 'Yes' ? 'bi bi-pin-angle-fill text-status-danger' : 'bi bi-pin-angle text-ink'"></i>
+        </button>
+      }
+      <img
+        [src]="product.FeaturedImageUrl"
+        [alt]="product.Name"
+        loading="lazy"
+        (error)="onImageError($event)"
+        class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+      />
+    </div>
+    <div class="p-3">
+      <h6 class="mb-1 truncate text-sm font-semibold text-ink" [innerHTML]="product.Name"></h6>
+      <h5 class="m-0 flex items-baseline gap-2">
+        <small class="text-sm font-semibold" [ngClass]="product.OldPrice ? 'text-status-danger' : 'text-ink'">
+          {{ product.RegularPrice | currency : "R" }}
+          @if (product.RegularPrice && !isAdminUser) {
+            <small class="block text-[11px] font-normal text-subtle">Deposit: {{ deposit | currency : "R" }}</small>
+          }
+        </small>
+        @if (product.OldPrice) {
+          <small class="text-xs text-subtle"><del>{{ product.OldPrice | currency : "R" }}</del></small>
+        }
+      </h5>
+      @if (stockLabel) {
+        <div class="mt-1 text-[10px] font-semibold uppercase tracking-wide text-subtle">{{ stockLabel }}</div>
+      }
+    </div>
   </a>
 }
