@@ -146,19 +146,21 @@ Lock and adopt the new font pairing and add the missing rhythm tokens.
 
 #### Tasks
 
-- [ ] **2.1** Install and wire self-hosted fonts: `@fontsource-variable/inter` (UI) and `@fontsource/instrument-serif` 400 + 400 italic (display). Add their CSS entries to `angular.json` styles before app styles; remove Google Fonts Mulish links and preconnects from `src/index.html`.
-- [ ] **2.2** Extend `src/tailwind.css`: `--font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;` and `--font-display: "Instrument Serif", Georgia, serif;` in `@theme inline`; add `--radius-panel: 16px`, `--radius-hero: 28px`, `--spacing-section: clamp(2.5rem, 5vw, 4rem)` tokens.
-- [ ] **2.3** Apply Inter globally (body, form controls inherit) and update legacy `src/styles.scss` font variables to Inter; remove all `Mulish` references.
-- [ ] **2.4** Apply `font-display` (Instrument Serif) deliberately to storefront editorial headings: home hero `h1`, feed/section `h2` headings (`TuiNewIn`, stores rail, featured designer, occasions, trust/sell), and store-profile hero/name + product title are polished in their redesign phases. Keep admin headings in Inter.
-- [ ] **2.5** Clean `src/index.html`: single `charset`/`viewport`, `theme-color` set to brand `#081830`, title/description kept; no external font requests.
-- [ ] **2.6** Verify built CSS references the woff2 font assets; computed body font is Inter Variable and hero heading uses Instrument Serif; 26/26 regression clean.
+- [x] **2.1** Install and wire self-hosted fonts: `@fontsource-variable/inter` (UI) and `@fontsource/instrument-serif` 400 + 400 italic (display). Add their CSS entries to `angular.json` styles before app styles; remove Google Fonts Mulish links and preconnects from `src/index.html`.
+- [x] **2.2** Extend `src/tailwind.css`: `--font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;` and `--font-display: "Instrument Serif", Georgia, serif;` in `@theme inline`; add `--radius-panel: 16px`, `--radius-hero: 28px`, `--spacing-section: clamp(2.5rem, 5vw, 4rem)` tokens.
+- [x] **2.3** Apply Inter globally (body, form controls inherit) and update legacy `src/styles.scss` font variables to Inter; remove all `Mulish` references.
+- [x] **2.4** Apply `font-display` (Instrument Serif) deliberately to storefront editorial headings: home hero `h1`, feed/section `h2` headings (`TuiNewIn`, stores rail, featured designer, occasions, trust/sell), and store-profile hero/name + product title are polished in their redesign phases. Keep admin headings in Inter.
+- [x] **2.5** Clean `src/index.html`: single `charset`/`viewport`, `theme-color` set to brand `#081830`, title/description kept; no external font requests.
+- [x] **2.6** Verify built CSS references the woff2 font assets; computed body font is Inter Variable and hero heading uses Instrument Serif; 26/26 regression clean.
+
+> **Completed**: self-hosted `@fontsource-variable/inter` + `@fontsource/instrument-serif`; Inter Variable is the UI font, Instrument Serif (400) applied to storefront editorial headings; new radius/spacing tokens in `tailwind.css`; Mulish/Google Fonts removed; build emits woff2 assets; 26/26 routes pass with 0 console errors.
 
 #### Exit Criteria
 
-- [ ] `grep -ri "mulish\|fonts.googleapis\|fonts.gstatic" src angular.json` returns 0 hits.
-- [ ] Build emits Inter Variable + Instrument Serif woff2 assets; no font package network requests in built output.
-- [ ] Computed `font-family` of `body` starts with `Inter Variable`; one verified storefront hero heading uses `Instrument Serif`.
-- [ ] 26/26 regression routes pass with 0 console errors.
+- [x] `grep -ri "mulish\|fonts.googleapis\|fonts.gstatic" src angular.json` returns 0 hits.
+- [x] Build emits Inter Variable + Instrument Serif woff2 assets; no font package network requests in built output.
+- [x] Computed `font-family` of `body` starts with `Inter Variable`; one verified storefront hero heading uses `Instrument Serif`.
+- [x] 26/26 regression routes pass with 0 console errors.
 
 ---
 

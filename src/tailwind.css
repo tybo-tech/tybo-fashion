@@ -87,7 +87,8 @@
    `inline` is what makes the runtime overrides above work.
    --------------------------------------------------------------------------- */
 @theme inline {
-  --font-sans: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
 
   /* Colors */
   --color-background: var(--background);
@@ -113,6 +114,11 @@
   /* Shape */
   --radius-card: 10px;
   --radius-control: 6px;
+  --radius-panel: 16px;
+  --radius-hero: 28px;
+
+  /* Rhythm */
+  --spacing-section: clamp(2.5rem, 5vw, 4rem);
 
   /* Elevation */
   --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05);

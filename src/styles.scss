@@ -7,7 +7,7 @@
   --cloud: #ecf0f1;
   --bs-list-group-active-bg: #e5efff;
   --black: #2f3640;
-  --heading-font: "Mulish", sans-serif;
+  --heading-font: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
 
   // Gradients
   --gradient-subtle: linear-gradient(
@@ -43,7 +43,7 @@
 @import "assets/styles/layout";
 @import "assets/styles/scroller";
 * {
-  font-family: "Mulish", sans-serif;
+  font-family: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -64,9 +64,9 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--heading-font) !important;
-  font-weight: 600 !important;
-  font-style: normal !important;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-style: normal;
   // margin: 0 !important;
 }
 

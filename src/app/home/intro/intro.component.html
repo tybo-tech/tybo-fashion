@@ -3,7 +3,7 @@
     <img [src]="image" [alt]="heading" class="h-full w-full object-cover" />
   </div>
   <div>
-    <h2 class="mb-3 text-2xl font-bold text-ink">{{ heading }}</h2>
+    <h2 class="mb-3 font-display text-2xl font-normal text-ink">{{ heading }}</h2>
     <p [innerHTML]="about" class="mb-5 text-sm leading-relaxed text-subtle"></p>
     <a class="inline-flex rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent no-underline hover:bg-accent-hover" [routerLink]="'/home/collections/' + (company?.Slug || '')">
       Explore Collections

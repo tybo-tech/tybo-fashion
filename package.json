@@ -19,6 +19,8 @@
     "@angular/platform-browser-dynamic": "^22.3.4",
     "@angular/router": "^22.3.4",
     "@angular/service-worker": "^22.3.4",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/instrument-serif": "^6.0.0",
     "@popperjs/core": "^2.11.6",
     "bootstrap": "^5.3.3",
     "bootstrap-icons": "^1.11.3",

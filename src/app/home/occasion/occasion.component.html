@@ -6,7 +6,7 @@
   <header class="border-b border-border bg-background px-4 py-10">
     <div class="mx-auto max-w-[1200px]">
       <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">Shop by occasion</p>
-      <h1 class="mb-2 text-3xl font-extrabold text-ink md:text-4xl">{{ name || 'Occasion' }}</h1>
+      <h1 class="mb-2 font-display text-3xl font-normal text-ink md:text-4xl">{{ name || 'Occasion' }}</h1>
       @if (!loading && items.length) {
         <p class="m-0 text-sm text-subtle">
           {{ items.length }} {{ items.length === 1 ? 'piece' : 'pieces' }} from independent South African designers.
