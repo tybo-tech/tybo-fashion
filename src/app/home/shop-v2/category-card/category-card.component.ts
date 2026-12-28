@@ -3,7 +3,6 @@ import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from 
 import { RouterModule } from '@angular/router';
 import { AddModalService } from 'src/services/add.modal.service';
 import { Category, CategoryService } from 'src/services/category.service';
-import { QuickFromComponent } from "../quick-from/quick-from.component";
 import { FormsModule } from '@angular/forms';
 import { finalize, catchError, of } from 'rxjs';
 

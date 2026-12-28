@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-   api: `http://127.0.0.1:8099/api`,
+   api: `https://tybofashion.co.za/api/api`,
    //  api: `http://localhost:8080/api`,
   BASE_URL: 'http://localhost:4200'
 };

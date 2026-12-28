@@ -2,11 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { HomeComponent } from './home/home.component';
 import { SignInComponent } from './sign-in/sign-in.component';
-import { ProductDetailsComponent } from './product-details/product-details.component';
-import { MyShopComponent } from './my-shop/my-shop.component';
 import { CollectionsComponent } from './collections/collections.component';
-import { CollectionItemsComponent } from './collection-items/collection-items.component';
-import { MyShopContentComponent } from './my-shop-content/my-shop-content.component';
 import { MyProfileComponent } from './my-profile/my-profile.component';
 import { PaymentCallBackComponent } from './shoping-successful/payfast-callback.component';
 import { ShopingCancelledComponent } from './shoping-cancelled/shoping-cancelled.component';
@@ -62,33 +58,6 @@ const routes: Routes = [
       {
         path: 'home/occasions/:slug',
         component: OccasionComponent,
-      },
-      {
-        path: ':id',
-        // component: MyShopComponent,
-        component: MyShopBettaComponent,
-        // children: [
-        //   {
-        //     path: '',
-        //     component: MyShopContentComponent,
-        //   },
-        //   {
-        //     path: 'collections',
-        //     component: CollectionsComponent,
-        //   },
-        //   {
-        //     path: 'collections/:category',
-        //     component: CollectionItemsComponent,
-        //   },
-        //   {
-        //     path: 'collections',
-        //     component: CollectionsComponent,
-        //   },
-        //   {
-        //     path: 'product/:product',
-        //     component: ProductDetailsComponent,
-        //   },
-        // ],
       },
       {
         path: 'product/:productId',
@@ -237,6 +206,13 @@ const routes: Routes = [
             component: SuperUserComponent,
           },
         ],
+      },
+      // Store profile slug — MUST stay last among child routes so it only
+      // matches unknown single-segment paths (static home/* routes win first).
+      {
+        path: ':id',
+        pathMatch: 'full',
+        component: MyShopBettaComponent,
       },
     ],
   },

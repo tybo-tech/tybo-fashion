@@ -5,8 +5,6 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { JobsComponent } from './jobs/jobs.component';
 import { JobComponent } from './job/job.component';
 import { ProductComponent } from './product/product.component';
-import { ProductsComponent } from './products/products.component';
-import { InvoiceComponent } from './invoice/invoice.component';
 import { CustomersComponent } from './customers/customers.component';
 import { CustomerComponent } from './customer/customer.component';
 import { NewCustomerComponent } from './new-customer/new-customer.component';
@@ -14,7 +12,6 @@ import { UsersComponent } from './users/users.component';
 import { UserComponent } from './user/user.component';
 import { CategoriesComponent } from './categories/categories.component';
 import { CategoryComponent } from './category/category.component';
-import { SettingsComponent } from './settings/settings.component';
 import { SettingsMenuComponent } from './settings-menu/settings-menu.component';
 import { JobCardsComponent } from './job-cards/job-cards.component';
 import { DiscountsComponent } from './discounts/discounts/discounts.component';
@@ -136,10 +133,6 @@ const routes: Routes = [
       {
         path: 'product/:id/:categoryId/:pageType',
         component: ProductComponent,
-      },
-      {
-        path: 'invoice/:id',
-        component: InvoiceComponent,
       },
       {
         path: 'customers',

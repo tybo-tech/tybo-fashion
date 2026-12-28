@@ -119,22 +119,24 @@ Delete everything proven unreachable in `docs/component-audit.md` §2 and retire
 
 #### Tasks
 
-- [ ] **1.1** Delete the 58 audit-dead components (46 home, 11 admin, 1 `type-fashion-nav`) with their `.ts`, `.html`, `.scss`, `.spec.ts`; delete the duplicate `admin/upload-input` component (effective dead; home copy stays).
-- [ ] **1.2** Retire `/store/admin/invoice/:id`: delete `InvoiceComponent` files, remove route from `admin-routing.module.ts` and declaration/import from `admin.module.ts`.
-- [ ] **1.3** Retire `/playground`: delete `src/app/playground/**`, remove lazy route from `app-routing.module.ts`; delete now-dead `shared/chat-card` (ChatCardComponent) and remove it from `AdminModule` imports.
-- [ ] **1.4** Remove dead component imports/declarations/imports-array entries from `HomeModule` and `AdminModule`; remove dangling `QuickFromComponent` import in `home/shop-v2/category-card/category-card.component.ts`; delete empty folders.
-- [ ] **1.5** Delete orphan files: `src/app/shared/list-row.scss`, `src/constants/cats.backup.ts`, `src/services/order.service.ts`, `src/models/shipping.model.ts`, `src/services/product-variation.service.ts`, `src/services/chip.add.service.ts`, `src/services/variation-option.service.ts`, `src/services/job.helper.ts` (re-grep each first).
-- [ ] **1.6** Move the store-profile catch-all `:id` route below the static `home/*` routes and add `pathMatch: 'full'` (no URL change).
-- [ ] **1.7** Restore `src/environments/environment.ts` API URL to production before committing (it was accidentally committed as local in `cf71a34`/`408ed60`).
-- [ ] **1.8** Build green + 26-route regression (12 admin + 14 storefront) with 0 console errors; super-admin companies route still renders.
+- [x] **1.1** Delete the 58 audit-dead components (46 home, 11 admin, 1 `type-fashion-nav`) with their `.ts`, `.html`, `.scss`, `.spec.ts`; delete the duplicate `admin/upload-input` component (effective dead; home copy stays).
+- [x] **1.2** Retire `/store/admin/invoice/:id`: delete `InvoiceComponent` files, remove route from `admin-routing.module.ts` and declaration/import from `admin.module.ts`.
+- [x] **1.3** Retire `/playground`: delete `src/app/playground/**`, remove lazy route from `app-routing.module.ts`; delete now-dead `shared/chat-card` (ChatCardComponent) and remove it from `AdminModule` imports.
+- [x] **1.4** Remove dead component imports/declarations/imports-array entries from `HomeModule` and `AdminModule`; remove dangling `QuickFromComponent` import in `home/shop-v2/category-card/category-card.component.ts`; delete empty folders.
+- [x] **1.5** Delete orphan files: `src/app/shared/list-row.scss`, `src/constants/cats.backup.ts`, `src/services/order.service.ts`, `src/models/shipping.model.ts`, `src/services/product-variation.service.ts`, `src/services/chip.add.service.ts`, `src/services/variation-option.service.ts`, `src/services/job.helper.ts` (re-grep each first).
+- [x] **1.6** Move the store-profile catch-all `:id` route below the static `home/*` routes and add `pathMatch: 'full'` (no URL change).
+- [x] **1.7** Restore `src/environments/environment.ts` API URL to production before committing (it was accidentally committed as local in `cf71a34`/`408ed60`).
+- [x] **1.8** Build green + 26-route regression (12 admin + 14 storefront) with 0 console errors; super-admin companies route still renders.
+
+> **Completed**: 245 files changed (238 deleted, 7 modified), -7,669 lines; build green; 26/26 routes pass with 0 console errors; super-admin preserved.
 
 #### Exit Criteria
 
-- [ ] `grep` for every deleted component class/selector returns no live references.
-- [ ] `src/app/home/home.module.ts` and `src/app/admin/admin.module.ts` contain no references to deleted files; `npx ng build --configuration development` exits 0.
-- [ ] `/store/admin/invoice/:id` and `/playground` are gone; `/super/admin/companies` still renders.
-- [ ] 26/26 regression routes load expected content with 0 console errors.
-- [ ] `git show HEAD:src/environments/environment.ts` points to `https://tybofashion.co.za/api/api`.
+- [x] `grep` for every deleted component class/selector returns no live references.
+- [x] `src/app/home/home.module.ts` and `src/app/admin/admin.module.ts` contain no references to deleted files; `npx ng build --configuration development` exits 0.
+- [x] `/store/admin/invoice/:id` and `/playground` are gone; `/super/admin/companies` still renders.
+- [x] 26/26 regression routes load expected content with 0 console errors.
+- [x] `git show HEAD:src/environments/environment.ts` points to `https://tybofashion.co.za/api/api`.
 
 ---
 
